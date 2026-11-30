@@ -1,0 +1,1884 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Spelling Bee Trainer 2027 - 1er Grado de Secundaria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent-green: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-red: #ef4444;
+      --accent-purple: #8b5cf6;
+      --font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-family);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 30px;
+    }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border-bottom: 1px solid var(--card-border);
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+
+    .header-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      font-size: 28px;
+      filter: drop-shadow(0 2px 8px rgba(245,158,11,0.5));
+    }
+
+    h1 {
+      font-size: 20px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #60a5fa, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-widgets {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .streak-badge {
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fbbf24;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.2);
+    }
+
+    .btn-header {
+      background: #334155;
+      color: var(--text-main);
+      border: 1px solid #475569;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-header:hover, .btn-header:active {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* MAIN CONTAINER */
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 16px;
+      flex: 1;
+    }
+
+    /* NAV TABS */
+    .tabs-nav {
+      display: flex;
+      gap: 8px;
+      background: var(--card-bg);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 10px 8px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(59,130,246,0.4);
+    }
+
+    /* FILTER BAR */
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      padding: 12px 16px 12px 40px;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+
+    .level-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .level-pills::-webkit-scrollbar { display: none; }
+
+    .pill {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .pill.active {
+      background: #334155;
+      color: var(--text-main);
+      border-color: #64748b;
+    }
+
+    .pill.level-1.active { border-color: var(--accent-green); color: #34d399; }
+    .pill.level-2.active { border-color: var(--accent-amber); color: #fbbf24; }
+    .pill.level-3.active { border-color: var(--accent-red); color: #f87171; }
+
+    /* TAB CONTENT PANELS */
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+
+    /* VOCABULARY LIST VIEW */
+    .words-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .word-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .word-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .word-header-left {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .word-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .pos-badge {
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(255,255,255,0.08);
+      padding: 2px 8px;
+      border-radius: 6px;
+      color: var(--text-muted);
+      text-transform: lowercase;
+
+    }
+
+    .level-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .dot-1 { background: var(--accent-green); box-shadow: 0 0 8px var(--accent-green); }
+    .dot-2 { background: var(--accent-amber); box-shadow: 0 0 8px var(--accent-amber); }
+    .dot-3 { background: var(--accent-red); box-shadow: 0 0 8px var(--accent-red); }
+
+    .audio-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-audio {
+      flex: 1;
+      background: #334155;
+      border: none;
+      color: var(--text-main);
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.2s;
+    }
+
+    .btn-audio:hover { background: var(--primary); }
+    .btn-audio.spell { background: #1e1b4b; border: 1px solid #4338ca; color: #a5b4fc; }
+    .btn-audio.spell:hover { background: #3730a3; }
+
+    .clues-section {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-top: 1px dashed var(--card-border);
+      padding-top: 8px;
+    }
+
+    .clue-toggle {
+      background: transparent;
+      border: none;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .clue-box {
+      display: none;
+      background: #0f172a;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.4;
+      border-left: 3px solid var(--primary);
+    }
+
+    .clue-box.active { display: block; }
+
+    /* FLASHCARDS VIEW */
+    .flashcard-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .scene {
+      width: 100%;
+      height: 320px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flashcard {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+      border-radius: 20px;
+    }
+
+    .flashcard.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      border: 2px solid var(--card-border);
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .card-face.back {
+      transform: rotateY(180deg);
+      background: linear-gradient(145deg, #0f172a, #1e293b);
+      border-color: var(--primary);
+    }
+
+    .fc-word {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #60a5fa;
+      margin-top: auto;
+      margin-bottom: auto;
+    }
+
+    .fc-hint-btn {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .card-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .btn-ctrl {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-ctrl:hover { background: var(--primary); }
+
+    /* LISTENING CHALLENGE (MINI-GAME) */
+    .game-container {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 24px;
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+
+    .score-board {
+      display: flex;
+      justify-content: space-around;
+      background: #0f172a;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+    }
+
+    .score-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .score-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: #38bdf8;
+    }
+    .score-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .audio-prompt-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 20px;
+      background: rgba(59, 130, 246, 0.1);
+      border: 2px dashed rgba(59, 130, 246, 0.4);
+      border-radius: 16px;
+    }
+
+    .btn-big-play {
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      border: none;
+      color: #fff;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      font-size: 28px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(59,130,246,0.5);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-big-play:active { transform: scale(0.95); }
+
+    .game-hints {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-game-hint {
+      background: #334155;
+      border: none;
+      color: var(--text-muted);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn-option {
+      background: #0f172a;
+      border: 2px solid var(--card-border);
+      color: var(--text-main);
+      padding: 16px;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-option:hover { border-color: var(--primary); }
+    .btn-option.correct { background: #065f46; border-color: #34d399; color: #a7f3d0; }
+    .btn-option.wrong { background: #991b1b; border-color: #f87171; color: #fecaca; }
+
+    /* MODAL DIALOGS */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.active { display: flex; }
+
+    .modal-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      max-width: 500px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px; right: 16px;
+      background: #334155;
+      border: none;
+      color: var(--text-main);
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .teacher-profile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .teacher-img-wrapper {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--primary);
+      box-shadow: 0 4px 14px rgba(59,130,246,0.4);
+      background: #334155;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .teacher-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* TOAST / VIRTUAL APPLAUSE */
+    .toast-applause {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-weight: 800;
+      font-size: 16px;
+      box-shadow: 0 10px 25px rgba(16,185,129,0.5);
+      z-index: 2000;
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .toast-applause.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-container">
+      <div class="header-top">
+        <div class="brand-title">
+          <span class="brand-logo">🐝</span>
+          <div>
+            <h1>Spelling Bee Trainer 2027</h1>
+            <div class="subtitle">1er Grado de Secundaria • Chacsinkín, Yucatán</div>
+          </div>
+        </div>
+        <div class="header-widgets">
+          <div class="streak-badge" id="streakWidget" title="Días consecutivos practicando">
+            🔥 <span id="streakCount">1</span> Días
+          </div>
+          <button class="btn-header" onclick="openModal('modalParents')">👨‍👩‍👧‍👦 Padres</button>
+          <button class="btn-header" onclick="openModal('modalTeacher')">👨‍🏫 Tutor</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+    <!-- NAV TABS -->
+    <div class="tabs-nav">
+      <button class="tab-btn active" onclick="switchTab('vocab')">📖 Vocabulario</button>
+      <button class="tab-btn" onclick="switchTab('flashcards')">🎴 Flashcards</button>
+      <button class="tab-btn" onclick="switchTab('game')">🎧 Listening Challenge</button>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Buscar palabra en inglés..." oninput="filterWords()">
+      </div>
+      <div class="level-pills">
+        <button class="pill active" onclick="setLevelFilter(0, this)">🌟 Todas (100)</button>
+        <button class="pill level-1" onclick="setLevelFilter(1, this)">🟢 Nivel 1: Básico (35)</button>
+        <button class="pill level-2" onclick="setLevelFilter(2, this)">🟡 Nivel 2: Intermedio (45)</button>
+        <button class="pill level-3" onclick="setLevelFilter(3, this)">🔴 Nivel 3: Avanzado (20)</button>
+      </div>
+    </div>
+
+    <!-- TAB 1: VOCABULARIO -->
+    <div id="tab-vocab" class="tab-content active">
+      <div class="words-grid" id="wordsGrid"></div>
+    </div>
+
+    <!-- TAB 2: FLASHCARDS -->
+    <div id="tab-flashcards" class="tab-content">
+      <div class="flashcard-container">
+        <div class="scene" onclick="flipCard()">
+          <div class="flashcard" id="flashcardElement">
+            <!-- FRONT -->
+            <div class="card-face front">
+              <div class="card-top" style="width:100%;">
+                <span class="pos-badge" id="fcPos">noun</span>
+                <span id="fcLevelDot" class="level-dot dot-1"></span>
+              </div>
+              <div class="fc-word" id="fcWord">BOOK</div>
+              <div class="audio-btns" style="width:100%;" onclick="event.stopPropagation()">
+                <button class="btn-audio" onclick="speakCurrentFcWord()">🔊 Escuchar</button>
+                <button class="btn-audio spell" onclick="spellCurrentFcWord()">🔤 Deletrear</button>
+              </div>
+              <div class="fc-hint-btn">🔄 Toca para ver definición u oración</div>
+            </div>
+            <!-- BACK -->
+            <div class="card-face back">
+              <div style="font-size:12px; color:var(--text-muted); width:100%; text-align:left;" id="fcSpellingBreakdown">B - O - O - K</div>
+              <div style="margin:auto 0; display:flex; flex-direction:column; gap:10px;">
+                <div style="font-size:14px; font-weight:700; color:#38bdf8;" id="fcDef">A written or printed work consisting of pages.</div>
+                <div style="font-size:13px; font-style:italic; color:#cbd5e1;" id="fcSentence">"I read a book."</div>
+              </div>
+              <button class="btn-audio" style="width:100%;" onclick="event.stopPropagation(); speakCurrentFcSentence();">🔊 Escuchar Oración</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTROLS -->
+        <div class="card-controls">
+          <button class="btn-ctrl" onclick="prevFlashcard()">⬅️</button>
+          <span style="font-size:13px; font-weight:700; color:var(--text-muted);" id="fcTracker">1 / 35</span>
+          <button class="btn-ctrl" onclick="randomFlashcard()">🎲</button>
+          <button class="btn-ctrl" onclick="nextFlashcard()">➡️</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: LISTENING CHALLENGE -->
+    <div id="tab-game" class="tab-content">
+      <div class="game-container">
+        <div class="score-board">
+          <div class="score-item">
+            <span class="score-val" id="gameScore">0</span>
+            <span class="score-lbl">Puntos</span>
+          </div>
+          <div class="score-item">
+            <span class="score-val" id="gameStreak">0</span>
+            <span class="score-lbl">Racha 🎯</span>
+          </div>
+          <div class="score-item">
+            <span class="score-val" id="gameHighScore">0</span>
+            <span class="score-lbl">Récord 🏆</span>
+          </div>
+        </div>
+
+        <div class="audio-prompt-box">
+          <button class="btn-big-play" onclick="playGameTargetAudio()">🔊</button>
+          <div style="font-size:13px; font-weight:600; color:var(--text-muted);">Escucha atentamente y elige la palabra correcta</div>
+          <div class="game-hints">
+            <button class="btn-game-hint" onclick="toggleGameHint('def')">💡 Definición</button>
+            <button class="btn-game-hint" onclick="toggleGameHint('sentence')">📝 Oración</button>
+            <button class="btn-game-hint" onclick="toggleGameHint('spell')">🔤 Deletreo</button>
+          </div>
+          <div class="clue-box" id="gameHintBox"></div>
+        </div>
+
+        <div class="options-grid" id="optionsGrid"></div>
+
+        <button class="btn-ctrl" style="width:100%; justify-content:center; background:var(--primary);" onclick="setupGameQuestion()">➡️ Siguiente Palabra</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL TUTOR -->
+  <div class="modal-overlay" id="modalTeacher">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('modalTeacher')">✕</button>
+      <div class="teacher-profile">
+        <div class="teacher-img-wrapper">
+          <img src="foto_teacher.jpg" alt="Lic. Jose Luis Sanchez" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 24 24' fill='%2394a3b8'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+        </div>
+        <h2 style="font-size:20px; font-weight:800; color:#60a5fa;">Lic. Jose Luis Sanchez</h2>
+        <div style="font-size:13px; font-weight:700; color:var(--accent-amber);">Docente de Inglés en Chacsinkín, Yucatán</div>
+        <div style="font-size:12px; color:var(--text-muted); background:#0f172a; padding:6px 12px; border-radius:8px;">Cédula Profesional No. 15885511</div>
+        <p style="font-size:13px; color:#cbd5e1; line-height:1.5; text-align:left; margin-top:8px;">
+          Esta aplicación interactiva ha sido concebida e implementada para impulsar la preparación de nuestros alumnos de 1.er grado de secundaria con miras al <strong>Concurso Estatal de Spelling Bee en abril de 2027</strong>. A través del uso de inteligencia de audio y práctica adaptativa, buscamos fortalecer el dominio etimológico, ortográfico y auditivo de nuestros estudiantes.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PADRES -->
+  <div class="modal-overlay" id="modalParents">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('modalParents')">✕</button>
+      <h2 style="font-size:18px; font-weight:800; color:#34d399; display:flex; align-items:center; gap:8px;">
+        👨‍👩‍👧‍👦 Guía de Acompañamiento en Casa
+      </h2>
+      <div style="display:flex; flex-direction:column; gap:12px; font-size:13px; color:#cbd5e1; line-height:1.5;">
+        <div style="background:#0f172a; padding:10px; border-radius:10px; border-left:3px solid #34d399;">
+          <strong>1. Práctica Diaria Constante (10-15 min):</strong> Mantener encendida la racha diaria 🔥 practicando un nivel por día.
+        </div>
+        <div style="background:#0f172a; padding:10px; border-radius:10px; border-left:3px solid #38bdf8;">
+          <strong>2. La Técnica "Say - Spell - Say":</strong> Pida a su hijo(a) que pronuncie la palabra completa, la deletree pausadamente en inglés y la vuelva a repetir.
+        </div>
+        <div style="background:#0f172a; padding:10px; border-radius:10px; border-left:3px solid #fbbf24;">
+          <strong>3. Repaso con Flashcards:</strong> Utilicen la sección de Tarjetas Giratorias para poner a prueba la memoria y revisar las oraciones de ejemplo.
+        </div>
+        <div style="background:#0f172a; padding:10px; border-radius:10px; border-left:3px solid #f87171;">
+          <strong>4. Simulación del Concurso (Listening Challenge):</strong> Permita que resuelvan el minijuego de escucha para desarrollar rapidez y seguridad auditiva.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST VIRTUAL APPLAUSE -->
+  <div class="toast-applause" id="toastApplause">
+    👏 ¡Excelente! ¡Respuesta Correcta! 🌟
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // 100 WORDS DATASET
+    const WORDS = [
+  {
+    "word": "RED",
+    "level": 1,
+    "pos": "adjective / noun",
+    "def": "A primary color like a ruby or apple.",
+    "sentence": "She wore a red dress to the ceremony."
+  },
+  {
+    "word": "SUN",
+    "level": 1,
+    "pos": "noun",
+    "def": "The star at the center of our solar system.",
+    "sentence": "The sun shines brightly in the summer sky."
+  },
+  {
+    "word": "DOG",
+    "level": 1,
+    "pos": "noun",
+    "def": "A domesticated carnivorous mammal kept as a pet.",
+    "sentence": "The dog barked happily when its owner returned home."
+  },
+  {
+    "word": "CAT",
+    "level": 1,
+    "pos": "noun",
+    "def": "A small domesticated feline mammal.",
+    "sentence": "The cat slept peacefully on the soft cushion."
+  },
+  {
+    "word": "BOOK",
+    "level": 1,
+    "pos": "noun",
+    "def": "A written or printed work consisting of pages bound together.",
+    "sentence": "I read an exciting chapter of my English book."
+  },
+  {
+    "word": "DESK",
+    "level": 1,
+    "pos": "noun",
+    "def": "A piece of furniture used for writing or reading.",
+    "sentence": "Please keep your notebooks neatly on your desk."
+  },
+  {
+    "word": "ACE",
+    "level": 1,
+    "pos": "noun / adjective",
+    "def": "A playing card with a single pip, or an expert in a field.",
+    "sentence": "He is an ace student in English grammar."
+  },
+  {
+    "word": "AIM",
+    "level": 1,
+    "pos": "verb / noun",
+    "def": "To point a weapon or effort toward a target.",
+    "sentence": "Always aim for your highest goals in school."
+  },
+  {
+    "word": "APE",
+    "level": 1,
+    "pos": "noun",
+    "def": "A large primate without a tail, such as a chimpanzee.",
+    "sentence": "The ape climbed swiftly up the tall tree."
+  },
+  {
+    "word": "ARC",
+    "level": 1,
+    "pos": "noun",
+    "def": "A curved line or part of the circumference of a circle.",
+    "sentence": "The rainbow formed a bright arc across the sky."
+  },
+  {
+    "word": "ARM",
+    "level": 1,
+    "pos": "noun",
+    "def": "The upper limb of the human body from shoulder to hand.",
+    "sentence": "He raised his right arm to answer the question."
+  },
+  {
+    "word": "ART",
+    "level": 1,
+    "pos": "noun",
+    "def": "The expression of human creative skill and imagination.",
+    "sentence": "She loves drawing and creating visual art."
+  },
+  {
+    "word": "ASH",
+    "level": 1,
+    "pos": "noun",
+    "def": "The powdery residue left after something burns completely.",
+    "sentence": "Gray ash remained in the fireplace after the fire."
+  },
+  {
+    "word": "AWE",
+    "level": 1,
+    "pos": "noun",
+    "def": "A feeling of reverential respect mixed with wonder.",
+    "sentence": "The magnificent mountains filled us with awe."
+  },
+  {
+    "word": "AXE",
+    "level": 1,
+    "pos": "noun",
+    "def": "A tool with a heavy metal blade used for chopping wood.",
+    "sentence": "The lumberjack used a sharp axe to chop firewood."
+  },
+  {
+    "word": "BAD",
+    "level": 1,
+    "pos": "adjective",
+    "def": "Of low quality, unpleasant, or unfavorable.",
+    "sentence": "Eating too much junk food is bad for your health."
+  },
+  {
+    "word": "BAG",
+    "level": 1,
+    "pos": "noun",
+    "def": "A container made of flexible material used for carrying items.",
+    "sentence": "Pack your school books inside your backpack bag."
+  },
+  {
+    "word": "BAN",
+    "level": 1,
+    "pos": "verb / noun",
+    "def": "To officially prohibit or forbid something.",
+    "sentence": "The school decided to ban plastic bottles on campus."
+  },
+  {
+    "word": "BAR",
+    "level": 1,
+    "pos": "noun",
+    "def": "A long rigid piece of metal or wood.",
+    "sentence": "He held firmly onto the metal bar of the gate."
+  },
+  {
+    "word": "BAY",
+    "level": 1,
+    "pos": "noun",
+    "def": "A broad inlet of the sea where land curves inward.",
+    "sentence": "Ships anchored safely in the calm waters of the bay."
+  },
+  {
+    "word": "BEE",
+    "level": 1,
+    "pos": "noun",
+    "def": "A stinging winged insect that collects pollen and produces honey.",
+    "sentence": "A busy bee landed on the yellow flower."
+  },
+  {
+    "word": "BET",
+    "level": 1,
+    "pos": "verb / noun",
+    "def": "To risk something on the outcome of a future event.",
+    "sentence": "I bet our team will perform well in the contest."
+  },
+  {
+    "word": "BID",
+    "level": 1,
+    "pos": "verb / noun",
+    "def": "To offer a price for something at an auction or attempt a goal.",
+    "sentence": "She made a strong bid to win the competition."
+  },
+  {
+    "word": "BOW",
+    "level": 1,
+    "pos": "verb / noun",
+    "def": "To bend the body forward in respect, or a weapon for arrows.",
+    "sentence": "The performer took a polite bow after the show."
+  },
+  {
+    "word": "BOX",
+    "level": 1,
+    "pos": "noun",
+    "def": "A container with flat sides and a lid.",
+    "sentence": "Store your extra pencils inside this wooden box."
+  },
+  {
+    "word": "BOY",
+    "level": 1,
+    "pos": "noun",
+    "def": "A male child or young male person.",
+    "sentence": "The young boy scored a goal during the match."
+  },
+  {
+    "word": "ACID",
+    "level": 1,
+    "pos": "noun",
+    "def": "A chemical substance with a sour taste and low pH.",
+    "sentence": "Lemons contain citric acid which gives them a sour taste."
+  },
+  {
+    "word": "ACRE",
+    "level": 1,
+    "pos": "noun",
+    "def": "A unit of land area equal to 4,840 square yards.",
+    "sentence": "The school garden covers half an acre of ground."
+  },
+  {
+    "word": "ARCH",
+    "level": 1,
+    "pos": "noun",
+    "def": "A curved symmetrical structure spanning an opening.",
+    "sentence": "The historical stone arch stood at the city entrance."
+  },
+  {
+    "word": "ATOM",
+    "level": 1,
+    "pos": "noun",
+    "def": "The basic building block of matter in chemistry.",
+    "sentence": "An atom consists of protons, neutrons, and electrons."
+  },
+  {
+    "word": "AXIS",
+    "level": 1,
+    "pos": "noun",
+    "def": "An imaginary line around which an object rotates.",
+    "sentence": "The Earth rotates on its axis once every 24 hours."
+  },
+  {
+    "word": "BARE",
+    "level": 1,
+    "pos": "adjective",
+    "def": "Not clothed or covered; plain.",
+    "sentence": "Do not walk with bare feet on hot asphalt."
+  },
+  {
+    "word": "BARN",
+    "level": 1,
+    "pos": "noun",
+    "def": "A large farm building used for storing grain or housing livestock.",
+    "sentence": "Hays and farm machinery are kept inside the red barn."
+  },
+  {
+    "word": "BEAM",
+    "level": 1,
+    "pos": "noun",
+    "def": "A long sturdy piece of timber or a ray of light.",
+    "sentence": "A bright beam of sunlight shone through the window."
+  },
+  {
+    "word": "BIND",
+    "level": 1,
+    "pos": "verb",
+    "def": "To tie or fasten tightly together.",
+    "sentence": "Use a heavy cord to bind the old newspapers together."
+  },
+  {
+    "word": "PENCIL",
+    "level": 2,
+    "pos": "noun",
+    "def": "An instrument for writing or drawing consisting of graphite in wood.",
+    "sentence": "Sharpen your pencil before starting the spelling test."
+  },
+  {
+    "word": "RULER",
+    "level": 2,
+    "pos": "noun",
+    "def": "A straight strip of plastic or wood marked for measuring distance.",
+    "sentence": "Use a ruler to draw a perfectly straight line."
+  },
+  {
+    "word": "HAPPY",
+    "level": 2,
+    "pos": "adjective",
+    "def": "Feeling or showing pleasure and contentment.",
+    "sentence": "The students were happy after passing their English exam."
+  },
+  {
+    "word": "MOTHER",
+    "level": 2,
+    "pos": "noun",
+    "def": "A female parent.",
+    "sentence": "My mother helped me study my English vocabulary words."
+  },
+  {
+    "word": "SCHOOL",
+    "level": 2,
+    "pos": "noun",
+    "def": "An institution for educating children and students.",
+    "sentence": "We walk together to school every morning."
+  },
+  {
+    "word": "ADMIT",
+    "level": 2,
+    "pos": "verb",
+    "def": "To confess to be true or allow someone to enter.",
+    "sentence": "He was honest enough to admit his mistake to the teacher."
+  },
+  {
+    "word": "BOUND",
+    "level": 2,
+    "pos": "adjective / verb",
+    "def": "Heading toward a specified place or tied securely.",
+    "sentence": "The train is bound for the central station."
+  },
+  {
+    "word": "BRIEF",
+    "level": 2,
+    "pos": "adjective",
+    "def": "Of short duration or concise in expression.",
+    "sentence": "The teacher gave a brief explanation of the contest rules."
+  },
+  {
+    "word": "CANDY",
+    "level": 2,
+    "pos": "noun",
+    "def": "A sweet food made with sugar or chocolate.",
+    "sentence": "Do not eat candy right before your lunch."
+  },
+  {
+    "word": "CHORD",
+    "level": 2,
+    "pos": "noun",
+    "def": "A group of musical notes played together simultaneously.",
+    "sentence": "The musician played a harmonious chord on his guitar."
+  },
+  {
+    "word": "CLAIM",
+    "level": 2,
+    "pos": "verb / noun",
+    "def": "To state or assert that something is true.",
+    "sentence": "She claims to know all fifty intermediate spelling words."
+  },
+  {
+    "word": "CRASH",
+    "level": 2,
+    "pos": "verb / noun",
+    "def": "To collide violently with a loud noise.",
+    "sentence": "Huge waves crash against the rocky coastline."
+  },
+  {
+    "word": "CROWN",
+    "level": 2,
+    "pos": "noun",
+    "def": "A ceremonial ornamental headdress worn by a monarch.",
+    "sentence": "The winner of the competition received a golden crown."
+  },
+  {
+    "word": "CRYPT",
+    "level": 2,
+    "pos": "noun",
+    "def": "An underground room or vault beneath a church.",
+    "sentence": "Historical artifacts were discovered in the ancient crypt."
+  },
+  {
+    "word": "DRAFT",
+    "level": 2,
+    "pos": "noun / verb",
+    "def": "A preliminary version of a piece of writing.",
+    "sentence": "Write a first draft of your speech before finalizing it."
+  },
+  {
+    "word": "EAGLE",
+    "level": 2,
+    "pos": "noun",
+    "def": "A large bird of prey famous for keen vision and strong flight.",
+    "sentence": "An eagle flew high above the canyon cliffs."
+  },
+  {
+    "word": "EQUIP",
+    "level": 2,
+    "pos": "verb",
+    "def": "To supply with necessary tools, materials, or skills.",
+    "sentence": "Our goal is to equip every student for academic success."
+  },
+  {
+    "word": "EXACT",
+    "level": 2,
+    "pos": "adjective",
+    "def": "Accurate and precise in every detail.",
+    "sentence": "Please provide the exact spelling of the word 'EAGLE'."
+  },
+  {
+    "word": "FOCUS",
+    "level": 2,
+    "pos": "verb / noun",
+    "def": "To pay close attention or center on a task.",
+    "sentence": "Focus on the pronunciation before spelling the word."
+  },
+  {
+    "word": "FOSSIL",
+    "level": 2,
+    "pos": "noun",
+    "def": "The preserved remains of a prehistoric organism.",
+    "sentence": "Students examined a fossilized leaf in science class."
+  },
+  {
+    "word": "FRAUD",
+    "level": 2,
+    "pos": "noun",
+    "def": "Deceitful or criminal deception intended to result in gain.",
+    "sentence": "The company investigated cases of financial fraud."
+  },
+  {
+    "word": "GAUGE",
+    "level": 2,
+    "pos": "verb / noun",
+    "def": "An instrument for measuring, or to estimate an amount.",
+    "sentence": "Use a pressure gauge to check the bicycle tires."
+  },
+  {
+    "word": "HAVEN",
+    "level": 2,
+    "pos": "noun",
+    "def": "A place of safety, peacefulness, or refuge.",
+    "sentence": "The quiet library is a haven for studying students."
+  },
+  {
+    "word": "IRATE",
+    "level": 2,
+    "pos": "adjective",
+    "def": "Feeling or characterized by intense anger.",
+    "sentence": "The irate customer demanded an immediate apology."
+  },
+  {
+    "word": "LOGIC",
+    "level": 2,
+    "pos": "noun",
+    "def": "Reasoning conducted according to strict principles of validity.",
+    "sentence": "Use logic and etymology to deduce complex spellings."
+  },
+  {
+    "word": "ACCENT",
+    "level": 2,
+    "pos": "noun",
+    "def": "A distinctive mode of pronunciation of a language.",
+    "sentence": "He speaks English with a clear and distinct accent."
+  },
+  {
+    "word": "ACTIVE",
+    "level": 2,
+    "pos": "adjective",
+    "def": "Engaged in physical or mental energy and movement.",
+    "sentence": "Remaining active helps improve memory and concentration."
+  },
+  {
+    "word": "ADVICE",
+    "level": 2,
+    "pos": "noun",
+    "def": "Guidance or recommendations offered about future actions.",
+    "sentence": "Follow your teacher's advice on daily spelling practice."
+  },
+  {
+    "word": "CAMERA",
+    "level": 2,
+    "pos": "noun",
+    "def": "A device for recording visual images or video.",
+    "sentence": "She took a photo of the classroom with her camera."
+  },
+  {
+    "word": "CLIENT",
+    "level": 2,
+    "pos": "noun",
+    "def": "A person receiving professional or financial services.",
+    "sentence": "The architect presented the building blueprint to his client."
+  },
+  {
+    "word": "COLUMN",
+    "level": 2,
+    "pos": "noun",
+    "def": "An upright pillar or a vertical division of text on a page.",
+    "sentence": "Read the second vocabulary column in your workbook."
+  },
+  {
+    "word": "CUSTOM",
+    "level": 2,
+    "pos": "noun",
+    "def": "A traditional and widely accepted way of behaving.",
+    "sentence": "It is a polite custom to say thank you to your teacher."
+  },
+  {
+    "word": "DAMAGE",
+    "level": 2,
+    "pos": "noun / verb",
+    "def": "Physical harm caused to something that reduces value.",
+    "sentence": "Protect your books so heavy rain does not damage them."
+  },
+  {
+    "word": "DEBATE",
+    "level": 2,
+    "pos": "noun / verb",
+    "def": "A formal discussion on a particular topic in a public meeting.",
+    "sentence": "The students participated in a lively debate about technology."
+  },
+  {
+    "word": "ENERGY",
+    "level": 2,
+    "pos": "noun",
+    "def": "The strength and vitality required for sustained activity.",
+    "sentence": "Eating a balanced breakfast gives you energy for school."
+  },
+  {
+    "word": "ETHICS",
+    "level": 2,
+    "pos": "noun",
+    "def": "Moral principles that govern a person's conduct.",
+    "sentence": "Honesty and fairness are key values in academic ethics."
+  },
+  {
+    "word": "FAMOUS",
+    "level": 2,
+    "pos": "adjective",
+    "def": "Known about by many people across cities or countries.",
+    "sentence": "Yucat\u00e1n is famous for its rich Mayan cultural heritage."
+  },
+  {
+    "word": "FUTURE",
+    "level": 2,
+    "pos": "noun",
+    "def": "The time or period that will happen after the present.",
+    "sentence": "Studying hard today builds a bright educational future."
+  },
+  {
+    "word": "HAVOC",
+    "level": 2,
+    "pos": "noun",
+    "def": "Widespread destruction, confusion, or disorder.",
+    "sentence": "The stormy winds wreaked havoc in the coastal town."
+  },
+  {
+    "word": "MARVEL",
+    "level": 2,
+    "pos": "verb / noun",
+    "def": "To be filled with wonder, astonishment, or admiration.",
+    "sentence": "We marvel at the rapid progress our students are making."
+  },
+  {
+    "word": "MUSIC",
+    "level": 2,
+    "pos": "noun",
+    "def": "Vocal or instrumental sounds combined in a harmonious way.",
+    "sentence": "Listening to instrumental music helps students relax."
+  },
+  {
+    "word": "PHRASE",
+    "level": 2,
+    "pos": "noun",
+    "def": "A small group of words standing together as a unit.",
+    "sentence": "Memorize the key phrase used in the example sentence."
+  },
+  {
+    "word": "PROFIT",
+    "level": 2,
+    "pos": "noun",
+    "def": "A financial gain or benefit obtained from an endeavor.",
+    "sentence": "The school fair raised a profit for new library books."
+  },
+  {
+    "word": "SECRET",
+    "level": 2,
+    "pos": "noun / adjective",
+    "def": "Something kept hidden or unknown to others.",
+    "sentence": "The secret to mastering spelling is daily practice."
+  },
+  {
+    "word": "VESSEL",
+    "level": 2,
+    "pos": "noun",
+    "def": "A ship or large boat, or a container holding liquid.",
+    "sentence": "The ocean vessel sailed across the Gulf of Mexico."
+  },
+  {
+    "word": "NOTEBOOK",
+    "level": 3,
+    "pos": "noun",
+    "def": "A book with blank or ruled pages for recording notes.",
+    "sentence": "Write each difficult word five times in your notebook."
+  },
+  {
+    "word": "SCISSORS",
+    "level": 3,
+    "pos": "noun",
+    "def": "An instrument used for cutting paper, cloth, or string.",
+    "sentence": "Use safety scissors when crafting your project display."
+  },
+  {
+    "word": "BEAUTIFUL",
+    "level": 3,
+    "pos": "adjective",
+    "def": "Pleasing the senses or mind aesthetically.",
+    "sentence": "Chacsink\u00edn has beautiful landscapes and rich culture."
+  },
+  {
+    "word": "WEDNESDAY",
+    "level": 3,
+    "pos": "noun",
+    "def": "The day of the week between Tuesday and Thursday.",
+    "sentence": "Our weekly spelling challenge takes place every Wednesday."
+  },
+  {
+    "word": "DICTIONARY",
+    "level": 3,
+    "pos": "noun",
+    "def": "A reference book listing words and their definitions.",
+    "sentence": "Check the dictionary to confirm word origin and meaning."
+  },
+  {
+    "word": "ADVANTAGE",
+    "level": 3,
+    "pos": "noun",
+    "def": "A condition or circumstance that puts one in a favorable position.",
+    "sentence": "Practicing daily gives you a huge advantage in the bee."
+  },
+  {
+    "word": "CAMPAIGN",
+    "level": 3,
+    "pos": "noun",
+    "def": "An organized course of action to achieve a goal.",
+    "sentence": "The school launched an English reading campaign."
+  },
+  {
+    "word": "CHALLENGE",
+    "level": 3,
+    "pos": "noun / verb",
+    "def": "A call to take part in a contest or a demanding task.",
+    "sentence": "Spelling advanced vocabulary is an exciting challenge."
+  },
+  {
+    "word": "DECIPHER",
+    "level": 3,
+    "pos": "verb",
+    "def": "To convert coded text or difficult handwriting into normal language.",
+    "sentence": "Can you decipher the ancient inscriptions on the wall?"
+  },
+  {
+    "word": "ECCENTRIC",
+    "level": 3,
+    "pos": "adjective",
+    "def": "Unconventional, slightly strange, or quirky behavior.",
+    "sentence": "The genius inventor was known for his eccentric habits."
+  },
+  {
+    "word": "EFFICIENCY",
+    "level": 3,
+    "pos": "noun",
+    "def": "The state of achieving maximum productivity with minimum wasted effort.",
+    "sentence": "Flashcards improve learning efficiency significantly."
+  },
+  {
+    "word": "FASCINATE",
+    "level": 3,
+    "pos": "verb",
+    "def": "To attract strong attention and interest irresistibly.",
+    "sentence": "Stories of space travel fascinate students of all ages."
+  },
+  {
+    "word": "GUARANTEE",
+    "level": 3,
+    "pos": "verb / noun",
+    "def": "A formal assurance that conditions will be fulfilled.",
+    "sentence": "Consistent practice will guarantee steady improvement."
+  },
+  {
+    "word": "HIERARCHY",
+    "level": 3,
+    "pos": "noun",
+    "def": "A system in which items or people are ranked by status.",
+    "sentence": "Words are structured in a hierarchy from basic to advanced."
+  },
+  {
+    "word": "HYPOTHESIS",
+    "level": 3,
+    "pos": "noun",
+    "def": "A proposed explanation made on limited evidence as a starting point.",
+    "sentence": "Test your scientific hypothesis through careful observation."
+  },
+  {
+    "word": "INTEGRITY",
+    "level": 3,
+    "pos": "noun",
+    "def": "The quality of being honest and having strong moral principles.",
+    "sentence": "Demonstrate sportsmanship and integrity during the contest."
+  },
+  {
+    "word": "LIEUTENANT",
+    "level": 3,
+    "pos": "noun",
+    "def": "A rank of commissioned officer in the armed forces.",
+    "sentence": "The navy lieutenant guided the ship safely into port."
+  },
+  {
+    "word": "NUISANCE",
+    "level": 3,
+    "pos": "noun",
+    "def": "A person, thing, or circumstance causing annoyance.",
+    "sentence": "Background noise can be a nuisance during study sessions."
+  },
+  {
+    "word": "OBSTACLE",
+    "level": 3,
+    "pos": "noun",
+    "def": "A thing that blocks one's way or prevents progress.",
+    "sentence": "Determination helps you overcome every obstacle in life."
+  },
+  {
+    "word": "PHILOSOPHY",
+    "level": 3,
+    "pos": "noun",
+    "def": "The study of the fundamental nature of knowledge and reality.",
+    "sentence": "Her philosophy of teaching focuses on student encouragement."
+  }
+];
+
+    // STATE VARIABLES
+    let currentLevelFilter = 0; // 0: All, 1: Basic, 2: Inter, 3: Adv
+    let filteredWords = [...WORDS];
+    let currentFcIndex = 0;
+    let isFcFlipped = false;
+
+    // GAME STATE
+    let gameScore = 0;
+    let gameStreak = 0;
+    let gameHighScore = parseInt(localStorage.getItem('sb_high_score') || '0');
+    let currentGameTarget = null;
+
+    // SOUND SYNTHESIZER (Web Audio API for zero-file-dependency sounds)
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playCorrectSound() {
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+      [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.2, now + idx * 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.3);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + idx * 0.08);
+        osc.stop(now + idx * 0.08 + 0.3);
+      });
+    }
+
+    function playWrongSound() {
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.exponentialRampToValueAtTime(130, now + 0.3);
+      gain.gain.setValueAtTime(0.3, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.3);
+    }
+
+    // TTS SPEECH ENGINE
+    function speakText(text, rate = 0.9) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel(); // cancel active
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = rate;
+        
+        // try selecting US voice
+        const voices = window.speechSynthesis.getVoices();
+        const usVoice = voices.find(v => v.lang.includes('en-US') || v.lang.includes('en'));
+        if (usVoice) utterance.voice = usVoice;
+
+        window.speechSynthesis.speak(utterance);
+      }
+    }
+
+    function speakWord(word) {
+      speakText(word, 0.9);
+    }
+
+    function spellWord(word) {
+      // Spell letter by letter with pauses
+      const letters = word.split('').join(' . ');
+      speakText(letters, 0.75);
+    }
+
+    // STREAK COUNTER (localStorage)
+    function initStreak() {
+      const today = new Date().toISOString().split('T')[0];
+      const lastDate = localStorage.getItem('sb_last_date');
+      let streak = parseInt(localStorage.getItem('sb_streak_count') || '1');
+
+      if (lastDate) {
+        const last = new Date(lastDate);
+        const curr = new Date(today);
+        const diffDays = Math.round((curr - last) / (1000 * 60 * 60 * 24));
+
+        if (diffDays === 1) {
+          streak += 1;
+          localStorage.setItem('sb_streak_count', streak);
+          localStorage.setItem('sb_last_date', today);
+        } else if (diffDays > 1) {
+          streak = 1;
+          localStorage.setItem('sb_streak_count', '1');
+          localStorage.setItem('sb_last_date', today);
+        }
+      } else {
+        localStorage.setItem('sb_last_date', today);
+        localStorage.setItem('sb_streak_count', '1');
+      }
+
+      document.getElementById('streakCount').textContent = streak;
+    }
+
+    // TAB NAVIGATION
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+      if (tabId === 'vocab') {
+        document.querySelectorAll('.tab-btn')[0].classList.add('active');
+        document.getElementById('tab-vocab').classList.add('active');
+      } else if (tabId === 'flashcards') {
+        document.querySelectorAll('.tab-btn')[1].classList.add('active');
+        document.getElementById('tab-flashcards').classList.add('active');
+        renderFlashcard();
+      } else if (tabId === 'game') {
+        document.querySelectorAll('.tab-btn')[2].classList.add('active');
+        document.getElementById('tab-game').classList.add('active');
+        setupGameQuestion();
+      }
+    }
+
+    // FILTER LOGIC
+    function setLevelFilter(lvl, btnEl) {
+      currentLevelFilter = lvl;
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      btnEl.classList.add('active');
+      filterWords();
+    }
+
+    function filterWords() {
+      const query = document.getElementById('searchInput').value.trim().toUpperCase();
+      filteredWords = WORDS.filter(w => {
+        const matchesLvl = (currentLevelFilter === 0) || (w.level === currentLevelFilter);
+        const matchesSearch = w.word.includes(query);
+        return matchesLvl && matchesSearch;
+      });
+
+      renderWordsGrid();
+      currentFcIndex = 0;
+      if (document.getElementById('tab-flashcards').classList.contains('active')) {
+        renderFlashcard();
+      }
+    }
+
+    // RENDER VOCABULARY GRID
+    function renderWordsGrid() {
+      const container = document.getElementById('wordsGrid');
+      if (filteredWords.length === 0) {
+        container.innerHTML = '<div style="grid-column: 1/-1; text-align:center; padding:40px; color:var(--text-muted);">No se encontraron palabras para este filtro.</div>';
+        return;
+      }
+
+      container.innerHTML = filteredWords.map((w, idx) => `
+        <div class="word-card">
+          <div class="card-top">
+            <div class="word-header-left">
+              <span class="word-title">${w.word}</span>
+              <span class="pos-badge">${w.pos}</span>
+            </div>
+            <span class="level-dot dot-${w.level}" title="Nivel ${w.level}"></span>
+          </div>
+          <div class="audio-btns">
+            <button class="btn-audio" onclick="speakWord('${w.word}')">🔊 Escuchar</button>
+            <button class="btn-audio spell" onclick="spellWord('${w.word}')">🔤 Deletrear</button>
+          </div>
+          <div class="clues-section">
+            <button class="clue-toggle" onclick="toggleClue('def-${idx}')">💡 Definición ▾</button>
+            <div class="clue-box" id="def-${idx}">${w.def}</div>
+
+            <button class="clue-toggle" onclick="toggleClue('sen-${idx}')">📝 Oración de Ejemplo ▾</button>
+            <div class="clue-box" id="sen-${idx}">${w.sentence}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleClue(id) {
+      const box = document.getElementById(id);
+      box.classList.toggle('active');
+    }
+
+    // FLASHCARD RENDER & NAVIGATION
+    function renderFlashcard() {
+      if (filteredWords.length === 0) return;
+      if (currentFcIndex >= filteredWords.length) currentFcIndex = 0;
+      
+      const w = filteredWords[currentFcIndex];
+      const fcEl = document.getElementById('flashcardElement');
+      fcEl.classList.remove('is-flipped');
+      isFcFlipped = false;
+
+      document.getElementById('fcWord').textContent = w.word;
+      document.getElementById('fcPos').textContent = w.pos;
+      document.getElementById('fcDef').textContent = w.def;
+      document.getElementById('fcSentence').textContent = `"${w.sentence}"`;
+      document.getElementById('fcSpellingBreakdown').textContent = w.word.split('').join(' - ');
+
+      const dot = document.getElementById('fcLevelDot');
+      dot.className = `level-dot dot-${w.level}`;
+
+      document.getElementById('fcTracker').textContent = `${currentFcIndex + 1} / ${filteredWords.length}`;
+    }
+
+    function flipCard() {
+      const fcEl = document.getElementById('flashcardElement');
+      fcEl.classList.toggle('is-flipped');
+      isFcFlipped = !isFcFlipped;
+    }
+
+    function prevFlashcard() {
+      if (filteredWords.length === 0) return;
+      currentFcIndex = (currentFcIndex - 1 + filteredWords.length) % filteredWords.length;
+      renderFlashcard();
+    }
+
+    function nextFlashcard() {
+      if (filteredWords.length === 0) return;
+      currentFcIndex = (currentFcIndex + 1) % filteredWords.length;
+      renderFlashcard();
+    }
+
+    function randomFlashcard() {
+      if (filteredWords.length === 0) return;
+      currentFcIndex = Math.floor(Math.random() * filteredWords.length);
+      renderFlashcard();
+    }
+
+    function speakCurrentFcWord() {
+      if (filteredWords[currentFcIndex]) speakWord(filteredWords[currentFcIndex].word);
+    }
+    function spellCurrentFcWord() {
+      if (filteredWords[currentFcIndex]) spellWord(filteredWords[currentFcIndex].word);
+    }
+    function speakCurrentFcSentence() {
+      if (filteredWords[currentFcIndex]) speakText(filteredWords[currentFcIndex].sentence, 0.9);
+    }
+
+    // LISTENING CHALLENGE GAME LOGIC
+    function setupGameQuestion() {
+      const pool = (currentLevelFilter === 0) ? WORDS : WORDS.filter(w => w.level === currentLevelFilter);
+      if (pool.length === 0) return;
+
+      currentGameTarget = pool[Math.floor(Math.random() * pool.length)];
+
+      // Pick 3 distractors
+      const distractors = pool.filter(w => w.word !== currentGameTarget.word);
+      distractors.sort(() => 0.5 - Math.random());
+      const options = [currentGameTarget, ...distractors.slice(0, 3)];
+      options.sort(() => 0.5 - Math.random());
+
+      // Reset hint box
+      const hintBox = document.getElementById('gameHintBox');
+      hintBox.style.display = 'none';
+      hintBox.textContent = '';
+
+      // Render option buttons
+      const grid = document.getElementById('optionsGrid');
+      grid.innerHTML = options.map(opt => `
+        <button class="btn-option" onclick="checkGameAnswer(this, '${opt.word}')">${opt.word}</button>
+      `).join('');
+
+      document.getElementById('gameHighScore').textContent = gameHighScore;
+
+      // Auto play audio
+      setTimeout(() => speakWord(currentGameTarget.word), 300);
+    }
+
+    function playGameTargetAudio() {
+      if (currentGameTarget) speakWord(currentGameTarget.word);
+    }
+
+    function toggleGameHint(type) {
+      if (!currentGameTarget) return;
+      const hintBox = document.getElementById('gameHintBox');
+      if (type === 'def') hintBox.textContent = `💡 Definición: ${currentGameTarget.def}`;
+      else if (type === 'sentence') hintBox.textContent = `📝 Oración: ${currentGameTarget.sentence}`;
+      else if (type === 'spell') hintBox.textContent = `🔤 Deletreo: ${currentGameTarget.word.split('').join(' - ')}`;
+      hintBox.style.display = 'block';
+    }
+
+    function checkGameAnswer(btnEl, selectedWord) {
+      const allBtns = document.querySelectorAll('.btn-option');
+      allBtns.forEach(b => b.disabled = true);
+
+      if (selectedWord === currentGameTarget.word) {
+        btnEl.classList.add('correct');
+        playCorrectSound();
+        gameScore += 10;
+        gameStreak += 1;
+
+        if (gameScore > gameHighScore) {
+          gameHighScore = gameScore;
+          localStorage.setItem('sb_high_score', gameHighScore);
+        }
+
+        showToastApplause();
+        setTimeout(setupGameQuestion, 1600);
+      } else {
+        btnEl.classList.add('wrong');
+        playWrongSound();
+        gameStreak = 0;
+
+        // Highlight correct
+        allBtns.forEach(b => {
+          if (b.textContent === currentGameTarget.word) b.classList.add('correct');
+        });
+      }
+
+      document.getElementById('gameScore').textContent = gameScore;
+      document.getElementById('gameStreak').textContent = gameStreak;
+      document.getElementById('gameHighScore').textContent = gameHighScore;
+    }
+
+    function showToastApplause() {
+      const toast = document.getElementById('toastApplause');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 1500);
+    }
+
+    // MODAL CONTROL
+    function openModal(id) {
+      document.getElementById(id).classList.add('active');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+
+    // INITIALIZATION
+    window.addEventListener('DOMContentLoaded', () => {
+      initStreak();
+      renderWordsGrid();
+    });
+  </script>
+</body>
+</html>
