@@ -3,7 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Spelling Bee Trainer 2027 - Nivel Secundaria</title>
+  <title>Spelling bee trainer 2027 - Nivel Secundaria</title>
+  <!-- Icons and Web App settings for iOS & Web -->
+  <link rel="apple-touch-icon" href="icon_bee.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icon_bee.png">
+  <link rel="icon" type="image/png" href="icon_bee.png">
+  <link rel="shortcut icon" href="icon_bee.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Spelling Bee 2027">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -675,15 +684,18 @@
           <span class="brand-logo">🐝</span>
           <div>
             <h1>Spelling Bee Trainer 2027</h1>
-            <div class="subtitle">1er Grado de Secundaria • Chacsinkín, Yucatán</div>
+            <div class="subtitle">Nivel Secundaria • Chacsinkín, Yucatán</div>
           </div>
         </div>
         <div class="header-widgets">
+          <div class="user-badge" id="userWidget" onclick="openModal('modalStudentAuth')" title="Haz clic para cambiar de alumno" style="background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.4); color: #60a5fa; padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; cursor: pointer;">
+            👤 <span id="currentStudentName">Seleccionar Alumno</span>
+          </div>
           <div class="streak-badge" id="streakWidget" title="Días consecutivos practicando">
             🔥 <span id="streakCount">1</span> Días
           </div>
           <button class="btn-header" onclick="openModal('modalParents')">👨‍👩‍👧‍👦 Padres</button>
-          <button class="btn-header" onclick="openModal('modalTeacher')">👨‍🏫 Tutor</button>
+          <button class="btn-header" onclick="openModal('modalTeacher')">👨‍🏫 Jose Luis Sanchez</button>
         </div>
       </div>
     </div>
@@ -805,7 +817,7 @@
         <div style="font-size:13px; font-weight:700; color:var(--accent-amber);">Docente de Inglés en Chacsinkín, Yucatán</div>
         <div style="font-size:12px; color:var(--text-muted); background:#0f172a; padding:6px 12px; border-radius:8px;">Cédula Profesional No. 15885511</div>
         <p style="font-size:13px; color:#cbd5e1; line-height:1.5; text-align:left; margin-top:8px;">
-          Esta aplicación interactiva ha sido concebida e implementada para impulsar la preparación de nuestros alumnos de 1.er grado de secundaria con miras al <strong>Concurso Estatal de Spelling Bee en abril de 2027</strong>. A través del uso de inteligencia de audio y práctica adaptativa, buscamos fortalecer el dominio etimológico, ortográfico y auditivo de nuestros estudiantes.
+          Esta aplicación interactiva ha sido concebida e implementada para impulsar la preparación de nuestros alumnos de nivel secundaria con miras al <strong>Concurso Estatal de Spelling Bee en abril de 2027</strong>. A través del uso de inteligencia de audio y práctica adaptativa, buscamos fortalecer el dominio etimológico, ortográfico y auditivo de nuestros estudiantes.
         </p>
       </div>
     </div>
@@ -1923,6 +1935,133 @@
       initStreak();
       renderWordsGrid();
     });
-  </script>
+  
+    // GOOGLE SHEETS INTEGRATION & STUDENT AUTH SYSTEM
+    const GOOGLE_SHEET_WEBHOOK_URL = ""; // Pega aquí la URL de tu Google Apps Script desplegado
+
+    const STUDENT_PINS = {
+      "1. Alumno 01": "101",
+      "2. Alumno 02": "102",
+      "3. Alumno 03": "103",
+      "4. Alumno 04": "104",
+      "5. Alumno 05": "105",
+      "6. Alumno 06": "106",
+      "7. Alumno 07": "107",
+      "8. Alumno 08": "108",
+      "9. Alumno 09": "109",
+      "10. Alumno 10": "110"
+    };
+
+    function initStudentAuth() {
+      const savedStudent = localStorage.getItem('sb_student_name');
+      if (savedStudent) {
+        document.getElementById('currentStudentName').textContent = savedStudent;
+      } else {
+        setTimeout(() => { openModal('modalStudentAuth'); }, 600);
+      }
+    }
+
+    function loginStudent() {
+      const select = document.getElementById('studentSelect');
+      const pinInput = document.getElementById('studentPin');
+      const errorDiv = document.getElementById('authError');
+      const selectedName = select.value;
+      const enteredPin = pinInput.value.trim();
+
+      if (!selectedName) {
+        errorDiv.textContent = "Por favor selecciona tu nombre.";
+        errorDiv.style.display = "block";
+        return;
+      }
+
+      const validPin = STUDENT_PINS[selectedName] || "101";
+      if (enteredPin !== validPin) {
+        errorDiv.textContent = "NIP incorrecto para este alumno.";
+        errorDiv.style.display = "block";
+        return;
+      }
+
+      errorDiv.style.display = "none";
+      localStorage.setItem('sb_student_name', selectedName);
+      document.getElementById('currentStudentName').textContent = selectedName;
+      closeModal('modalStudentAuth');
+      
+      sendAnalytics({ evento: "Inicio de Sesión", detalles: "Acceso con NIP" });
+    }
+
+    function setGuestMode() {
+      localStorage.setItem('sb_student_name', 'Invitado');
+      document.getElementById('currentStudentName').textContent = 'Invitado';
+      closeModal('modalStudentAuth');
+    }
+
+    function sendAnalytics(data) {
+      if (!GOOGLE_SHEET_WEBHOOK_URL) return;
+      const studentName = localStorage.getItem('sb_student_name') || 'Desconocido';
+      const payload = {
+        fecha: new Date().toLocaleString('es-MX'),
+        alumno: studentName,
+        evento: data.evento || 'Práctica',
+        puntaje: data.puntaje || 'N/A',
+        racha: localStorage.getItem('sb_streak_count') || '1',
+        detalles: data.detalles || ''
+      };
+
+      try {
+        fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) {
+        console.log('Analytics send error:', e);
+      }
+    }
+
+    // Call initStudentAuth on window load
+    window.addEventListener('DOMContentLoaded', () => {
+      initStudentAuth();
+    });
+
+</script>
+
+  <!-- MODAL IDENTIFICACIÓN DE ALUMNO -->
+  <div class="modal-overlay" id="modalStudentAuth">
+    <div class="modal-card" style="max-width: 420px; text-align: center;">
+      <button class="modal-close" onclick="closeModal('modalStudentAuth')">✕</button>
+      <div style="font-size:40px; margin-bottom:8px;">🎓</div>
+      <h2 style="font-size:20px; font-weight:800; color:#60a5fa; margin-bottom:6px;">Ingreso de Alumnos</h2>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:16px;">Selecciona tu nombre e ingresa tu NIP de 3 dígitos para registrar tus avances y puntos de racha.</p>
+      
+      <div style="text-align:left; margin-bottom:12px;">
+        <label style="font-size:12px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">Nombre del Alumno:</label>
+        <select id="studentSelect" style="width:100%; padding:10px 12px; background:#0f172a; border:1px solid #334155; border-radius:8px; color:var(--text-main); font-size:14px;">
+          <option value="">-- Selecciona tu nombre --</option>
+          <option value="1. Alumno 01">1. Alumno 01</option>
+          <option value="2. Alumno 02">2. Alumno 02</option>
+          <option value="3. Alumno 03">3. Alumno 03</option>
+          <option value="4. Alumno 04">4. Alumno 04</option>
+          <option value="5. Alumno 05">5. Alumno 05</option>
+          <option value="6. Alumno 06">6. Alumno 06</option>
+          <option value="7. Alumno 07">7. Alumno 07</option>
+          <option value="8. Alumno 08">8. Alumno 08</option>
+          <option value="9. Alumno 09">9. Alumno 09</option>
+          <option value="10. Alumno 10">10. Alumno 10</option>
+        </select>
+      </div>
+
+      <div style="text-align:left; margin-bottom:16px;">
+        <label style="font-size:12px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">NIP de Acceso (3 dígitos):</label>
+        <input type="password" id="studentPin" placeholder="Ej. 101" maxlength="4" style="width:100%; padding:10px 12px; background:#0f172a; border:1px solid #334155; border-radius:8px; color:var(--text-main); font-size:14px; text-align:center; letter-spacing:4px;">
+      </div>
+
+      <div id="authError" style="color:var(--accent-red); font-size:12px; margin-bottom:12px; display:none;">NIP incorrecto. Intenta de nuevo.</div>
+
+      <button class="btn-primary" onclick="loginStudent()" style="width:100%; padding:12px; font-size:14px; font-weight:700; border-radius:8px; margin-bottom:8px;">🚀 Iniciar Práctica</button>
+      <button style="background:transparent; border:none; color:var(--text-muted); font-size:12px; text-decoration:underline; cursor:pointer;" onclick="setGuestMode()">Entrar como Invitado / Modo Libre</button>
+    </div>
+  </div>
+
 </body>
 </html>
