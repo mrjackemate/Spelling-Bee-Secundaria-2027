@@ -1594,31 +1594,75 @@
       osc.stop(now + 0.3);
     }
 
-    // TTS SPEECH ENGINE
-    function speakText(text, rate = 0.9) {
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel(); // cancel active
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = 'en-US';
-        utterance.rate = rate;
-        
-        // try selecting US voice
-        const voices = window.speechSynthesis.getVoices();
-        const usVoice = voices.find(v => v.lang.includes('en-US') || v.lang.includes('en'));
-        if (usVoice) utterance.voice = usVoice;
+    // TTS SPEECH ENGINE (Optimized for iOS WebKit & Android Chrome)
+    let voicesLoaded = false;
+    let usVoiceSelected = null;
 
-        window.speechSynthesis.speak(utterance);
+    function loadVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      if (voices.length > 0) {
+        voicesLoaded = true;
+        usVoiceSelected = voices.find(v => (v.lang === 'en-US' || v.lang === 'en_US') && v.localService) ||
+                          voices.find(v => v.lang.includes('en-US') || v.lang.includes('en_US')) ||
+                          voices.find(v => v.lang.startsWith('en'));
       }
     }
 
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      if (window.speechSynthesis.onvoiceschanged !== undefined) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+      }
+
+      // iOS Warmup / Unlock on first user gesture
+      const unlockAudio = () => {
+        loadVoices();
+        const dummy = new SpeechSynthesisUtterance('');
+        dummy.volume = 0;
+        window.speechSynthesis.speak(dummy);
+        document.removeEventListener('touchstart', unlockAudio);
+        document.removeEventListener('click', unlockAudio);
+      };
+      document.addEventListener('touchstart', unlockAudio, { once: true });
+      document.addEventListener('click', unlockAudio, { once: true });
+    }
+
+    function speakText(text, rate = 0.9) {
+      if (!('speechSynthesis' in window)) return;
+
+      // On iOS WebKit, calling cancel() when not speaking can break SpeechSynthesis
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+      }
+
+      loadVoices();
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      utterance.rate = rate;
+      utterance.pitch = 1.0;
+      utterance.volume = 1.0;
+
+      if (usVoiceSelected) {
+        utterance.voice = usVoiceSelected;
+      }
+
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+      }
+
+      window.speechSynthesis.speak(utterance);
+    }
+
     function speakWord(word) {
-      speakText(word, 0.9);
+      speakText(word, 0.85);
     }
 
     function spellWord(word) {
-      // Spell letter by letter with pauses
-      const letters = word.split('').join(' . ');
-      speakText(letters, 0.75);
+      // For iOS & Android letter spelling, uppercase letters separated by ', ' work best
+      const letters = word.toUpperCase().split('').join(', ');
+      speakText(letters, 0.7);
     }
 
     // STREAK COUNTER (localStorage)
