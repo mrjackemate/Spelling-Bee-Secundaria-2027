@@ -1899,15 +1899,27 @@
         }
 
         showToastApplause();
+        sendAnalytics({
+          evento: "Listening Challenge",
+          puntaje: gameScore + " pts (Racha: " + gameStreak + ")",
+          detalles: "Acierto: " + currentGameTarget.word
+        });
         setTimeout(setupGameQuestion, 1600);
       } else {
         btnEl.classList.add('wrong');
         playWrongSound();
+        const wrongTarget = currentGameTarget.word;
         gameStreak = 0;
 
         // Highlight correct
         allBtns.forEach(b => {
           if (b.textContent === currentGameTarget.word) b.classList.add('correct');
+        });
+
+        sendAnalytics({
+          evento: "Listening Challenge",
+          puntaje: gameScore + " pts",
+          detalles: "Incorrecta: " + wrongTarget + " (Eligió: " + selectedWord + ")"
         });
       }
 
@@ -1937,7 +1949,7 @@
     });
   
     // GOOGLE SHEETS INTEGRATION & STUDENT AUTH SYSTEM
-    const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzZ7RXI8hs2BSmu5Gd5IcH2C6wUrF0wZ_n_jcwqGyhkvKtPYvVohIK-Io_kiFpXAjOp/exec"; 
+    const GOOGLE_SHEET_WEBHOOK_URL = ""; // Pega aquí la URL de tu Google Apps Script desplegado
 
     const STUDENT_PINS = {
       "1. Alumno 01": "101",
@@ -1983,6 +1995,7 @@
 
       errorDiv.style.display = "none";
       localStorage.setItem('sb_student_name', selectedName);
+      localStorage.setItem('sb_student_nip', enteredPin);
       document.getElementById('currentStudentName').textContent = selectedName;
       closeModal('modalStudentAuth');
       
@@ -1996,11 +2009,12 @@
     }
 
     function sendAnalytics(data) {
-      if (!GOOGLE_SHEET_WEBHOOK_URL) return;
+      if (!GOOGLE_SHEET_WEBHOOK_URL || GOOGLE_SHEET_WEBHOOK_URL.trim() === "") return;
       const studentName = localStorage.getItem('sb_student_name') || 'Desconocido';
       const payload = {
         fecha: new Date().toLocaleString('es-MX'),
         alumno: studentName,
+        nip: localStorage.getItem('sb_student_nip') || 'N/A',
         evento: data.evento || 'Práctica',
         puntaje: data.puntaje || 'N/A',
         racha: localStorage.getItem('sb_streak_count') || '1',
@@ -2011,7 +2025,8 @@
         fetch(GOOGLE_SHEET_WEBHOOK_URL, {
           method: 'POST',
           mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
+          cache: 'no-cache',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
       } catch (e) {
