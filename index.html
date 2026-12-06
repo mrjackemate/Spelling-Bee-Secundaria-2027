@@ -1,6 +1,6 @@
 <!--
   ================================================================
-  SPELLING BEE TRAINER 2027 - NIVEL SECUNDARIA (v1.0.0)
+  SPELLING BEE TRAINER 2027 - NIVEL SECUNDARIA (v1.1.0)
   Diseñado y Desarrollado por: Lic. Jose Luis Sanchez
   Chacsinkín, Yucatán, México.
   © 2026-2027 Todos los derechos reservados.
@@ -564,6 +564,114 @@
       justify-content: center;
     }
 
+
+    .official-mode-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fde68a;
+    }
+
+    .switch-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .switch-input {
+      accent-color: var(--accent-amber);
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .timer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #34d399;
+      font-size: 15px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      transition: all 0.2s;
+    }
+
+    .timer-badge.timer-warning {
+      background: rgba(245, 158, 11, 0.2);
+      border-color: var(--accent-amber);
+      color: #fbbf24;
+    }
+
+    .timer-badge.timer-danger {
+      background: rgba(239, 68, 68, 0.25);
+      border-color: var(--accent-red);
+      color: #f87171;
+      animation: pulseTimer 0.8s infinite alternate;
+    }
+
+    @keyframes pulseTimer {
+      from { transform: scale(1); }
+      to { transform: scale(1.06); }
+    }
+
+    .btn-game-hint:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+
+    .btn-restart-phrase {
+      background: rgba(139, 92, 246, 0.18);
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      color: #ddd6fe;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-restart-phrase:hover {
+      background: rgba(139, 92, 246, 0.35);
+    }
+
+    .segey-alerts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .segey-alert-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fbbf24;
+    }
+
+    .segey-alert-badge.sign-badge {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #38bdf8;
+    }
+
     .btn-game-hint {
       background: #334155;
       border: none;
@@ -664,6 +772,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 20%; /* Ajuste vertical para evitar recorte de frente */
     }
 
     /* TOAST / VIRTUAL APPLAUSE */
@@ -757,6 +866,7 @@
                 <span id="fcLevelDot" class="level-dot dot-1"></span>
               </div>
               <div class="fc-word" id="fcWord">BOOK</div>
+              <div class="segey-alerts" id="fcRuleAlerts" style="justify-content:center;"></div>
               <div class="audio-btns" style="width:100%;" onclick="event.stopPropagation()">
                 <button class="btn-audio" onclick="speakCurrentFcWord()">🔊 Escuchar</button>
                 <button class="btn-audio spell" onclick="spellCurrentFcWord()">🔤 Deletrear</button>
@@ -788,6 +898,13 @@
     <!-- TAB 3: LISTENING CHALLENGE -->
     <div id="tab-game" class="tab-content">
       <div class="game-container">
+        <div class="official-mode-bar">
+          <label class="switch-label">
+            <input type="checkbox" id="officialModeToggle" class="switch-input" checked onchange="toggleOfficialMode()">
+            <span>🏆 Modo Concurso SEGEY (30s • 1 comodín • Sin correcciones)</span>
+          </label>
+        </div>
+
         <div class="score-board">
           <div class="score-item">
             <span class="score-val" id="gameScore">0</span>
@@ -804,12 +921,17 @@
         </div>
 
         <div class="audio-prompt-box">
-          <button class="btn-big-play" onclick="playGameTargetAudio()">🔊</button>
-          <div style="font-size:13px; font-weight:600; color:var(--text-muted);">Escucha atentamente y elige la palabra correcta</div>
+          <div id="gameTimer" class="timer-badge">⏱️ 30s</div>
+          <button class="btn-big-play" id="btnBigPlay" onclick="playGameTargetAudio()">🔊</button>
+          <div style="font-size:13px; font-weight:600; color:var(--text-muted); text-align:center;">
+            Escucha la palabra. Tienes máximo 30s antes de iniciar a deletrear.
+          </div>
           <div class="game-hints">
-            <button class="btn-game-hint" onclick="toggleGameHint('def')">💡 Definición</button>
-            <button class="btn-game-hint" onclick="toggleGameHint('sentence')">📝 Oración</button>
-            <button class="btn-game-hint" onclick="toggleGameHint('spell')">🔤 Deletreo</button>
+            <button class="btn-game-hint" id="btnRepeatAudio" onclick="useRepeatWildcard()">🔁 Repetir (1/1)</button>
+            <button class="btn-game-hint" id="btnHintDef" onclick="toggleGameHint('def')">💡 Definición (1/1)</button>
+            <button class="btn-game-hint" id="btnHintSen" onclick="toggleGameHint('sentence')">📝 Oración (1/1)</button>
+            <button class="btn-game-hint" id="btnHintSpell" onclick="toggleGameHint('spell')" style="display:none;">🔤 Deletreo</button>
+            <button class="btn-restart-phrase" id="btnStartAgain" onclick="practiceStartAgain()">🗣️ "May I start again?"</button>
           </div>
           <div class="clue-box" id="gameHintBox"></div>
         </div>
@@ -823,7 +945,7 @@
   <!-- FOOTER CREDITOS & VERSION -->
   <footer style="text-align: center; padding: 24px 20px; border-top: 1px solid var(--card-border); margin-top: 40px; font-size: 12px; color: var(--text-muted);">
     <p style="margin-bottom: 6px;">
-      <strong>Spelling Bee Trainer 2027</strong> v1.0.0 • Diseñado por <strong>Lic. Jose Luis Sanchez</strong> © 2026-2027
+      <strong>Spelling Bee Trainer 2027</strong> v1.1.0 • Diseñado por <strong>Lic. Jose Luis Sanchez</strong> © 2026-2027
     </p>
     <p style="font-size: 11px; opacity: 0.8;">
       Chacsinkín, Yucatán • Todos los derechos reservados • 
@@ -844,7 +966,7 @@
         <div style="font-size:13px; font-weight:700; color:var(--accent-amber);">Docente de Inglés en Chacsinkín, Yucatán</div>
         <div style="font-size:12px; color:var(--text-muted); background:#0f172a; padding:6px 12px; border-radius:8px;">Cédula Profesional No. 15885511</div>
         <p style="font-size:13px; color:#cbd5e1; line-height:1.5; text-align:left; margin-top:8px;">
-          Esta aplicación interactiva ha sido concebida e implementada para impulsar la preparación de nuestros alumnos de nivel secundaria con miras al <strong>Concurso Estatal de Spelling Bee en abril de 2027</strong>. A través del uso de inteligencia de audio y práctica adaptativa, buscamos fortalecer el dominio etimológico, ortográfico y auditivo de nuestros estudiantes.
+          Esta aplicación interactiva ha sido concebida e implementada para impulsar la preparación de nuestros alumnos de nivel secundaria con miras al <strong>Concurso Estatal de Spelling Bee 2027 (fechas sujetas a convocatoria oficial)</strong>. A través del uso de inteligencia de audio y práctica adaptativa, buscamos fortalecer el dominio etimológico, ortográfico y auditivo de nuestros estudiantes.
         </p>
       </div>
     </div>
@@ -1699,9 +1821,37 @@
     }
 
     function spellWord(word) {
-      // For iOS & Android letter spelling, uppercase letters separated by ', ' work best
-      const letters = word.toUpperCase().split('').join(', ');
-      speakText(letters, 0.7);
+      // Strict SEGEY spelling: never say "double", pronounce each repeated letter separately and verbalize signs
+      const chars = word.toUpperCase().split('');
+      const spokenParts = chars.map((ch, idx) => {
+        if (ch === '-') return 'hyphen';
+        if (ch === "'") return 'apostrophe';
+        if (ch === ' ') return 'space';
+        return ch;
+      });
+      const letters = spokenParts.join(', ');
+      speakText(letters, 0.65);
+    }
+
+    function getWordRuleAlertsHtml(wordObj) {
+      const w = typeof wordObj === 'string' ? wordObj : wordObj.word;
+      const alerts = [];
+      if (/(.)\1/i.test(w)) {
+        alerts.push('<span class="segey-alert-badge">⚠️ Cero "double": di cada letra dos veces</span>');
+      }
+      if (wordObj && wordObj.capital) {
+        alerts.push('<span class="segey-alert-badge sign-badge">🔠 Di "Capital Letter"</span>');
+      }
+      if (w.includes('-')) {
+        alerts.push('<span class="segey-alert-badge sign-badge">➖ Di "hyphen"</span>');
+      }
+      if (w.includes("'")) {
+        alerts.push('<span class="segey-alert-badge sign-badge">' Di "apostrophe"</span>');
+      }
+      if (w.includes(' ')) {
+        alerts.push('<span class="segey-alert-badge sign-badge">␣ Di "space"</span>');
+      }
+      return alerts.join('');
     }
 
     // STREAK COUNTER (localStorage)
@@ -1734,6 +1884,7 @@
 
     // TAB NAVIGATION
     function switchTab(tabId) {
+      stopGameTimer();
       document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
       document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
 
@@ -1791,6 +1942,7 @@
             </div>
             <span class="level-dot dot-${w.level}" title="Nivel ${w.level}"></span>
           </div>
+          <div class="segey-alerts">${getWordRuleAlertsHtml(w)}</div>
           <div class="audio-btns">
             <button class="btn-audio" onclick="speakWord('${w.word}')">🔊 Escuchar</button>
             <button class="btn-audio spell" onclick="spellWord('${w.word}')">🔤 Deletrear</button>
@@ -1822,6 +1974,7 @@
       isFcFlipped = false;
 
       document.getElementById('fcWord').textContent = w.word;
+      document.getElementById('fcRuleAlerts').innerHTML = getWordRuleAlertsHtml(w);
       document.getElementById('fcPos').textContent = w.pos;
       document.getElementById('fcDef').textContent = w.def;
       document.getElementById('fcSentence').textContent = `"${w.sentence}"`;
@@ -1867,8 +2020,111 @@
       if (filteredWords[currentFcIndex]) speakText(filteredWords[currentFcIndex].sentence, 0.9);
     }
 
-    // LISTENING CHALLENGE GAME LOGIC
+    // LISTENING CHALLENGE GAME LOGIC (SEGEY OFFICIAL RULES)
+    let gameTimerInterval = null;
+    let gameTimeLeft = 30;
+    let roundFinished = false;
+    let wildcardsUsed = { repeat: false, def: false, sentence: false };
+
+    function isOfficialMode() {
+      const el = document.getElementById('officialModeToggle');
+      return el ? el.checked : true;
+    }
+
+    function toggleOfficialMode() {
+      const official = isOfficialMode();
+      const spellBtn = document.getElementById('btnHintSpell');
+      if (spellBtn) spellBtn.style.display = official ? 'none' : 'inline-block';
+      const timerEl = document.getElementById('gameTimer');
+      if (timerEl) timerEl.style.display = official ? 'inline-flex' : 'none';
+      setupGameQuestion();
+    }
+
+    function stopGameTimer() {
+      if (gameTimerInterval) {
+        clearInterval(gameTimerInterval);
+        gameTimerInterval = null;
+      }
+    }
+
+    function startGameTimer() {
+      stopGameTimer();
+      const timerEl = document.getElementById('gameTimer');
+      if (!isOfficialMode()) {
+        if (timerEl) timerEl.style.display = 'none';
+        return;
+      }
+      gameTimeLeft = 30;
+      if (timerEl) {
+        timerEl.style.display = 'inline-flex';
+        timerEl.className = 'timer-badge';
+        timerEl.textContent = `⏱️ ${gameTimeLeft}s`;
+      }
+      gameTimerInterval = setInterval(() => {
+        gameTimeLeft -= 1;
+        if (timerEl) {
+          timerEl.textContent = `⏱️ ${gameTimeLeft}s`;
+          if (gameTimeLeft <= 5) timerEl.className = 'timer-badge timer-danger';
+          else if (gameTimeLeft <= 10) timerEl.className = 'timer-badge timer-warning';
+        }
+        if (gameTimeLeft <= 0) {
+          stopGameTimer();
+          handleTimeOut();
+        }
+      }, 1000);
+    }
+
+    function handleTimeOut() {
+      if (roundFinished) return;
+      roundFinished = true;
+      const allBtns = document.querySelectorAll('.btn-option');
+      allBtns.forEach(b => {
+        b.disabled = true;
+        if (b.textContent === currentGameTarget.word) b.classList.add('correct');
+      });
+      playWrongSound();
+      gameStreak = 0;
+      document.getElementById('gameStreak').textContent = gameStreak;
+
+      const hintBox = document.getElementById('gameHintBox');
+      hintBox.textContent = `⏰ ¡Tiempo agotado! El límite oficial es de 30 segundos. Palabra correcta: ${currentGameTarget.word}`;
+      hintBox.style.display = 'block';
+
+      sendAnalytics({
+        evento: "Listening Challenge",
+        puntaje: gameScore + " pts",
+        detalles: "Tiempo agotado (30s): " + currentGameTarget.word
+      });
+    }
+
+    function resetWildcardsUI() {
+      wildcardsUsed = { repeat: false, def: false, sentence: false };
+      const official = isOfficialMode();
+      const btnRep = document.getElementById('btnRepeatAudio');
+      const btnDef = document.getElementById('btnHintDef');
+      const btnSen = document.getElementById('btnHintSen');
+      const btnSpell = document.getElementById('btnHintSpell');
+
+      if (btnRep) {
+        btnRep.disabled = false;
+        btnRep.textContent = official ? '🔁 Repetir (1/1)' : '🔁 Repetir';
+      }
+      if (btnDef) {
+        btnDef.disabled = false;
+        btnDef.textContent = official ? '💡 Definición (1/1)' : '💡 Definición';
+      }
+      if (btnSen) {
+        btnSen.disabled = false;
+        btnSen.textContent = official ? '📝 Oración (1/1)' : '📝 Oración';
+      }
+      if (btnSpell) {
+        btnSpell.style.display = official ? 'none' : 'inline-block';
+      }
+    }
+
     function setupGameQuestion() {
+      stopGameTimer();
+      roundFinished = false;
       const pool = (currentLevelFilter === 0) ? WORDS : WORDS.filter(w => w.level === currentLevelFilter);
       if (pool.length === 0) return;
 
@@ -1880,10 +2136,11 @@
       const options = [currentGameTarget, ...distractors.slice(0, 3)];
       options.sort(() => 0.5 - Math.random());
 
-      // Reset hint box
+      // Reset hint box & wildcards
       const hintBox = document.getElementById('gameHintBox');
       hintBox.style.display = 'none';
       hintBox.textContent = '';
+      resetWildcardsUI();
 
       // Render option buttons
       const grid = document.getElementById('optionsGrid');
@@ -1893,24 +2150,76 @@
 
       document.getElementById('gameHighScore').textContent = gameHighScore;
 
-      // Auto play audio
-      setTimeout(() => speakWord(currentGameTarget.word), 300);
+      // Auto play audio and start 30s official timer
+      setTimeout(() => {
+        speakWord(currentGameTarget.word);
+        startGameTimer();
+      }, 300);
     }
 
     function playGameTargetAudio() {
-      if (currentGameTarget) speakWord(currentGameTarget.word);
+      if (!currentGameTarget) return;
+      if (isOfficialMode() && !roundFinished) {
+        useRepeatWildcard();
+      } else {
+        speakWord(currentGameTarget.word);
+      }
+    }
+
+    function useRepeatWildcard() {
+      if (!currentGameTarget) return;
+      if (isOfficialMode() && !roundFinished) {
+        if (wildcardsUsed.repeat) return;
+        wildcardsUsed.repeat = true;
+        const btnRep = document.getElementById('btnRepeatAudio');
+        if (btnRep) {
+          btnRep.disabled = true;
+          btnRep.textContent = '🔁 Repetir (0/1)';
+        }
+      }
+      speakWord(currentGameTarget.word);
+    }
+
+    function practiceStartAgain() {
+      speakText("May I start again?", 0.85);
+      const hintBox = document.getElementById('gameHintBox');
+      hintBox.textContent = '🗣️ Frase oficial: "May I start again?" — Úsala solo si aún NO has dicho ninguna letra incorrecta.';
+      hintBox.style.display = 'block';
     }
 
     function toggleGameHint(type) {
       if (!currentGameTarget) return;
+      const official = isOfficialMode();
       const hintBox = document.getElementById('gameHintBox');
-      if (type === 'def') hintBox.textContent = `💡 Definición: ${currentGameTarget.def}`;
-      else if (type === 'sentence') hintBox.textContent = `📝 Oración: ${currentGameTarget.sentence}`;
-      else if (type === 'spell') hintBox.textContent = `🔤 Deletreo: ${currentGameTarget.word.split('').join(' - ')}`;
+
+      if (type === 'def') {
+        if (official && !roundFinished) {
+          if (wildcardsUsed.def) return;
+          wildcardsUsed.def = true;
+          const btnDef = document.getElementById('btnHintDef');
+          if (btnDef) { btnDef.disabled = true; btnDef.textContent = '💡 Definición (0/1)'; }
+        }
+        hintBox.textContent = `💡 Definición: ${currentGameTarget.def}`;
+      } else if (type === 'sentence') {
+        if (official && !roundFinished) {
+          if (wildcardsUsed.sentence) return;
+          wildcardsUsed.sentence = true;
+          const btnSen = document.getElementById('btnHintSen');
+          if (btnSen) { btnSen.disabled = true; btnSen.textContent = '📝 Oración (0/1)'; }
+        }
+        hintBox.textContent = `📝 Oración: ${currentGameTarget.sentence}`;
+      } else if (type === 'spell') {
+        if (official) return;
+        hintBox.textContent = `🔤 Deletreo: ${currentGameTarget.word.split('').join(' - ')}`;
+      }
       hintBox.style.display = 'block';
     }
 
     function checkGameAnswer(btnEl, selectedWord) {
+      if (roundFinished) return;
+      roundFinished = true;
+      stopGameTimer();
+
       const allBtns = document.querySelectorAll('.btn-option');
       allBtns.forEach(b => b.disabled = true);
 
@@ -1929,7 +2238,7 @@
         sendAnalytics({
           evento: "Listening Challenge",
           puntaje: gameScore + " pts (Racha: " + gameStreak + ")",
-          detalles: "Acierto: " + currentGameTarget.word
+          detalles: "Acierto: " + currentGameTarget.word + (isOfficialMode() ? ` (${30 - gameTimeLeft}s)` : "")
         });
         setTimeout(setupGameQuestion, 1600);
       } else {
@@ -1942,6 +2251,12 @@
         allBtns.forEach(b => {
           if (b.textContent === currentGameTarget.word) b.classList.add('correct');
         });
+
+        if (isOfficialMode()) {
+          const hintBox = document.getElementById('gameHintBox');
+          hintBox.textContent = `❌ Sin correcciones: al primer error se detiene la participación. Correcta: ${wrongTarget}`;
+          hintBox.style.display = 'block';
+        }
 
         sendAnalytics({
           evento: "Listening Challenge",
@@ -2112,7 +2427,7 @@
       <button class="modal-close" onclick="closeModal('modalAbout')">✕</button>
       <div style="font-size: 40px; margin-bottom: 8px;">🐝</div>
       <h2 style="font-size: 20px; font-weight: 800; color: #60a5fa; margin-bottom: 4px;">Spelling Bee Trainer 2027</h2>
-      <div style="font-size: 12px; font-weight: 700; color: var(--accent-amber); margin-bottom: 12px;">Versión v1.0.0 (Edición Piloto Secundaria)</div>
+      <div style="font-size: 12px; font-weight: 700; color: var(--accent-amber); margin-bottom: 12px;">Versión v1.1.0 (Edición Reglas Oficiales SEGEY)</div>
       
       <div style="background: #0f172a; padding: 14px; border-radius: 10px; border: 1px solid var(--card-border); text-align: left; margin-bottom: 14px; font-size: 12px; line-height: 1.6; color: #cbd5e1;">
         <p style="margin-bottom: 8px;"><strong>👨‍🏫 Diseñador & Arquitecto:</strong> Lic. Jose Luis Sanchez</p>
