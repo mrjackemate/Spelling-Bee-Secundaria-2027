@@ -1,6 +1,6 @@
 <!--
   ================================================================
-  SPELLING BEE TRAINER 2027 - NIVEL SECUNDARIA (v1.1.0)
+  SPELLING BEE TRAINER 2027 - NIVEL SECUNDARIA (v1.2.0)
   Diseñado y Desarrollado por: Lic. Jose Luis Sanchez
   Chacsinkín, Yucatán, México.
   © 2026-2027 Todos los derechos reservados.
@@ -593,6 +593,127 @@
       cursor: pointer;
     }
 
+
+    /* FLASHCARD ORAL SIMULATION (SEGEY) */
+    .fc-sim-bar {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+    .btn-sim-start {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-sim-start:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(16, 185, 129, 0.45); }
+    .btn-sim-start:active { transform: scale(0.97); }
+
+    .fc-sim-panel {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      border-radius: 16px;
+      padding: 16px;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+      text-align: center;
+    }
+    .fc-sim-panel.active { display: flex; }
+
+    .fc-sim-header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .fc-sim-attempt {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.2);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+    }
+    .fc-sim-mic-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+    .mic-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #64748b;
+    }
+    .mic-dot.listening {
+      background: #ef4444;
+      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.3);
+      animation: pulseTimer 0.8s infinite alternate;
+    }
+    .fc-sim-transcript {
+      width: 100%;
+      min-height: 44px;
+      background: #0f172a;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #94a3b8;
+      word-break: break-word;
+    }
+    .fc-sim-feedback {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+    }
+    .fc-sim-feedback.ok {
+      display: block;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid #10b981;
+      color: #34d399;
+    }
+    .fc-sim-feedback.warn {
+      display: block;
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid #f59e0b;
+      color: #fbbf24;
+    }
+    .fc-sim-feedback.err {
+      display: block;
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid #ef4444;
+      color: #f87171;
+    }
+    .fc-sim-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+    }
+
     .timer-badge {
       display: inline-flex;
       align-items: center;
@@ -857,6 +978,34 @@
     <!-- TAB 2: FLASHCARDS -->
     <div id="tab-flashcards" class="tab-content">
       <div class="flashcard-container">
+        <div class="fc-sim-bar">
+          <button class="btn-sim-start" id="btnStartFcSim" onclick="startFcSimulation()">🏆 Simular Concurso (Empezar)</button>
+        </div>
+
+        <div class="fc-sim-panel" id="fcSimPanel">
+          <div class="fc-sim-header">
+            <span class="fc-sim-attempt" id="fcSimAttemptBadge">Intento 1 de 2</span>
+            <div id="fcSimTimer" class="timer-badge">⏱️ 30s</div>
+          </div>
+          <div class="fc-sim-mic-status">
+            <span class="mic-dot" id="fcSimMicDot"></span>
+            <span id="fcSimStatusText">Preparando audio...</span>
+          </div>
+          <div style="font-size:11px; color:var(--text-muted);">
+            Formato SEP: <strong>Palabra → Deletreo letra por letra (cero "double") → Palabra</strong>
+          </div>
+          <div class="fc-sim-transcript" id="fcSimTranscript">Esperando tu voz...</div>
+          <div class="fc-sim-feedback" id="fcSimFeedback"></div>
+          <div class="fc-sim-actions" id="fcSimActions">
+            <button class="btn-game-hint" id="fcSimRepeatBtn" onclick="repeatFcSimWord()">🔁 Repetir palabra</button>
+            <button class="btn-game-hint" id="fcSimEvalBtn" onclick="finishFcSimAttemptManually()" style="background:#2563eb; color:#fff;">⏹️ Evaluar ahora</button>
+            <button class="btn-game-hint" onclick="stopFcSimulation()" style="background:#475569; color:#fff;">✖️ Salir</button>
+          </div>
+          <div class="fc-sim-actions" id="fcSimFallbackActions" style="display:none;">
+            <button class="btn-game-hint" onclick="handleFcSimManualResult(true)" style="background:#059669; color:#fff;">✅ Lo dije bien</button>
+            <button class="btn-game-hint" onclick="handleFcSimManualResult(false)" style="background:#dc2626; color:#fff;">❌ Fallé</button>
+          </div>
+        </div>
         <div class="scene" onclick="flipCard()">
           <div class="flashcard" id="flashcardElement">
             <!-- FRONT -->
@@ -945,7 +1094,7 @@
   <!-- FOOTER CREDITOS & VERSION -->
   <footer style="text-align: center; padding: 24px 20px; border-top: 1px solid var(--card-border); margin-top: 40px; font-size: 12px; color: var(--text-muted);">
     <p style="margin-bottom: 6px;">
-      <strong>Spelling Bee Trainer 2027</strong> v1.1.0 • Diseñado por <strong>Lic. Jose Luis Sanchez</strong> © 2026-2027
+      <strong>Spelling Bee Trainer 2027</strong> v1.2.0 • Diseñado por <strong>Lic. Jose Luis Sanchez</strong> © 2026-2027
     </p>
     <p style="font-size: 11px; opacity: 0.8;">
       Chacsinkín, Yucatán • Todos los derechos reservados • 
@@ -1885,6 +2034,9 @@
     // TAB NAVIGATION
     function switchTab(tabId) {
       stopGameTimer();
+      if (tabId !== 'flashcards' && typeof fcSimActive !== 'undefined' && fcSimActive) {
+        stopFcSimulation();
+      }
       document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
       document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
 
@@ -1973,8 +2125,15 @@
       fcEl.classList.remove('is-flipped');
       isFcFlipped = false;
 
-      document.getElementById('fcWord').textContent = w.word;
-      document.getElementById('fcRuleAlerts').innerHTML = getWordRuleAlertsHtml(w);
+      if (fcSimActive) {
+        document.getElementById('fcWord').textContent = '🎧 ESCUCHA Y DELETREA';
+        document.getElementById('fcWord').style.fontSize = '22px';
+        document.getElementById('fcRuleAlerts').innerHTML = '';
+      } else {
+        document.getElementById('fcWord').textContent = w.word;
+        document.getElementById('fcWord').style.fontSize = '';
+        document.getElementById('fcRuleAlerts').innerHTML = getWordRuleAlertsHtml(w);
+      }
       document.getElementById('fcPos').textContent = w.pos;
       document.getElementById('fcDef').textContent = w.def;
       document.getElementById('fcSentence').textContent = `"${w.sentence}"`;
@@ -1987,6 +2146,7 @@
     }
 
     function flipCard() {
+      if (fcSimActive) return;
       const fcEl = document.getElementById('flashcardElement');
       fcEl.classList.toggle('is-flipped');
       isFcFlipped = !isFcFlipped;
@@ -2019,6 +2179,419 @@
     function speakCurrentFcSentence() {
       if (filteredWords[currentFcIndex]) speakText(filteredWords[currentFcIndex].sentence, 0.9);
     }
+
+    // =========================================================
+    // FLASHCARD ORAL SIMULATION (SEGEY SAY-SPELL-SAY + 30s + MIC)
+    // =========================================================
+    let fcSimActive = false;
+    let fcSimAttempt = 1;
+    let fcSimTimerInterval = null;
+    let fcSimTimeLeft = 30;
+    let fcSimRecognition = null;
+    let fcSimTranscriptText = '';
+    let fcSimAttemptResolved = false;
+    let fcSimRepeatUsed = false;
+    let fcSimStepTimeout = null;
+
+    function speakWordWithCallback(word, onDone) {
+      if (!('speechSynthesis' in window)) {
+        setTimeout(onDone, 600);
+        return;
+      }
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+      }
+      loadVoices();
+      const utterance = new SpeechSynthesisUtterance(word);
+      utterance.lang = 'en-US';
+      utterance.rate = 0.85;
+      utterance.pitch = 1.0;
+      utterance.volume = 1.0;
+      if (usVoiceSelected) utterance.voice = usVoiceSelected;
+
+      let called = false;
+      const safeDone = () => {
+        if (!called) {
+          called = true;
+          onDone();
+        }
+      };
+      utterance.onend = safeDone;
+      utterance.onerror = safeDone;
+
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+      }
+      window.speechSynthesis.speak(utterance);
+      // Fallback in case mobile WebKit doesn't fire onend
+      setTimeout(safeDone, 2500);
+    }
+
+    function startFcSimulation() {
+      if (filteredWords.length === 0) return;
+      fcSimActive = true;
+      fcSimAttempt = 1;
+      document.getElementById('btnStartFcSim').style.display = 'none';
+      document.getElementById('fcSimPanel').classList.add('active');
+      document.querySelector('.card-controls').style.opacity = '0.4';
+      document.querySelector('.card-controls').style.pointerEvents = 'none';
+      runFcSimAttempt();
+    }
+
+    function stopFcSimulation() {
+      fcSimActive = false;
+      clearTimeout(fcSimStepTimeout);
+      stopFcSimTimer();
+      stopFcSimMic();
+      document.getElementById('btnStartFcSim').style.display = 'inline-flex';
+      document.getElementById('fcSimPanel').classList.remove('active');
+      document.querySelector('.card-controls').style.opacity = '1';
+      document.querySelector('.card-controls').style.pointerEvents = 'auto';
+      renderFlashcard();
+    }
+
+    function stopFcSimTimer() {
+      if (fcSimTimerInterval) {
+        clearInterval(fcSimTimerInterval);
+        fcSimTimerInterval = null;
+      }
+    }
+
+    function stopFcSimMic() {
+      const dot = document.getElementById('fcSimMicDot');
+      if (dot) dot.classList.remove('listening');
+      if (fcSimRecognition) {
+        try {
+          fcSimRecognition.onresult = null;
+          fcSimRecognition.onerror = null;
+          fcSimRecognition.onend = null;
+          fcSimRecognition.stop();
+        } catch (e) {}
+        fcSimRecognition = null;
+      }
+    }
+
+    function runFcSimAttempt() {
+      if (!fcSimActive || filteredWords.length === 0) return;
+      fcSimAttemptResolved = false;
+      fcSimRepeatUsed = false;
+      fcSimTranscriptText = '';
+      clearTimeout(fcSimStepTimeout);
+      stopFcSimTimer();
+      stopFcSimMic();
+
+      renderFlashcard(); // hides word & alerts
+
+      const w = filteredWords[currentFcIndex];
+      const badge = document.getElementById('fcSimAttemptBadge');
+      badge.textContent = fcSimAttempt === 1 ? 'Intento 1 de 2' : 'Intento 2 de 2 (Última oportunidad)';
+
+      const fb = document.getElementById('fcSimFeedback');
+      fb.className = 'fc-sim-feedback';
+      fb.textContent = '';
+
+      const repBtn = document.getElementById('fcSimRepeatBtn');
+      if (repBtn) {
+        repBtn.disabled = false;
+        repBtn.textContent = '🔁 Repetir palabra (1/1)';
+      }
+
+      document.getElementById('fcSimTranscript').textContent = 'Escucha la palabra...';
+      document.getElementById('fcSimStatusText').textContent = '🔊 Reproduciendo palabra...';
+
+      const timerEl = document.getElementById('fcSimTimer');
+      fcSimTimeLeft = 30;
+      timerEl.className = 'timer-badge';
+      timerEl.textContent = '⏱️ 30s';
+
+      speakWordWithCallback(w.word, () => {
+        if (!fcSimActive || fcSimAttemptResolved) return;
+        startFcSimTimer();
+        startFcSimMic();
+      });
+    }
+
+    function repeatFcSimWord() {
+      if (!fcSimActive || fcSimRepeatUsed || fcSimAttemptResolved) return;
+      fcSimRepeatUsed = true;
+      const repBtn = document.getElementById('fcSimRepeatBtn');
+      if (repBtn) {
+        repBtn.disabled = true;
+        repBtn.textContent = '🔁 Repetir (0/1)';
+      }
+      const w = filteredWords[currentFcIndex];
+      speakWord(w.word);
+    }
+
+    function startFcSimTimer() {
+      stopFcSimTimer();
+      fcSimTimeLeft = 30;
+      const timerEl = document.getElementById('fcSimTimer');
+      timerEl.className = 'timer-badge';
+      timerEl.textContent = `⏱️ ${fcSimTimeLeft}s`;
+
+      fcSimTimerInterval = setInterval(() => {
+        fcSimTimeLeft -= 1;
+        timerEl.textContent = `⏱️ ${fcSimTimeLeft}s`;
+        if (fcSimTimeLeft <= 5) timerEl.className = 'timer-badge timer-danger';
+        else if (fcSimTimeLeft <= 10) timerEl.className = 'timer-badge timer-warning';
+
+        if (fcSimTimeLeft <= 0) {
+          stopFcSimTimer();
+          if (!fcSimAttemptResolved) {
+            evaluateFcSimAttempt(true);
+          }
+        }
+      }, 1000);
+    }
+
+    function startFcSimMic() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const fallbackEl = document.getElementById('fcSimFallbackActions');
+      const evalBtn = document.getElementById('fcSimEvalBtn');
+
+      if (!SpeechRec) {
+        document.getElementById('fcSimStatusText').textContent = '⚠️ Reconocimiento de voz no disponible en este navegador';
+        document.getElementById('fcSimTranscript').textContent = 'Usa Chrome o Safari actualizado para grabar tu voz, o evalúate manualmente abajo:';
+        if (fallbackEl) fallbackEl.style.display = 'flex';
+        if (evalBtn) evalBtn.style.display = 'none';
+        return;
+      }
+
+      if (fallbackEl) fallbackEl.style.display = 'none';
+      if (evalBtn) evalBtn.style.display = 'inline-block';
+
+      try {
+        fcSimRecognition = new SpeechRec();
+        fcSimRecognition.lang = 'en-US';
+        fcSimRecognition.continuous = true;
+        fcSimRecognition.interimResults = true;
+
+        document.getElementById('fcSimMicDot').classList.add('listening');
+        document.getElementById('fcSimStatusText').textContent = '🎙️ Grabando... Di la palabra, deletrea y repítela';
+        document.getElementById('fcSimTranscript').textContent = 'Escuchando...';
+
+        fcSimRecognition.onresult = (event) => {
+          let combined = '';
+          for (let i = 0; i < event.results.length; i++) {
+            combined += event.results[i][0].transcript + ' ';
+          }
+          fcSimTranscriptText = combined.trim();
+          document.getElementById('fcSimTranscript').textContent = '🗣️ "' + fcSimTranscriptText + '"';
+
+          // Auto-validate early if final result already matches full Say-Spell-Say
+          const lastRes = event.results[event.results.length - 1];
+          if (lastRes && lastRes.isFinal) {
+            const w = filteredWords[currentFcIndex];
+            const check = validateSepSpelling(fcSimTranscriptText, w.word);
+            if (check.valid) {
+              evaluateFcSimAttempt(false);
+            }
+          }
+        };
+
+        fcSimRecognition.onerror = (ev) => {
+          if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
+            document.getElementById('fcSimStatusText').textContent = '⚠️ Permiso de micrófono denegado';
+            if (fallbackEl) fallbackEl.style.display = 'flex';
+          }
+        };
+
+        fcSimRecognition.onend = () => {
+          const dot = document.getElementById('fcSimMicDot');
+          if (dot) dot.classList.remove('listening');
+        };
+
+        fcSimRecognition.start();
+      } catch (e) {
+        document.getElementById('fcSimStatusText').textContent = '⚠️ No se pudo iniciar el micrófono';
+        if (fallbackEl) fallbackEl.style.display = 'flex';
+      }
+    }
+
+    function finishFcSimAttemptManually() {
+      if (!fcSimActive || fcSimAttemptResolved) return;
+      evaluateFcSimAttempt(false);
+    }
+
+    function handleFcSimManualResult(isCorrect) {
+      if (!fcSimActive || fcSimAttemptResolved) return;
+      fcSimAttemptResolved = true;
+      stopFcSimTimer();
+      stopFcSimMic();
+      processFcSimOutcome(isCorrect, isCorrect ? 'Validación manual' : 'Marcada incorrecta manualmente');
+    }
+
+    function validateSepSpelling(transcript, targetWord) {
+      if (!transcript || !transcript.trim()) {
+        return { valid: false, reason: 'No se detectó voz.' };
+      }
+
+      const raw = transcript.toLowerCase().replace(/[.,!?"]/g, ' ').replace(/\s+/g, ' ').trim();
+
+      // Reject forbidden "double" (except "double u" / "double you" for W)
+      const tokensRaw = raw.split(' ');
+      for (let i = 0; i < tokensRaw.length; i++) {
+        if (tokensRaw[i] === 'double') {
+          const next = tokensRaw[i + 1] || '';
+          if (next !== 'u' && next !== 'you') {
+            return { valid: false, reason: 'Dijiste "double". En formato SEP debes decir cada letra por separado.' };
+          }
+        }
+      }
+
+      const cleanTarget = targetWord.toLowerCase().trim();
+      const targetLettersOnly = cleanTarget.replace(/[^a-z]/g, '');
+
+      // Tokenize and merge "double u" / "double you" -> "w", "capital letter" -> ""
+      const normalizedStr = raw
+        .replace(/\bdouble\s+(u|you)\b/g, 'w')
+        .replace(/\bcapital\s+letter\b/g, '')
+        .replace(/\bhyphen\b/g, '')
+        .replace(/\bapostrophe\b/g, '')
+        .replace(/\bspace\b/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      const words = normalizedStr.split(' ').filter(Boolean);
+      if (words.length < 3) {
+        return { valid: false, reason: 'Formato incompleto. Di: Palabra → Letras → Palabra.' };
+      }
+
+      // Check start and end word (Say - Spell - Say)
+      const targetNoPunct = cleanTarget.replace(/[-']/g, '');
+      const firstWord = words[0].replace(/[-']/g, '');
+      const lastWord = words[words.length - 1].replace(/[-']/g, '');
+
+      if (firstWord !== targetNoPunct) {
+        return { valid: false, reason: `Faltó decir la palabra "${targetWord}" al inicio.` };
+      }
+      if (lastWord !== targetNoPunct) {
+        return { valid: false, reason: `Faltó repetir la palabra "${targetWord}" al final.` };
+      }
+
+      // Map middle tokens to letters (handling common en-US ASR letter homophones)
+      const letterMap = {
+        'a': 'a', 'eh': 'a', 'hey': 'a',
+        'b': 'b', 'be': 'b', 'bee': 'b',
+        'c': 'c', 'see': 'c', 'sea': 'c',
+        'd': 'd', 'dee': 'd',
+        'e': 'e',
+        'f': 'f', 'ef': 'f',
+        'g': 'g', 'gee': 'g',
+        'h': 'h', 'aitch': 'h',
+        'i': 'i', 'eye': 'i',
+        'j': 'j', 'jay': 'j',
+        'k': 'k', 'kay': 'k',
+        'l': 'l', 'el': 'l',
+        'm': 'm', 'em': 'm',
+        'n': 'n', 'en': 'n',
+        'o': 'o', 'oh': 'o',
+        'p': 'p', 'pee': 'p', 'pea': 'p',
+        'q': 'q', 'cue': 'q', 'queue': 'q',
+        'r': 'r', 'are': 'r',
+        's': 's', 'es': 's',
+        't': 't', 'tea': 't', 'tee': 't',
+        'u': 'u', 'you': 'u',
+        'v': 'v', 'vee': 'v',
+        'w': 'w',
+        'x': 'x', 'ex': 'x',
+        'y': 'y', 'why': 'y',
+        'z': 'z', 'zee': 'z', 'zed': 'z'
+      };
+
+      const middleTokens = words.slice(1, -1);
+      let spelled = '';
+      for (const tk of middleTokens) {
+        if (letterMap[tk]) {
+          spelled += letterMap[tk];
+        } else if (/^[a-z]+$/.test(tk) && tk.length <= 4) {
+          // Sometimes ASR joins 2-3 letters like "bo" or "ok"
+          spelled += tk;
+        }
+      }
+
+      if (spelled === targetLettersOnly) {
+        return { valid: true, reason: '¡Secuencia SEP perfecta!' };
+      }
+      return { valid: false, reason: `Deletreo reconocido: "${spelled.toUpperCase() || '?'}" (esperado: ${targetLettersOnly.toUpperCase()}).` };
+    }
+
+    function evaluateFcSimAttempt(isTimeout) {
+      if (!fcSimActive || fcSimAttemptResolved) return;
+      fcSimAttemptResolved = true;
+      stopFcSimTimer();
+      stopFcSimMic();
+
+      const w = filteredWords[currentFcIndex];
+      if (isTimeout && !fcSimTranscriptText) {
+        processFcSimOutcome(false, '⏰ Tiempo agotado (30s) sin respuesta.');
+        return;
+      }
+
+      const result = validateSepSpelling(fcSimTranscriptText, w.word);
+      processFcSimOutcome(result.valid, result.reason);
+    }
+
+    function processFcSimOutcome(isCorrect, detailMsg) {
+      const w = filteredWords[currentFcIndex];
+      const fb = document.getElementById('fcSimFeedback');
+
+      if (isCorrect) {
+        playCorrectSound();
+        showToastApplause();
+        fb.className = 'fc-sim-feedback ok';
+        fb.textContent = `✅ ¡Validada! ${w.word} (${detailMsg})`;
+
+        // Reveal word briefly
+        document.getElementById('fcWord').textContent = w.word;
+        document.getElementById('fcWord').style.fontSize = '';
+
+        sendAnalytics({
+          evento: "Simulación Oral Flashcard",
+          puntaje: `Acierto (Intento ${fcSimAttempt})`,
+          detalles: w.word
+        });
+
+        fcSimStepTimeout = setTimeout(() => {
+          if (!fcSimActive) return;
+          currentFcIndex = (currentFcIndex + 1) % filteredWords.length;
+          fcSimAttempt = 1;
+          runFcSimAttempt();
+        }, 2000);
+      } else {
+        playWrongSound();
+        if (fcSimAttempt === 1) {
+          fb.className = 'fc-sim-feedback warn';
+          fb.textContent = `⚠️ ${detailMsg} — Tienes una 2da oportunidad...`;
+          fcSimAttempt = 2;
+          fcSimStepTimeout = setTimeout(() => {
+            if (!fcSimActive) return;
+            runFcSimAttempt();
+          }, 2500);
+        } else {
+          fb.className = 'fc-sim-feedback err';
+          fb.textContent = `❌ No acertada. Correcta: ${w.word} (${w.word.split('').join(' - ')})`;
+          document.getElementById('fcWord').textContent = w.word;
+          document.getElementById('fcWord').style.fontSize = '';
+          document.getElementById('fcRuleAlerts').innerHTML = getWordRuleAlertsHtml(w);
+
+          sendAnalytics({
+            evento: "Simulación Oral Flashcard",
+            puntaje: "No acertada",
+            detalles: `${w.word} | ${detailMsg}`
+          });
+
+          fcSimStepTimeout = setTimeout(() => {
+            if (!fcSimActive) return;
+            currentFcIndex = (currentFcIndex + 1) % filteredWords.length;
+            fcSimAttempt = 1;
+            runFcSimAttempt();
+          }, 3200);
+        }
+      }
+    }
+
 
     // LISTENING CHALLENGE GAME LOGIC (SEGEY OFFICIAL RULES)
     let gameTimerInterval = null;
@@ -2427,7 +3000,7 @@
       <button class="modal-close" onclick="closeModal('modalAbout')">✕</button>
       <div style="font-size: 40px; margin-bottom: 8px;">🐝</div>
       <h2 style="font-size: 20px; font-weight: 800; color: #60a5fa; margin-bottom: 4px;">Spelling Bee Trainer 2027</h2>
-      <div style="font-size: 12px; font-weight: 700; color: var(--accent-amber); margin-bottom: 12px;">Versión v1.1.0 (Edición Reglas Oficiales SEGEY)</div>
+      <div style="font-size: 12px; font-weight: 700; color: var(--accent-amber); margin-bottom: 12px;">Versión v1.2.0 (Edición Reglas Oficiales SEGEY)</div>
       
       <div style="background: #0f172a; padding: 14px; border-radius: 10px; border: 1px solid var(--card-border); text-align: left; margin-bottom: 14px; font-size: 12px; line-height: 1.6; color: #cbd5e1;">
         <p style="margin-bottom: 8px;"><strong>👨‍🏫 Diseñador & Arquitecto:</strong> Lic. Jose Luis Sanchez</p>
