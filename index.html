@@ -1,6 +1,6 @@
 <!--
   ================================================================
-  SPELLING BEE TRAINER 2027 - NIVEL SECUNDARIA (v1.5.0)
+  SPELLING BEE TRAINER 2027 - NIVEL SECUNDARIA (v1.6.0)
   Diseñado y Desarrollado por: Lic. Jose Luis Sanchez
   Chacsinkín, Yucatán, México.
   © 2026-2027 Todos los derechos reservados.
@@ -1147,7 +1147,7 @@
   <!-- FOOTER CREDITOS & VERSION -->
   <footer style="text-align: center; padding: 24px 20px; border-top: 1px solid var(--card-border); margin-top: 40px; font-size: 12px; color: var(--text-muted);">
     <p style="margin-bottom: 6px;">
-      <strong>Spelling Bee Trainer 2027</strong> v1.5.0 • Diseñado por <strong>Lic. Jose Luis Sanchez</strong> © 2026-2027
+      <strong>Spelling Bee Trainer 2027</strong> v1.6.0 • Diseñado por <strong>Lic. Jose Luis Sanchez</strong> © 2026-2027
     </p>
     <p style="font-size: 11px; opacity: 0.8;">
       Chacsinkín, Yucatán • Todos los derechos reservados • 
@@ -3306,14 +3306,67 @@
     let voicesLoaded = false;
     let usVoiceSelected = null;
 
+    function scoreEnglishVoice(v) {
+      const lang = (v.lang || '').replace('_', '-').toLowerCase();
+      if (!lang.startsWith('en')) return -9999;
+
+      const name = (v.name || '').toLowerCase();
+      const roboticList = [
+        'fred', 'albert', 'bad news', 'bahh', 'bells', 'boing', 'bubbles',
+        'cellos', 'deranged', 'good news', 'hysterical', 'jester', 'junior',
+        'kathy', 'organ', 'princess', 'ralph', 'superstar', 'trinoids',
+        'whisper', 'wobble', 'zarvox', 'eloquence', 'espeak', 'festival'
+      ];
+      if (roboticList.some(r => name.includes(r))) return -500;
+
+      let score = 0;
+      // Prefer US English for SEGEY contest pronunciation
+      if (lang === 'en-us') score += 50;
+      else if (lang.startsWith('en-us')) score += 45;
+      else if (lang === 'en-gb' || lang === 'en-ca' || lang === 'en-au') score += 15;
+      else score += 5;
+
+      // Strongly prefer natural / neural / premium / enhanced voices
+      if (name.includes('natural') || name.includes('neural')) score += 120;
+      if (name.includes('premium')) score += 110;
+      if (name.includes('enhanced') || name.includes('mejorada')) score += 95;
+      if (name.includes('google us english')) score += 90;
+      else if (name.includes('google')) score += 75;
+      if (name.includes('siri')) score += 70;
+
+      // Known clear modern voices across iOS, macOS, Windows & Android
+      const preferredNames = [
+        'ava', 'zoe', 'allison', 'samantha', 'nicky', 'evan', 'aaron',
+        'aria', 'jenny', 'guy', 'andrew', 'emma', 'brian', 'steffan',
+        'michelle', 'ana', 'chris', 'eric', 'roger'
+      ];
+      if (preferredNames.some(p => name.includes(p))) score += 40;
+
+      // Penalize compact / low-quality legacy voices
+      if (name.includes('compact') || name.includes('legacy')) score -= 60;
+
+      // Cloud/online voices on desktop Chrome/Edge are usually neural
+      if (!v.localService) score += 10;
+      if (v.default) score += 3;
+
+      return score;
+    }
+
     function loadVoices() {
       if (!('speechSynthesis' in window)) return;
       const voices = window.speechSynthesis.getVoices();
       if (voices.length > 0) {
         voicesLoaded = true;
-        usVoiceSelected = voices.find(v => (v.lang === 'en-US' || v.lang === 'en_US') && v.localService) ||
-                          voices.find(v => v.lang.includes('en-US') || v.lang.includes('en_US')) ||
-                          voices.find(v => v.lang.startsWith('en'));
+        let bestVoice = null;
+        let bestScore = -9999;
+        for (const v of voices) {
+          const s = scoreEnglishVoice(v);
+          if (s > bestScore) {
+            bestScore = s;
+            bestVoice = v;
+          }
+        }
+        usVoiceSelected = bestVoice || voices.find(v => (v.lang || '').toLowerCase().startsWith('en')) || null;
       }
     }
 
@@ -4671,7 +4724,7 @@
       <button class="modal-close" onclick="closeModal('modalAbout')">✕</button>
       <div style="font-size: 40px; margin-bottom: 8px;">🐝</div>
       <h2 style="font-size: 20px; font-weight: 800; color: #60a5fa; margin-bottom: 4px;">Spelling Bee Trainer 2027</h2>
-      <div style="font-size: 12px; font-weight: 700; color: var(--accent-amber); margin-bottom: 12px;">Versión v1.5.0 (Edición Reglas Oficiales SEGEY)</div>
+      <div style="font-size: 12px; font-weight: 700; color: var(--accent-amber); margin-bottom: 12px;">Versión v1.6.0 (Edición Reglas Oficiales SEGEY)</div>
       
       <div style="background: #0f172a; padding: 14px; border-radius: 10px; border: 1px solid var(--card-border); text-align: left; margin-bottom: 14px; font-size: 12px; line-height: 1.6; color: #cbd5e1;">
         <p style="margin-bottom: 8px;"><strong>👨‍🏫 Diseñador & Arquitecto:</strong> Lic. Jose Luis Sanchez</p>
