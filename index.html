@@ -1,6 +1,6 @@
 <!--
   ================================================================
-  SPELLING BEE TRAINER 2027 - NIVEL SECUNDARIA (v1.6.0)
+  SPELLING BEE TRAINER 2027 - NIVEL SECUNDARIA (v1.7.0)
   Diseñado y Desarrollado por: Lic. Jose Luis Sanchez
   Chacsinkín, Yucatán, México.
   © 2026-2027 Todos los derechos reservados.
@@ -1147,7 +1147,7 @@
   <!-- FOOTER CREDITOS & VERSION -->
   <footer style="text-align: center; padding: 24px 20px; border-top: 1px solid var(--card-border); margin-top: 40px; font-size: 12px; color: var(--text-muted);">
     <p style="margin-bottom: 6px;">
-      <strong>Spelling Bee Trainer 2027</strong> v1.6.0 • Diseñado por <strong>Lic. Jose Luis Sanchez</strong> © 2026-2027
+      <strong>Spelling Bee Trainer 2027</strong> v1.7.0 • Diseñado por <strong>Lic. Jose Luis Sanchez</strong> © 2026-2027
     </p>
     <p style="font-size: 11px; opacity: 0.8;">
       Chacsinkín, Yucatán • Todos los derechos reservados • 
@@ -3389,7 +3389,32 @@
       document.addEventListener('click', unlockAudio, { once: true });
     }
 
+    // HUMAN AUDIO ENGINE (ElevenLabs MP3 in audio/001.mp3..250.mp3 with TTS fallback)
+    let currentWordAudio = null;
+
+    function stopCurrentWordAudio() {
+      if (currentWordAudio) {
+        try {
+          currentWordAudio.pause();
+          currentWordAudio.currentTime = 0;
+          currentWordAudio.onended = null;
+          currentWordAudio.onerror = null;
+        } catch (e) {}
+        currentWordAudio = null;
+      }
+    }
+
+    function getWordAudioPath(word) {
+      if (typeof WORDS === 'undefined' || !word) return null;
+      const target = word.trim().toUpperCase();
+      const idx = WORDS.findIndex(x => x.word.toUpperCase() === target);
+      if (idx === -1) return null;
+      const num = WORDS[idx].num || (idx + 1);
+      return `audio/${String(num).padStart(3, '0')}.mp3`;
+    }
+
     function speakText(text, rate = 0.9) {
+      stopCurrentWordAudio();
       if (!('speechSynthesis' in window)) return;
 
       // On iOS WebKit, calling cancel() when not speaking can break SpeechSynthesis
@@ -3425,7 +3450,38 @@
     };
 
     function speakWord(word) {
-      // Lowercase prevents TTS engines from reading short ALL-CAPS words (e.g., AIM, ACT, AID) as acronyms
+      stopCurrentWordAudio();
+      if ('speechSynthesis' in window && window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+      }
+
+      const audioPath = getWordAudioPath(word);
+      if (audioPath) {
+        try {
+          const audio = new Audio(audioPath);
+          currentWordAudio = audio;
+          let fellBack = false;
+          const fallbackTts = () => {
+            if (fellBack) return;
+            fellBack = true;
+            if (currentWordAudio === audio) currentWordAudio = null;
+            speakText(word.toLowerCase(), 0.9);
+          };
+          audio.onerror = fallbackTts;
+          audio.onended = () => {
+            if (currentWordAudio === audio) currentWordAudio = null;
+          };
+          const playPromise = audio.play();
+          if (playPromise !== undefined) {
+            playPromise.catch(fallbackTts);
+          }
+          return;
+        } catch (e) {
+          // Fallback to TTS below
+        }
+      }
+
+      // Fallback: lowercase prevents TTS engines from reading short ALL-CAPS words as acronyms
       speakText(word.toLowerCase(), 0.9);
     }
 
@@ -3502,6 +3558,7 @@
 
     // TAB NAVIGATION
     function switchTab(tabId) {
+      stopCurrentWordAudio();
       stopGameTimer();
       if (tabId !== 'flashcards' && typeof fcSimActive !== 'undefined' && fcSimActive) {
         stopFcSimulation();
@@ -3681,21 +3738,7 @@
 
     function speakWordWithCallback(word, onDone) {
       clearTimeout(fcSimSpeechFallbackTimeout);
-      if (!('speechSynthesis' in window)) {
-        fcSimSpeechFallbackTimeout = setTimeout(onDone, 600);
-        return;
-      }
-      if (window.speechSynthesis.speaking) {
-        window.speechSynthesis.cancel();
-      }
-      loadVoices();
-      // Lowercase prevents TTS engines from reading short ALL-CAPS words (e.g., ACT, AIM, AID) as acronyms
-      const utterance = new SpeechSynthesisUtterance(word.toLowerCase());
-      utterance.lang = 'en-US';
-      utterance.rate = 0.9;
-      utterance.pitch = 1.0;
-      utterance.volume = 1.0;
-      if (usVoiceSelected) utterance.voice = usVoiceSelected;
+      stopCurrentWordAudio();
 
       let called = false;
       const safeDone = () => {
@@ -3705,15 +3748,68 @@
           onDone();
         }
       };
-      utterance.onend = safeDone;
-      utterance.onerror = safeDone;
 
-      if (window.speechSynthesis.paused) {
-        window.speechSynthesis.resume();
+      const speakTtsFallback = () => {
+        if (called) return;
+        if (!('speechSynthesis' in window)) {
+          fcSimSpeechFallbackTimeout = setTimeout(safeDone, 600);
+          return;
+        }
+        if (window.speechSynthesis.speaking) {
+          window.speechSynthesis.cancel();
+        }
+        loadVoices();
+        // Lowercase prevents TTS engines from reading short ALL-CAPS words (e.g., ACT, AIM, AID) as acronyms
+        const utterance = new SpeechSynthesisUtterance(word.toLowerCase());
+        utterance.lang = 'en-US';
+        utterance.rate = 0.9;
+        utterance.pitch = 1.0;
+        utterance.volume = 1.0;
+        if (usVoiceSelected) utterance.voice = usVoiceSelected;
+
+        utterance.onend = safeDone;
+        utterance.onerror = safeDone;
+
+        if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+        }
+        window.speechSynthesis.speak(utterance);
+        // Fallback in case mobile WebKit doesn't fire onend
+        fcSimSpeechFallbackTimeout = setTimeout(safeDone, 3200);
+      };
+
+      const audioPath = getWordAudioPath(word);
+      if (audioPath) {
+        try {
+          if ('speechSynthesis' in window && window.speechSynthesis.speaking) {
+            window.speechSynthesis.cancel();
+          }
+          const audio = new Audio(audioPath);
+          currentWordAudio = audio;
+          let fellBack = false;
+          const fallbackToTts = () => {
+            if (fellBack || called) return;
+            fellBack = true;
+            if (currentWordAudio === audio) currentWordAudio = null;
+            speakTtsFallback();
+          };
+          audio.onended = () => {
+            if (currentWordAudio === audio) currentWordAudio = null;
+            safeDone();
+          };
+          audio.onerror = fallbackToTts;
+          fcSimSpeechFallbackTimeout = setTimeout(safeDone, 3500);
+          const playPromise = audio.play();
+          if (playPromise !== undefined) {
+            playPromise.catch(fallbackToTts);
+          }
+          return;
+        } catch (e) {
+          // Fall through to TTS
+        }
       }
-      window.speechSynthesis.speak(utterance);
-      // Fallback in case mobile WebKit doesn't fire onend
-      fcSimSpeechFallbackTimeout = setTimeout(safeDone, 3200);
+
+      speakTtsFallback();
     }
 
     function startFcSimulation() {
@@ -3735,6 +3831,7 @@
 
     function stopFcSimulation() {
       fcSimActive = false;
+      stopCurrentWordAudio();
       clearTimeout(fcSimStepTimeout);
       clearTimeout(fcSimSpeechFallbackTimeout);
       stopFcSimTimer();
@@ -4724,7 +4821,7 @@
       <button class="modal-close" onclick="closeModal('modalAbout')">✕</button>
       <div style="font-size: 40px; margin-bottom: 8px;">🐝</div>
       <h2 style="font-size: 20px; font-weight: 800; color: #60a5fa; margin-bottom: 4px;">Spelling Bee Trainer 2027</h2>
-      <div style="font-size: 12px; font-weight: 700; color: var(--accent-amber); margin-bottom: 12px;">Versión v1.6.0 (Edición Reglas Oficiales SEGEY)</div>
+      <div style="font-size: 12px; font-weight: 700; color: var(--accent-amber); margin-bottom: 12px;">Versión v1.7.0 (Edición Reglas Oficiales SEGEY)</div>
       
       <div style="background: #0f172a; padding: 14px; border-radius: 10px; border: 1px solid var(--card-border); text-align: left; margin-bottom: 14px; font-size: 12px; line-height: 1.6; color: #cbd5e1;">
         <p style="margin-bottom: 8px;"><strong>👨‍🏫 Diseñador & Arquitecto:</strong> Lic. Jose Luis Sanchez</p>
