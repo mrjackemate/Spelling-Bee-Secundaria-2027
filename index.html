@@ -1,6 +1,6 @@
 <!--
   ================================================================
-  SPELLING BEE TRAINER 2027 - NIVEL SECUNDARIA (v1.3.0)
+  SPELLING BEE TRAINER 2027 - NIVEL SECUNDARIA (v1.5.0)
   Diseñado y Desarrollado por: Lic. Jose Luis Sanchez
   Chacsinkín, Yucatán, México.
   © 2026-2027 Todos los derechos reservados.
@@ -954,6 +954,7 @@
       <button class="tab-btn active" onclick="switchTab('vocab')">📖 Vocabulario</button>
       <button class="tab-btn" onclick="switchTab('flashcards')">🎴 Flashcards</button>
       <button class="tab-btn" onclick="switchTab('game')">🎧 Listening Challenge</button>
+      <button class="tab-btn" onclick="switchTab('urn')">🎱 Urna / Sorteo</button>
     </div>
 
     <!-- FILTER BAR -->
@@ -978,7 +979,11 @@
     <!-- TAB 2: FLASHCARDS -->
     <div id="tab-flashcards" class="tab-content">
       <div class="flashcard-container">
-        <div class="fc-sim-bar">
+        <div class="fc-sim-bar" style="flex-wrap:wrap; gap:8px; justify-content:center;">
+          <select id="fcSimModeSelect" style="padding:10px 12px; border-radius:10px; background:#0f172a; color:var(--text-main); border:1px solid #334155; font-size:13px; font-weight:700;">
+            <option value="practice">🎯 Modo Práctica (2 oportunidades)</option>
+            <option value="contest">🏆 Modo Concurso Real (Ronda 1 Práctica + Eliminación)</option>
+          </select>
           <button class="btn-sim-start" id="btnStartFcSim" onclick="startFcSimulation()">🏆 Simular Concurso (Empezar)</button>
         </div>
 
@@ -995,9 +1000,13 @@
             Formato SEP: <strong>Palabra → Deletreo letra por letra (cero "double") → Palabra</strong>
           </div>
           <div class="fc-sim-transcript" id="fcSimTranscript">Esperando tu voz...</div>
+          <div class="clue-box" id="fcSimClueBox" style="display:none; width:100%; text-align:left; font-size:12px;"></div>
           <div class="fc-sim-feedback" id="fcSimFeedback"></div>
-          <div class="fc-sim-actions" id="fcSimActions">
-            <button class="btn-game-hint" id="fcSimRepeatBtn" onclick="repeatFcSimWord()">🔁 Repetir palabra</button>
+          <div class="fc-sim-actions" id="fcSimActions" style="flex-wrap:wrap;">
+            <button class="btn-game-hint" id="fcSimRepeatBtn" onclick="repeatFcSimWord()">🔁 "Could you repeat the word, please?" (1/1)</button>
+            <button class="btn-game-hint" id="fcSimDefBtn" onclick="playFcSimHint('def')">💡 "Could you give me the definition, please?" (1/1)</button>
+            <button class="btn-game-hint" id="fcSimSenBtn" onclick="playFcSimHint('sentence')">📝 "Could you use the word in a sentence, please?" (1/1)</button>
+            <button class="btn-restart-phrase" id="fcSimRestartBtn" onclick="restartFcSimTurn()" style="display:none;">🗣️ "May I start again?" (1/1)</button>
             <button class="btn-game-hint" id="fcSimEvalBtn" onclick="finishFcSimAttemptManually()" style="background:#2563eb; color:#fff;">⏹️ Evaluar ahora</button>
             <button class="btn-game-hint" onclick="stopFcSimulation()" style="background:#475569; color:#fff;">✖️ Salir</button>
           </div>
@@ -1076,9 +1085,9 @@
             Escucha la palabra. Tienes máximo 30s antes de iniciar a deletrear.
           </div>
           <div class="game-hints">
-            <button class="btn-game-hint" id="btnRepeatAudio" onclick="useRepeatWildcard()">🔁 Repetir (1/1)</button>
-            <button class="btn-game-hint" id="btnHintDef" onclick="toggleGameHint('def')">💡 Definición (1/1)</button>
-            <button class="btn-game-hint" id="btnHintSen" onclick="toggleGameHint('sentence')">📝 Oración (1/1)</button>
+            <button class="btn-game-hint" id="btnRepeatAudio" onclick="useRepeatWildcard()">🔁 "Could you repeat the word, please?" (1/1)</button>
+            <button class="btn-game-hint" id="btnHintDef" onclick="toggleGameHint('def')">💡 "Could you give me the definition, please?" (1/1)</button>
+            <button class="btn-game-hint" id="btnHintSen" onclick="toggleGameHint('sentence')">📝 "Could you use the word in a sentence, please?" (1/1)</button>
             <button class="btn-game-hint" id="btnHintSpell" onclick="toggleGameHint('spell')" style="display:none;">🔤 Deletreo</button>
             <button class="btn-restart-phrase" id="btnStartAgain" onclick="practiceStartAgain()">🗣️ "May I start again?"</button>
           </div>
@@ -1090,11 +1099,55 @@
         <button class="btn-ctrl" style="width:100%; justify-content:center; background:var(--primary);" onclick="setupGameQuestion()">➡️ Siguiente Palabra</button>
       </div>
     </div>
+
+    <!-- TAB 4: URNA / SORTEO DE CLASE -->
+    <div id="tab-urn" class="tab-content">
+      <div class="game-container" style="max-width:720px; margin:0 auto;">
+        <div style="background:var(--card-bg); border:1px solid var(--card-border); border-radius:16px; padding:20px; margin-bottom:18px;">
+          <h3 style="font-size:17px; font-weight:800; color:#60a5fa; margin-bottom:6px;">🎲 Sorteo de Orden de Participación (20 Alumnos)</h3>
+          <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">Define el orden al azar para tu ensayo grupal conforme a las reglas oficiales SEGEY.</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+            <select id="urnGroupSelect" style="flex:1; min-width:160px; padding:10px 12px; background:#0f172a; border:1px solid #334155; border-radius:8px; color:var(--text-main); font-size:13px;">
+              <option value="ALL">Todos los inscritos (20 alumnos)</option>
+              <option value="1A">Solo Grupo 1° A (10 alumnos)</option>
+              <option value="1B">Solo Grupo 1° B (10 alumnos)</option>
+            </select>
+            <button class="btn-primary" onclick="drawTurnOrder()" style="padding:10px 16px; border-radius:8px; font-weight:700; font-size:13px;">🎲 Sortear Turnos</button>
+          </div>
+          <div id="urnOrderResult" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(170px, 1fr)); gap:8px; font-size:12px;"></div>
+        </div>
+
+        <div style="background:var(--card-bg); border:1px solid var(--card-border); border-radius:16px; padding:20px; text-align:center;">
+          <h3 style="font-size:17px; font-weight:800; color:#fbbf24; margin-bottom:6px;">🎱 Urna Oficial de Palabras (1 – 250)</h3>
+          <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;" id="urnPoolStatus">Quedan 250 de 250 palabras disponibles en la urna (respeta el filtro de dificultad superior).</p>
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:16px;">
+            <button class="btn-sim-start" onclick="drawWordFromUrn()">🎱 Sacar Número de la Urna</button>
+            <button class="btn-ctrl" onclick="resetUrnPool()" style="padding:10px 14px;">🔄 Reiniciar Urna</button>
+          </div>
+
+          <div id="urnDrawnBox" style="display:none; background:#0f172a; border:1px solid #334155; border-radius:14px; padding:18px; text-align:center;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <span id="urnWordNumber" style="font-size:14px; font-weight:800; color:#fbbf24; background:rgba(251,191,36,0.15); padding:4px 10px; border-radius:20px;">#1</span>
+              <span id="urnWordLevel" style="font-size:12px; font-weight:700; color:var(--text-muted);">Nivel 1</span>
+            </div>
+            <div id="urnWordDisplay" style="font-size:28px; font-weight:900; letter-spacing:2px; color:#f8fafc; margin:10px 0;">••••••</div>
+            <div id="urnWordAlerts" class="segey-alerts" style="justify-content:center; margin-bottom:10px;"></div>
+            <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-bottom:12px;">
+              <button class="btn-audio" onclick="speakUrnWord()">🔊 Pronunciar Palabra</button>
+              <button class="btn-game-hint" onclick="showUrnHint('def')">💡 Definición</button>
+              <button class="btn-game-hint" onclick="showUrnHint('sentence')">📝 Oración</button>
+              <button class="btn-game-hint" id="btnToggleUrnWord" onclick="toggleUrnWordVisibility()">👁️ Ver Palabra</button>
+            </div>
+            <div class="clue-box" id="urnClueBox" style="display:none; text-align:left; font-size:13px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
   </main>
   <!-- FOOTER CREDITOS & VERSION -->
   <footer style="text-align: center; padding: 24px 20px; border-top: 1px solid var(--card-border); margin-top: 40px; font-size: 12px; color: var(--text-muted);">
     <p style="margin-bottom: 6px;">
-      <strong>Spelling Bee Trainer 2027</strong> v1.3.0 • Diseñado por <strong>Lic. Jose Luis Sanchez</strong> © 2026-2027
+      <strong>Spelling Bee Trainer 2027</strong> v1.5.0 • Diseñado por <strong>Lic. Jose Luis Sanchez</strong> © 2026-2027
     </p>
     <p style="font-size: 11px; opacity: 0.8;">
       Chacsinkín, Yucatán • Todos los derechos reservados • 
@@ -1155,1771 +1208,2047 @@
     // 250 WORDS DATASET (Lista Oficial SEGEY)
     const WORDS = [
   {
+    "num": 1,
     "word": "ACT",
     "level": 1,
-    "pos": "verb / noun",
-    "def": "To do something or perform a role in a play.",
-    "sentence": "Students act in the school play every spring."
+    "pos": "v.",
+    "def": "to perform actions, to do things.",
+    "sentence": "Let's act now, before it's too late."
   },
   {
+    "num": 2,
     "word": "AGE",
     "level": 1,
-    "pos": "noun",
-    "def": "The length of time that a person or thing has existed.",
-    "sentence": "At her age, she already speaks two languages."
+    "pos": "n.",
+    "def": "the number of years that a person has lived or a thing has existed.",
+    "sentence": "You're the same age as my brother."
   },
   {
+    "num": 3,
     "word": "AID",
     "level": 1,
-    "pos": "noun / verb",
-    "def": "Help or support given to someone in need.",
-    "sentence": "First aid is essential in every school."
+    "pos": "n.",
+    "def": "help that you need, especially to perform a particular task.",
+    "sentence": "She walks with the aid of a stick."
   },
   {
+    "num": 4,
     "word": "ART",
     "level": 1,
-    "pos": "noun",
-    "def": "The expression of human creative skill and imagination.",
-    "sentence": "We painted landscapes in our art class."
+    "pos": "n.",
+    "def": "the expression or application of creative skill.",
+    "sentence": "The museum is famous for its collection of modern art."
   },
   {
+    "num": 5,
     "word": "ASK",
     "level": 1,
-    "pos": "verb",
-    "def": "To say something in order to obtain an answer or information.",
-    "sentence": "Do not hesitate to ask for the definition."
+    "pos": "v.",
+    "def": "to say or otherwise, communicate.",
+    "sentence": "Please ask your teacher for the assignment details."
   },
   {
+    "num": 6,
     "word": "BOW",
     "level": 1,
-    "pos": "noun / verb",
-    "def": "A curved weapon for shooting arrows, or to bend forward.",
-    "sentence": "The violinist lifted her bow before playing."
+    "pos": "v.",
+    "def": "to incline the body or head (to a person).",
+    "sentence": "The dancer finished with a graceful bow."
   },
   {
+    "num": 7,
     "word": "DAY",
     "level": 1,
-    "pos": "noun",
-    "def": "A period of twenty-four hours.",
-    "sentence": "Today is a great day to practice spelling."
+    "pos": "n.",
+    "def": "the interval of daylight between two periods of time.",
+    "sentence": "It was a beautiful, sunny day."
   },
   {
+    "num": 8,
     "word": "END",
     "level": 1,
-    "pos": "noun / verb",
-    "def": "A final part of something, or to bring to a stop.",
-    "sentence": "The contest will end after the final round."
+    "pos": "n.",
+    "def": "the final part of a period of time, an event, an activity or a story.",
+    "sentence": "We reached the end of the long road."
   },
   {
+    "num": 9,
     "word": "GYM",
     "level": 1,
-    "pos": "noun",
-    "def": "A room or building equipped for physical exercise.",
-    "sentence": "The students gathered in the gym for the assembly."
+    "pos": "n.",
+    "def": "a room or hall with equipment for doing physical exercise, for example in a school.",
+    "sentence": "I go to the gym three times a week."
   },
   {
+    "num": 10,
     "word": "HOT",
     "level": 1,
-    "pos": "adjective",
-    "def": "Having a high degree of heat or temperature.",
-    "sentence": "The weather in Yucatan is very hot in May."
+    "pos": "adj.",
+    "def": "having a high temperature; producing heat.",
+    "sentence": "Be careful, the coffee is extremely hot."
   },
   {
+    "num": 11,
     "word": "HUG",
     "level": 1,
-    "pos": "verb / noun",
-    "def": "To hold someone tightly in one's arms as a sign of affection.",
-    "sentence": "She gave her mother a big hug after winning."
+    "pos": "v.",
+    "def": "to put your arms around somebody and hold them tightly, especially to show that you like or love them.",
+    "sentence": "Give me a hug before you leave."
   },
   {
+    "num": 12,
     "word": "JOY",
     "level": 1,
-    "pos": "noun",
-    "def": "A feeling of great pleasure and happiness.",
-    "sentence": "The team celebrated their victory with joy."
+    "pos": "n.",
+    "def": "a feeling of great happiness.",
+    "sentence": "The children shouted with joy when they saw the toys."
   },
   {
+    "num": 13,
     "word": "LAW",
     "level": 1,
-    "pos": "noun",
-    "def": "The system of rules recognized by a country or community.",
-    "sentence": "Every citizen must respect the law."
+    "pos": "n.",
+    "def": "a rule that deals with a particular crime, agreement, etc.",
+    "sentence": "The new law goes into effect next month."
   },
   {
+    "num": 14,
     "word": "NEW",
     "level": 1,
-    "pos": "adjective",
-    "def": "Not existing before; made or discovered recently.",
-    "sentence": "We received a new list of vocabulary words."
+    "pos": "adj.",
+    "def": "not existing before; recently made, invented, introduced, etc.",
+    "sentence": "I bought a new car last week."
   },
   {
+    "num": 15,
     "word": "NOD",
     "level": 1,
-    "pos": "verb / noun",
-    "def": "To lower and raise one's head briefly in agreement.",
-    "sentence": "The judge gave a quick nod to begin."
+    "pos": "n.",
+    "def": "a small quick movement of the head down and up again.",
+    "sentence": "She gave a quick nod to confirm the plan."
   },
   {
+    "num": 16,
     "word": "ODE",
     "level": 1,
-    "pos": "noun",
-    "def": "A lyric poem expressing deep feeling or praise.",
-    "sentence": "In literature class, we read an ode to nature."
+    "pos": "n.",
+    "def": "a poem that speaks to a person or thing or celebrates a special event.",
+    "sentence": "The poet wrote an ode to the beauty of the mountain."
   },
   {
+    "num": 17,
     "word": "OIL",
     "level": 1,
-    "pos": "noun",
-    "def": "A viscous liquid derived from plants or petroleum.",
-    "sentence": "Olive oil is commonly used in healthy cooking."
+    "pos": "n.",
+    "def": "a smooth thick liquid that is made from plants or animals and is used in cooking.",
+    "sentence": "We ran out of cooking oil."
   },
   {
+    "num": 18,
     "word": "OLD",
     "level": 1,
-    "pos": "adjective",
-    "def": "Having lived for a long time; no longer young.",
-    "sentence": "That old library holds hundreds of rare books."
+    "pos": "adj.",
+    "def": "of a particular age.",
+    "sentence": "She lives in an old house built in the 1800s."
   },
   {
+    "num": 19,
     "word": "OUT",
     "level": 1,
-    "pos": "adverb / preposition",
-    "def": "Moving or situated away from the inside.",
-    "sentence": "Please step out when the bell rings."
+    "pos": "n.",
+    "def": "a way of avoiding having to do something.",
+    "sentence": "She was desperately looking for an out."
   },
   {
+    "num": 20,
     "word": "OWN",
     "level": 1,
-    "pos": "verb / adjective",
-    "def": "To have something as one's property; belonging to oneself.",
-    "sentence": "Each student brought their own dictionary."
+    "pos": "adj.",
+    "def": "used to emphasize that something belongs to or is connected with somebody.",
+    "sentence": "She has her own apartment downtown."
   },
   {
+    "num": 21,
     "word": "PET",
     "level": 1,
-    "pos": "noun",
-    "def": "A domestic animal kept for companionship.",
-    "sentence": "My younger brother takes care of his pet."
+    "pos": "n.",
+    "def": "an animal, a bird, etc. that you have at home for pleasure, rather than one that is kept for work or food.",
+    "sentence": "She has a goldfish as a pet."
   },
   {
+    "num": 22,
     "word": "RED",
     "level": 1,
-    "pos": "adjective / noun",
-    "def": "A primary color like a ruby or a ripe apple.",
-    "sentence": "She underlined the difficult words with a red pen."
+    "pos": "adj.",
+    "def": "having the colour of blood or fire.",
+    "sentence": "She wore a bright red scarf."
   },
   {
+    "num": 23,
     "word": "SET",
     "level": 1,
-    "pos": "verb / noun",
-    "def": "To put or place something in a specified position.",
-    "sentence": "Please set your books neatly on the table."
+    "pos": "v.",
+    "def": "to prepare or arrange something so that it is ready for use or in position.",
+    "sentence": "Let's set a date for our next meeting."
   },
   {
+    "num": 24,
     "word": "SUN",
     "level": 1,
-    "pos": "noun",
-    "def": "The star at the center of our solar system.",
-    "sentence": "The sun rises early over the Mayan coast."
+    "pos": "n.",
+    "def": "the star that shines in the sky during the day and gives the earth heat and light.",
+    "sentence": "The sun is setting beautifully tonight."
   },
   {
+    "num": 25,
     "word": "USE",
     "level": 1,
-    "pos": "verb / noun",
-    "def": "To take or deploy something as a means of achieving a goal.",
-    "sentence": "You may use the word in a sentence."
+    "pos": "v.",
+    "def": "to do something with a machine, a method, an object, etc. for a particular purpose.",
+    "sentence": "You can use my laptop if you need to."
   },
   {
+    "num": 26,
     "word": "WIN",
     "level": 1,
-    "pos": "verb / noun",
-    "def": "To be successful or victorious in a contest.",
-    "sentence": "Practice every day if you want to win."
+    "pos": "v.",
+    "def": "to be the most successful in a competition, race, battle, etc.",
+    "sentence": "Our team managed to win the championship game."
   },
   {
+    "num": 27,
     "word": "YET",
     "level": 1,
-    "pos": "adverb / conjunction",
-    "def": "Up until the present time; nevertheless.",
-    "sentence": "He has not finished spelling the word yet."
+    "pos": "adj.",
+    "def": "used in negative sentences and questions to talk about something that has not happened but that you expect to happen.",
+    "sentence": "We haven't finished the project yet."
   },
   {
+    "num": 28,
     "word": "ACID",
     "level": 1,
-    "pos": "noun / adjective",
-    "def": "A chemical substance that tastes sour and reacts with bases.",
-    "sentence": "Lemon juice contains natural citric acid."
+    "pos": "n.",
+    "def": "a chemical, usually a liquid, that contains hydrogen and has a pH of less than seven.",
+    "sentence": "The chemical spilled, and the acid began to corrode the metal."
   },
   {
+    "num": 29,
     "word": "BEAR",
     "level": 1,
-    "pos": "noun / verb",
-    "def": "A large heavy mammal, or to carry and endure.",
-    "sentence": "A brown bear can run surprisingly fast."
+    "pos": "n.",
+    "def": "a heavy wild animal with thick fur and sharp claws (= pointed parts on the ends of its feet).",
+    "sentence": "I saw a large brown bear in the forest."
   },
   {
+    "num": 30,
     "word": "BOND",
     "level": 1,
-    "pos": "noun / verb",
-    "def": "A connection or tie between people or atoms.",
-    "sentence": "Teamwork creates a strong bond among classmates."
+    "pos": "n.",
+    "def": "something that forms a connection between people or groups, such as a feeling of friendship or shared ideas and experiences.",
+    "sentence": "They formed an unbreakable bond over their shared experience."
   },
   {
+    "num": 31,
     "word": "CAVE",
     "level": 1,
-    "pos": "noun",
-    "def": "A large natural underground chamber in a cliff or hillside.",
-    "sentence": "Explorers discovered ancient paintings inside the cave."
+    "pos": "n.",
+    "def": "a large hole in the side of a hill or cliff or under the ground.",
+    "sentence": "The explorers found an ancient painting inside the cave."
   },
   {
+    "num": 32,
     "word": "CELL",
     "level": 1,
-    "pos": "noun",
-    "def": "The smallest structural and functional unit of an organism.",
-    "sentence": "We observed a plant cell under the microscope."
+    "pos": "n.",
+    "def": "the smallest unit of living matter that can exist on its own.",
+    "sentence": "Scientists study the structure of a living cell."
   },
   {
+    "num": 33,
     "word": "CODE",
     "level": 1,
-    "pos": "noun / verb",
-    "def": "A system of words, letters, or symbols used to represent information.",
-    "sentence": "Students learned how to write simple computer code."
+    "pos": "n.",
+    "def": "a system of words, letters, numbers or symbols that represent a message or record information secretly or in a shorter form.",
+    "sentence": "He spent the entire day writing computer code."
   },
   {
+    "num": 34,
     "word": "Cuba",
     "level": 1,
-    "pos": "proper noun",
-    "def": "An island country in the Caribbean Sea.",
-    "sentence": "Havana is the capital city of Cuba.",
+    "pos": "n.",
+    "def": "an island country in the Caribbean.",
+    "sentence": "I dream of visiting Havana, Cuba, someday.",
     "capital": true
   },
   {
+    "num": 35,
     "word": "DATA",
     "level": 1,
-    "pos": "noun",
-    "def": "Facts and statistics collected together for analysis.",
-    "sentence": "The scientist recorded the experimental data carefully."
+    "pos": "n.",
+    "def": "facts or information, especially when examined and used to find out things or to make decisions.",
+    "sentence": "We need more data to support our hypothesis."
   },
   {
+    "num": 36,
     "word": "DISH",
     "level": 1,
-    "pos": "noun",
-    "def": "A shallow container for serving food, or a prepared meal.",
-    "sentence": "Cochinita pibil is a traditional dish from Yucatan."
+    "pos": "n.",
+    "def": "a flat shallow container for cooking food in or serving it from.",
+    "sentence": "He prepared a savory dish with herbs and spices."
   },
   {
+    "num": 37,
     "word": "GOAL",
     "level": 1,
-    "pos": "noun",
-    "def": "The object of a person's ambition or an aim in sports.",
-    "sentence": "Her main goal is to reach the state finals."
+    "pos": "n.",
+    "def": "the act of kicking or hitting the ball into the goal; a point that is scored for this.",
+    "sentence": "The winning goal came in the 71st minute."
   },
   {
+    "num": 38,
     "word": "HIGH",
     "level": 1,
-    "pos": "adjective / adverb",
-    "def": "Of great vertical extent or above average level.",
-    "sentence": "He achieved a high score on the spelling test."
+    "pos": "adj.",
+    "def": "measuring a long distance from the bottom to the top.",
+    "sentence": "The mountain peak was high above the clouds."
   },
   {
+    "num": 39,
     "word": "HYMN",
     "level": 1,
-    "pos": "noun",
-    "def": "A religious song or poem of praise.",
-    "sentence": "The choir sang a traditional hymn at the ceremony."
+    "pos": "n.",
+    "def": "a religious song of praise to God or a god, especially one sung by Christians in church.",
+    "sentence": "The choir sang a traditional Christmas hymn."
   },
   {
+    "num": 40,
     "word": "LACK",
     "level": 1,
-    "pos": "noun / verb",
-    "def": "The state of being without or not having enough of something.",
-    "sentence": "A lack of sleep can affect your concentration."
+    "pos": "n.",
+    "def": "the state of not having something or not having enough of something.",
+    "sentence": "His presentation suffered from a lack of preparation."
   },
   {
+    "num": 41,
     "word": "LESS",
     "level": 1,
-    "pos": "determiner / adverb",
-    "def": "A smaller amount or quantity of something.",
-    "sentence": "Try to make less noise in the library."
+    "pos": "p.",
+    "def": "used with uncountable nouns to mean 'a smaller amount of'.",
+    "sentence": "She decided to eat less sugar in her diet."
   },
   {
+    "num": 42,
     "word": "MASS",
     "level": 1,
-    "pos": "noun",
-    "def": "A coherent body of matter with no definite shape.",
-    "sentence": "In physics, we measure mass in kilograms."
+    "pos": "n.",
+    "def": "a large number of people or things grouped together, often in a confused way.",
+    "sentence": "The ceremony drew a large mass of people."
   },
   {
+    "num": 43,
     "word": "MEAN",
     "level": 1,
-    "pos": "verb / adjective",
-    "def": "To intend to convey a particular sense or significance.",
-    "sentence": "What does this Greek root mean?"
+    "pos": "v.",
+    "def": "to have something as a meaning; to represent something.",
+    "sentence": "What does this symbol mean?"
   },
   {
+    "num": 44,
     "word": "MINE",
     "level": 1,
-    "pos": "pronoun / noun",
-    "def": "Belonging to me, or an excavation in the earth.",
-    "sentence": "That blue notebook on the desk is mine."
+    "pos": "n.",
+    "def": "a pit or excavation in the earth from which mineral substances are taken.",
+    "sentence": "They discovered silver ore in the old mine."
   },
   {
+    "num": 45,
     "word": "MYTH",
     "level": 1,
-    "pos": "noun",
-    "def": "A traditional story explaining a natural or social phenomenon.",
-    "sentence": "We studied an ancient Greek myth in class."
+    "pos": "n.",
+    "def": "a story from ancient times, especially one that was told to explain natural events or to describe the early history of a people; this type of story.",
+    "sentence": "The story of Icarus is a famous Greek myth."
   },
   {
+    "num": 46,
     "word": "NOON",
     "level": 1,
-    "pos": "noun",
-    "def": "Twelve o'clock in the day; midday.",
-    "sentence": "The final round will begin right at noon."
+    "pos": "n.",
+    "def": "12 o'clock in the middle of the day.",
+    "sentence": "Let's meet for lunch at noon."
   },
   {
+    "num": 47,
     "word": "PINS",
     "level": 1,
-    "pos": "noun (plural)",
-    "def": "Thin pointed pieces of metal used for fastening.",
-    "sentence": "She used small pins to attach her number badge."
+    "pos": "plural n.",
+    "def": "a short thin piece of stiff wire with a sharp point at one end and a round head at the other, used especially for fastening together pieces of cloth when sewing.",
+    "sentence": "I used a few pins to secure the fabric."
   },
   {
+    "num": 48,
     "word": "PLOT",
     "level": 1,
-    "pos": "noun / verb",
-    "def": "The main sequence of events in a story or play.",
-    "sentence": "The novel has an exciting and mysterious plot."
+    "pos": "n.",
+    "def": "the series of events that form the story of a novel, play, film, etc.",
+    "sentence": "The main plot of the movie was easy to follow."
   },
   {
+    "num": 49,
     "word": "PUMA",
     "level": 1,
-    "pos": "noun",
-    "def": "A large wild cat native to the Americas; a cougar.",
-    "sentence": "The puma is a fast and silent predator."
+    "pos": "n.",
+    "def": "a large American wild animal of the cat family, with yellow-brown or grey fur.",
+    "sentence": "A rare sighting of a puma was reported in the mountains."
   },
   {
+    "num": 50,
     "word": "RULE",
     "level": 1,
-    "pos": "noun / verb",
-    "def": "One of a set of explicit regulations governing conduct.",
-    "sentence": "Remember the rule: never say double for repeated letters."
+    "pos": "n.",
+    "def": "a habit; the normal state of things; what is true in most cases.",
+    "sentence": "The first rule is to make eye contact with your interviewer."
   },
   {
+    "num": 51,
     "word": "SIZE",
     "level": 1,
-    "pos": "noun",
-    "def": "The relative extent or dimensions of something.",
-    "sentence": "Please check the font size on the screen."
+    "pos": "n.",
+    "def": "how large or small a person or thing is.",
+    "sentence": "He was about the same size as me."
   },
   {
+    "num": 52,
     "word": "TALE",
     "level": 1,
-    "pos": "noun",
-    "def": "A story, especially one that is imaginative or traditional.",
-    "sentence": "My grandfather told us a folk tale."
+    "pos": "n.",
+    "def": "a story created using the imagination, especially one that is full of action and adventure.",
+    "sentence": "She told a charming fairy tale to the children."
   },
   {
+    "num": 53,
     "word": "TELL",
     "level": 1,
-    "pos": "verb",
-    "def": "To communicate information or facts to someone.",
-    "sentence": "The judge will tell you if your answer is right."
+    "pos": "v.",
+    "def": "to give information to somebody by speaking or writing.",
+    "sentence": "Please tell me what happened."
   },
   {
+    "num": 54,
     "word": "TEST",
     "level": 1,
-    "pos": "noun / verb",
-    "def": "A procedure intended to establish quality or knowledge.",
-    "sentence": "We have a short spelling test every Friday."
+    "pos": "n.",
+    "def": "an examination of somebody's knowledge or ability, consisting of questions for them to answer or activities for them to perform.",
+    "sentence": "I have a difficult math test tomorrow."
   },
   {
+    "num": 55,
     "word": "WINK",
     "level": 1,
-    "pos": "verb / noun",
-    "def": "To close and open one eye quickly as a signal.",
-    "sentence": "He gave a friendly wink before stepping on stage."
+    "pos": "v.",
+    "def": "to close one eye and open it again quickly, especially as a private signal to somebody, or to show something is a joke.",
+    "sentence": "He gave a quick wink to show he was joking."
   },
   {
+    "num": 56,
     "word": "YARN",
     "level": 1,
-    "pos": "noun",
-    "def": "Spun thread used for knitting, weaving, or sewing.",
-    "sentence": "She bought colorful yarn for the art project."
+    "pos": "n.",
+    "def": "thread that has been spun, used for knitting, making cloth, etc.",
+    "sentence": "She knitted a colorful scarf with thick wool yarn."
   },
   {
+    "num": 57,
     "word": "YOGA",
     "level": 1,
-    "pos": "noun",
-    "def": "A Hindu spiritual and physical discipline including breath control.",
-    "sentence": "Practicing yoga helps students stay calm before a contest."
+    "pos": "n.",
+    "def": "a Hindu philosophy that teaches you how to control your body and mind in the belief that you can become united with the spirit of the universe in this way.",
+    "sentence": "I do yoga every morning to relax and stretch."
   },
   {
+    "num": 58,
     "word": "ACUTE",
     "level": 1,
-    "pos": "adjective",
-    "def": "Sharp, severe, or having an angle less than 90 degrees.",
-    "sentence": "In geometry, we measured an acute angle."
+    "pos": "adj.",
+    "def": "very sensitive and well developed.",
+    "sentence": "She had an acute sense of hearing."
   },
   {
+    "num": 59,
     "word": "ANGLE",
     "level": 1,
-    "pos": "noun",
-    "def": "The space between two intersecting lines.",
-    "sentence": "A right angle measures ninety degrees."
+    "pos": "n.",
+    "def": "the space between two lines or surfaces that join, measured in degrees.",
+    "sentence": "Measure the angle with a protractor."
   },
   {
+    "num": 60,
     "word": "AROMA",
     "level": 1,
-    "pos": "noun",
-    "def": "A distinctive, typically pleasant smell.",
-    "sentence": "The aroma of fresh bread filled the kitchen."
+    "pos": "n.",
+    "def": "a pleasant smell that is easy to notice.",
+    "sentence": "The delightful aroma of fresh bread filled the kitchen."
   },
   {
+    "num": 61,
     "word": "ASTRO",
     "level": 1,
-    "pos": "prefix / noun",
-    "def": "Relating to stars, space, or celestial bodies.",
-    "sentence": "The word astronaut starts with the root astro."
+    "pos": "n.",
+    "def": "relating to the stars or outer space.",
+    "sentence": "An astro appeared in the night sky."
   },
   {
+    "num": 62,
     "word": "CHEAP",
     "level": 1,
-    "pos": "adjective",
-    "def": "Low in price, especially relative to similar items.",
-    "sentence": "Good dictionaries are not always cheap, but they are worth it."
+    "pos": "adj.",
+    "def": "costing little money or less money than you expected.",
+    "sentence": "I found a very cheap flight to Spain."
   },
   {
+    "num": 63,
     "word": "CHIPS",
     "level": 1,
-    "pos": "noun (plural)",
-    "def": "Thin slices of fried potato or small silicon wafers.",
-    "sentence": "Computers rely on tiny silicon chips to process data."
+    "pos": "n.",
+    "def": "a long thin piece of potato fried in oil or fat.",
+    "sentence": "Do you want some chips with your sandwich?"
   },
   {
+    "num": 64,
     "word": "CLEAN",
     "level": 1,
-    "pos": "adjective / verb",
-    "def": "Free from dirt, marks, or stains.",
-    "sentence": "Keep your classroom clean and organized."
+    "pos": "adj.",
+    "def": "having a clean appearance and living in clean conditions.",
+    "sentence": "Cats are very clean animals."
   },
   {
+    "num": 65,
     "word": "DAILY",
     "level": 1,
-    "pos": "adjective / adverb",
-    "def": "Done, produced, or occurring every day.",
-    "sentence": "Daily practice builds lasting confidence."
+    "pos": "adj.",
+    "def": "happening, done or produced every day.",
+    "sentence": "She writes in her journal daily."
   },
   {
+    "num": 66,
     "word": "DEPTH",
     "level": 1,
-    "pos": "noun",
-    "def": "The distance from the top or surface to the bottom.",
-    "sentence": "We measured the depth of the cenote."
+    "pos": "n.",
+    "def": "the distance from the top or surface to the bottom of something.",
+    "sentence": "Divers explored the great depth of the ocean trench."
   },
   {
+    "num": 67,
     "word": "DONOR",
     "level": 1,
-    "pos": "noun",
-    "def": "A person who donates something, such as funds or blood.",
-    "sentence": "An anonymous donor bought new books for our school."
+    "pos": "n.",
+    "def": "a person or an organization that makes a gift of money, clothes, food, etc. to a charity, etc.",
+    "sentence": "She became an organ donor after learning about the desperate need."
   },
   {
+    "num": 68,
     "word": "DRAFT",
     "level": 1,
-    "pos": "noun / verb",
-    "def": "A preliminary version of a piece of writing.",
-    "sentence": "Write a rough draft before submitting your essay."
+    "pos": "n.",
+    "def": "a rough written version of something that is not yet in its final form.",
+    "sentence": "He wrote the first draft of his essay last night."
   },
   {
+    "num": 69,
     "word": "FABLE",
     "level": 1,
-    "pos": "noun",
-    "def": "A short story, typically with animals as characters, conveying a moral.",
-    "sentence": "The Tortoise and the Hare is a famous fable."
+    "pos": "n.",
+    "def": "a traditional short story that teaches a moral lesson, especially one with animals as characters; these stories considered as a group.",
+    "sentence": "The moral of the fable was about honesty."
   },
   {
+    "num": 70,
     "word": "FARCE",
     "level": 1,
-    "pos": "noun",
-    "def": "A comic dramatic work using improbable situations.",
-    "sentence": "The school theater group performed a lively farce."
+    "pos": "n.",
+    "def": "a situation or an event that is so unfair or badly organized that it becomes silly.",
+    "sentence": "The trial was a complete farce."
   },
   {
+    "num": 71,
     "word": "FIRST",
     "level": 1,
-    "pos": "adjective / adverb",
-    "def": "Coming before all others in time or order.",
-    "sentence": "Say the word clearly before your first letter."
+    "pos": "n.",
+    "def": "happening or coming before all other similar things or people.",
+    "sentence": "Who was the first person to finish the race?"
   },
   {
+    "num": 72,
     "word": "FLASK",
     "level": 1,
-    "pos": "noun",
-    "def": "A container or bottle used in a chemistry laboratory.",
-    "sentence": "The student poured water into a glass flask."
+    "pos": "n.",
+    "def": "a container like a bottle with double walls with a vacuum between them, used for keeping liquids hot or cold.",
+    "sentence": "He carried water in a small metal flask."
   },
   {
+    "num": 73,
     "word": "GLASS",
     "level": 1,
-    "pos": "noun",
-    "def": "A hard, brittle substance, typically transparent.",
-    "sentence": "Be careful not to drop the glass jar."
+    "pos": "n.",
+    "def": "a container made of glass, used for drinking out of.",
+    "sentence": "Be careful not to break the wine glass."
   },
   {
+    "num": 74,
     "word": "HEART",
     "level": 1,
-    "pos": "noun",
-    "def": "A hollow muscular organ that pumps blood through the body.",
-    "sentence": "Learn the spelling rules by heart."
+    "pos": "n.",
+    "def": "the place in a person where the feelings and emotions are thought to be, especially those connected with love.",
+    "sentence": "She has a good heart and is very kind."
   },
   {
+    "num": 75,
     "word": "HEAVY",
     "level": 1,
-    "pos": "adjective",
-    "def": "Of great weight; difficult to lift or move.",
-    "sentence": "My backpack feels heavy with all these textbooks."
+    "pos": "adj.",
+    "def": "weighing a lot; difficult to lift or move.",
+    "sentence": "That box is too heavy for one person to lift."
   },
   {
+    "num": 76,
     "word": "HUMUS",
     "level": 1,
-    "pos": "noun",
-    "def": "The organic component of soil formed by decomposition of leaves.",
-    "sentence": "Rich humus helps garden plants grow strong."
+    "pos": "n.",
+    "def": "a substance formed from dead leaves and plants that helps plants grow.",
+    "sentence": "The rich forest soil is full of dark humus."
   },
   {
+    "num": 77,
     "word": "INDEX",
     "level": 1,
-    "pos": "noun",
-    "def": "An alphabetical list of names or subjects in a book.",
-    "sentence": "Check the index at the back of the encyclopedia."
+    "pos": "n.",
+    "def": "a list of names or topics that are referred to in a book, etc., usually arranged at the end of a book in alphabetical order or listed in a separate file or book.",
+    "sentence": "Check the index at the back of the book to find the topic."
   },
   {
+    "num": 78,
     "word": "LIGHT",
     "level": 1,
-    "pos": "noun / adjective",
-    "def": "The natural agent that stimulates sight and makes things visible.",
-    "sentence": "Turn on the light so you can read clearly."
+    "pos": "n.",
+    "def": "the energy from the sun, a lamp, etc. that makes it possible to see things.",
+    "sentence": "Please turn off the light when you leave the room."
   },
   {
+    "num": 79,
     "word": "MEDIA",
     "level": 1,
-    "pos": "noun",
-    "def": "The main means of mass communication, such as television and internet.",
-    "sentence": "Digital media can support language learning."
+    "pos": "n.",
+    "def": "the main ways that large numbers of people receive information and entertainment, that is television, radio, newspapers and the internet.",
+    "sentence": "The story was heavily covered by the news media."
   },
   {
+    "num": 80,
     "word": "MORAL",
     "level": 1,
-    "pos": "adjective / noun",
-    "def": "Concerned with the principles of right and wrong behavior.",
-    "sentence": "Every fable teaches a clear moral lesson."
+    "pos": "adj.",
+    "def": "connected with principles of right and wrong behaviour.",
+    "sentence": "The movie had a strong moral lesson about forgiveness."
   },
   {
+    "num": 81,
     "word": "NEEDS",
     "level": 1,
-    "pos": "noun / verb",
-    "def": "Things that are wanted or required.",
-    "sentence": "Every student needs patience and dedication."
+    "pos": "n.",
+    "def": "the things that somebody requires in order to live in a comfortable way or achieve what they want.",
+    "sentence": "We must address the basic needs of the homeless population."
   },
   {
+    "num": 82,
     "word": "NOVEL",
     "level": 1,
-    "pos": "noun / adjective",
-    "def": "A fictitious prose narrative of book length.",
-    "sentence": "I finished reading an adventure novel last night."
+    "pos": "n.",
+    "def": "a story long enough to fill a complete book, in which the characters and events are usually imaginary.",
+    "sentence": "I'm currently reading a classic Russian novel."
   },
   {
+    "num": 83,
     "word": "PAINT",
     "level": 1,
-    "pos": "noun / verb",
-    "def": "A colored substance spread over a surface.",
-    "sentence": "We used green and gold paint for the poster."
+    "pos": "n.",
+    "def": "a liquid that is put on surfaces to give them a particular colour; a layer of this liquid when it has dried on a surface.",
+    "sentence": "We need to buy new paint for the living room."
   },
   {
+    "num": 84,
     "word": "PANIC",
     "level": 1,
-    "pos": "noun / verb",
-    "def": "Sudden uncontrollable fear or anxiety.",
-    "sentence": "Stay calm and do not panic if you get a long word."
+    "pos": "n.",
+    "def": "a sudden feeling of great fear that cannot be controlled and prevents you from thinking clearly.",
+    "sentence": "They were in a state of panic."
   },
   {
+    "num": 85,
     "word": "PLACE",
     "level": 1,
-    "pos": "noun / verb",
-    "def": "A particular position or point in space.",
-    "sentence": "She won first place in the school competition."
+    "pos": "n.",
+    "def": "a particular position, point or area.",
+    "sentence": "This is a beautiful place to have a picnic."
   },
   {
+    "num": 86,
     "word": "RIGHT",
     "level": 1,
-    "pos": "adjective / adverb",
-    "def": "Morally good, justified, or factually correct.",
-    "sentence": "Wait for the pronouncer to confirm if you are right."
+    "pos": "adj.",
+    "def": "true or correct as a fact.",
+    "sentence": "Did you get the answer right?"
   },
   {
+    "num": 87,
     "word": "SCENE",
     "level": 1,
-    "pos": "noun",
-    "def": "The place where an incident occurs or a part of a play.",
+    "pos": "n.",
+    "def": "a part of a film, play or book in which the action happens in one place or is of one particular type.",
     "sentence": "The opening scene of the play was very dramatic."
   },
   {
+    "num": 88,
     "word": "SEEDS",
     "level": 1,
-    "pos": "noun (plural)",
-    "def": "A flowering plant's unit of reproduction.",
-    "sentence": "We planted corn seeds in the school garden."
+    "pos": "plural n.",
+    "def": "the small hard part produced by a plant, from which a new plant can grow.",
+    "sentence": "Plant the seeds about an inch deep in the soil."
   },
   {
+    "num": 89,
     "word": "SHAME",
     "level": 1,
-    "pos": "noun",
-    "def": "A painful feeling of humiliation or distress.",
-    "sentence": "There is no shame in making a mistake while learning."
+    "pos": "n.",
+    "def": "used to say that something is a cause for feeling sad or disappointed.",
+    "sentence": "It's a shame that the concert was canceled."
   },
   {
+    "num": 90,
     "word": "SHARE",
     "level": 1,
-    "pos": "verb / noun",
-    "def": "To have a portion of something with another or others.",
-    "sentence": "Please share your study tips with your teammates."
+    "pos": "v.",
+    "def": "to have, use or experience something at the same time as somebody else.",
+    "sentence": "Bob told Jess he wanted to share his life with her."
   },
   {
+    "num": 91,
     "word": "STORM",
     "level": 1,
-    "pos": "noun",
-    "def": "A violent disturbance of the atmosphere with strong winds and rain.",
-    "sentence": "A tropical storm brought heavy rain to the coast."
+    "pos": "n.",
+    "def": "very bad weather with strong winds and rain, and often thunder and lightning.",
+    "sentence": "A severe storm is expected to hit the coast tonight."
   },
   {
+    "num": 92,
     "word": "STYLE",
     "level": 1,
-    "pos": "noun",
-    "def": "A manner of doing something or a distinctive appearance.",
-    "sentence": "Each writer develops a unique literary style."
+    "pos": "n.",
+    "def": "the quality of being fashionable in the clothes that you wear.",
+    "sentence": "I admire her bold fashion style."
   },
   {
+    "num": 93,
     "word": "TOPIC",
     "level": 1,
-    "pos": "noun",
-    "def": "A matter dealt with in a text, discourse, or conversation.",
-    "sentence": "Our science topic today is renewable energy."
+    "pos": "n.",
+    "def": "a subject that you talk, write or learn about.",
+    "sentence": "What topic will you choose for your thesis?"
   },
   {
+    "num": 94,
     "word": "TOXIC",
     "level": 1,
-    "pos": "adjective",
-    "def": "Poisonous or very harmful to living things.",
-    "sentence": "Keep toxic cleaning products away from children."
+    "pos": "adj.",
+    "def": "containing poison; poisonous.",
+    "sentence": "Be careful; that chemical is highly toxic."
   },
   {
+    "num": 95,
     "word": "WASTE",
     "level": 1,
-    "pos": "verb / noun",
-    "def": "To use carelessly or extravagantly; unwanted material.",
-    "sentence": "Do not waste time before starting to spell."
+    "pos": "n.",
+    "def": "the act of using something in a careless or unnecessary way, causing it to be lost or destroyed.",
+    "sentence": "We need to reduce the amount of plastic waste we produce."
   },
   {
+    "num": 96,
     "word": "ADULTS",
     "level": 2,
-    "pos": "noun (plural)",
-    "def": "People who are fully grown or developed.",
-    "sentence": "Both teachers and adults cheered for the finalists."
+    "pos": "plural n.",
+    "def": "a fully grown person who is legally responsible for their actions.",
+    "sentence": "Two adults waited outside."
   },
   {
+    "num": 97,
     "word": "AUTHOR",
     "level": 2,
-    "pos": "noun",
-    "def": "A writer of a book, article, or document.",
-    "sentence": "Who is the author of that short story?"
+    "pos": "n.",
+    "def": "a person who writes books or the person who wrote a particular book.",
+    "sentence": "The author is signing books this evening."
   },
   {
+    "num": 98,
     "word": "BUFFER",
     "level": 2,
-    "pos": "noun / verb",
-    "def": "A person or thing that reduces a shock or protects against impact.",
-    "sentence": "Trees act as a natural buffer against strong winds."
+    "pos": "n.",
+    "def": "a thing or person that reduces a shock or protects somebody/something against difficulties.",
+    "sentence": "The organization acts as a buffer between the management and the union."
   },
   {
+    "num": 99,
     "word": "Celtic",
     "level": 2,
-    "pos": "proper adjective / noun",
-    "def": "Relating to the Celts or their languages.",
-    "sentence": "We listened to traditional Celtic music in class.",
+    "pos": "adj.",
+    "def": "connected with the Celts or their language.",
+    "sentence": "She has a design of a Celtic knot.",
     "capital": true
   },
   {
+    "num": 100,
     "word": "CRAYON",
     "level": 2,
-    "pos": "noun",
-    "def": "A pencil or stick of colored chalk or wax used for drawing.",
-    "sentence": "The child drew a bright yellow bee with a crayon."
+    "pos": "n.",
+    "def": "a coloured pencil or stick of soft coloured chalk or wax, used for drawing.",
+    "sentence": "The child used a blue crayon to color the sky."
   },
   {
+    "num": 101,
     "word": "Creole",
     "level": 2,
-    "pos": "proper noun / adjective",
-    "def": "A language formed from a mixture of different languages.",
-    "sentence": "Louisiana Creole has fascinating French and African roots.",
+    "pos": "n.",
+    "def": "a language formed when a mixture of an European language with a local language (especially an African language spoken by slaves in the West Indies) is spoken as a first language.",
+    "sentence": "He speaks both French and Creole.",
     "capital": true
   },
   {
+    "num": 102,
     "word": "DAMAGE",
     "level": 2,
-    "pos": "noun / verb",
-    "def": "Physical harm caused to something so as to impair its value.",
-    "sentence": "The hurricane caused minor damage to the roof."
+    "pos": "n.",
+    "def": "physical harm caused to something which makes it less attractive, useful or valuable.",
+    "sentence": "The accident caused no permanent damage."
   },
   {
+    "num": 103,
     "word": "DEBATE",
     "level": 2,
-    "pos": "noun / verb",
-    "def": "A formal discussion on a particular topic in a public meeting.",
-    "sentence": "Our class held a respectful debate about technology."
+    "pos": "n.",
+    "def": "a formal discussion of an issue at a public meeting or in a parliament. In a debate two or more speakers express opposite views and then there is often a vote on the issue.",
+    "sentence": "After a long debate, Congress approved the proposal."
   },
   {
+    "num": 104,
     "word": "DESIGN",
     "level": 2,
-    "pos": "noun / verb",
-    "def": "A plan or drawing produced to show the look and function of something.",
-    "sentence": "The students created a colorful poster design."
+    "pos": "n.",
+    "def": "the general arrangement of the different parts of something that is made, such as a building, book, machine, etc.",
+    "sentence": "The basic design of the car is very similar to that of earlier models."
   },
   {
+    "num": 105,
     "word": "EMPIRE",
     "level": 2,
-    "pos": "noun",
-    "def": "An extensive group of states or countries under a single supreme authority.",
-    "sentence": "We studied the history of the Mayan and Roman empires."
+    "pos": "n.",
+    "def": "a group of countries or states that are controlled by one leader or government.",
+    "sentence": "The Roman empire once covered much of Europe."
   },
   {
+    "num": 106,
     "word": "ENERGY",
     "level": 2,
-    "pos": "noun",
-    "def": "The strength and vitality required for sustained physical or mental activity.",
-    "sentence": "Solar energy is clean and abundant in Yucatan."
+    "pos": "n.",
+    "def": "the strength, effort and enthusiasm required for physical or mental activity, work, etc.",
+    "sentence": "It's a waste of time and energy."
   },
   {
+    "num": 107,
     "word": "ETHICS",
     "level": 2,
-    "pos": "noun",
-    "def": "Moral principles that govern a person's behavior.",
-    "sentence": "Good sportsmanship and ethics are vital in every contest."
+    "pos": "n.",
+    "def": "moral principles that control or influence a person's behaviour.",
+    "sentence": "The company has a strict code of professional ethics."
   },
   {
+    "num": 108,
     "word": "FARMER",
     "level": 2,
-    "pos": "noun",
-    "def": "A person who owns or manages a farm.",
-    "sentence": "The local farmer harvested fresh corn and squash."
+    "pos": "n.",
+    "def": "a person who owns or manages a farm.",
+    "sentence": "The farmer harvested the corn early this year."
   },
   {
+    "num": 109,
     "word": "FATHER",
     "level": 2,
-    "pos": "noun",
-    "def": "A man in relation to his natural or adopted child.",
-    "sentence": "Her father helped her practice thirty words every evening."
+    "pos": "n.",
+    "def": "a male parent of a child or an animal; a person who is acting as the father to a child.",
+    "sentence": "Our new boss is a father of three."
   },
   {
+    "num": 110,
     "word": "GENOME",
     "level": 2,
-    "pos": "noun",
-    "def": "The complete set of genes or genetic material present in an organism.",
-    "sentence": "Scientists mapped the entire human genome."
+    "pos": "n.",
+    "def": "the complete set of genes in a cell or living thing.",
+    "sentence": "Mapping the human genome was a major scientific breakthrough."
   },
   {
+    "num": 111,
     "word": "GLOVES",
     "level": 2,
-    "pos": "noun (plural)",
-    "def": "Coverings for the hands worn for protection or warmth.",
-    "sentence": "Wear safety gloves during the chemistry experiment."
+    "pos": "plural n.",
+    "def": "a piece of clothing for the hand, made of wool, leather, etc. with separate parts for each finger and the thumb.",
+    "sentence": "Don't forget your winter gloves before going out."
   },
   {
+    "num": 112,
     "word": "GROWTH",
     "level": 2,
-    "pos": "noun",
-    "def": "The process of increasing in physical size or developing.",
-    "sentence": "Sunlight and water are essential for plant growth."
+    "pos": "n.",
+    "def": "the process in people, animals or plants of growing physically, mentally or emotionally.",
+    "sentence": "Remove dead leaves to encourage new growth."
   },
   {
+    "num": 113,
     "word": "Hawaii",
     "level": 2,
-    "pos": "proper noun",
-    "def": "A state in the United States consisting of islands in the Pacific Ocean.",
-    "sentence": "Hawaii is famous for its volcanoes and beaches.",
+    "pos": "n.",
+    "def": "the 50th and last state to join the US, in 1959, also known as the Aloha State.",
+    "sentence": "They spent their honeymoon on the island of Hawaii.",
     "capital": true
   },
   {
+    "num": 114,
     "word": "HEALTH",
     "level": 2,
-    "pos": "noun",
-    "def": "The state of being free from illness or injury.",
-    "sentence": "Regular exercise improves both physical and mental health."
+    "pos": "n.",
+    "def": "the condition of a person's body or mind.",
+    "sentence": "We are both in excellent health."
   },
   {
+    "num": 115,
     "word": "HEIGHT",
     "level": 2,
-    "pos": "noun",
-    "def": "The measurement from base to top or head to foot.",
-    "sentence": "Record the exact height of each seedling."
+    "pos": "n.",
+    "def": "the measurement of how tall a person or thing is.",
+    "sentence": "The airplane reached its cruising height quickly."
   },
   {
+    "num": 116,
     "word": "LEGACY",
     "level": 2,
-    "pos": "noun",
-    "def": "Something left or handed down by a predecessor.",
-    "sentence": "The Mayan civilization left an extraordinary cultural legacy."
+    "pos": "n.",
+    "def": "a situation that exists now because of events, actions, etc. that took place in the past.",
+    "sentence": "The problems were made worse by the legacy of centuries of neglect."
   },
   {
+    "num": 117,
     "word": "MODERN",
     "level": 2,
-    "pos": "adjective",
-    "def": "Relating to the present or recent times as opposed to the remote past.",
-    "sentence": "Modern technology makes audio practice much easier."
+    "pos": "adj.",
+    "def": "of the present time or recent times.",
+    "sentence": "They are modern day heroes, battling for change."
   },
   {
+    "num": 118,
     "word": "MIGHTY",
     "level": 2,
-    "pos": "adjective",
-    "def": "Possessing great and impressive power or strength.",
-    "sentence": "A mighty oak tree stood in the middle of the plaza."
+    "pos": "adj.",
+    "def": "very strong and powerful.",
+    "sentence": "He struck him with a mighty blow across his shoulder."
   },
   {
+    "num": 119,
     "word": "POETRY",
     "level": 2,
-    "pos": "noun",
-    "def": "Literary work in which special intensity is given to the expression of feelings.",
-    "sentence": "She enjoys reading English poetry aloud."
+    "pos": "n.",
+    "def": "poems in general; poems as a genre of literature.",
+    "sentence": "I read the poem in a collection of modern poetry."
   },
   {
+    "num": 120,
     "word": "Polish",
     "level": 2,
-    "pos": "proper adjective / noun",
-    "def": "Relating to Poland, its people, or its language.",
-    "sentence": "My friend taught me how to say hello in Polish.",
+    "pos": "adj.",
+    "def": "from or connected with Poland, its people or its language.",
+    "sentence": "She is studying the Polish language.",
     "capital": true
   },
   {
+    "num": 121,
     "word": "PROTON",
     "level": 2,
-    "pos": "noun",
-    "def": "A stable subatomic particle with a positive electric charge.",
-    "sentence": "Every hydrogen atom has a single proton in its nucleus."
+    "pos": "n.",
+    "def": "a very small piece of matter with a positive electric charge that forms part of the nucleus of an atom.",
+    "sentence": "The proton is a subatomic particle with a positive charge."
   },
   {
+    "num": 122,
     "word": "RECIPE",
     "level": 2,
-    "pos": "noun",
-    "def": "A set of instructions for preparing a particular dish.",
-    "sentence": "My grandmother shared her secret recipe for tamales."
+    "pos": "n.",
+    "def": "a set of instructions that tells you how to cook something and the ingredients you need for it.",
+    "sentence": "You need to follow the recipe carefully."
   },
   {
+    "num": 123,
     "word": "REDUCE",
     "level": 2,
-    "pos": "verb",
-    "def": "To make smaller or less in amount, degree, or size.",
-    "sentence": "Recycling helps reduce plastic waste in our community."
+    "pos": "v.",
+    "def": "to make something less or smaller in size, quantity, price, etc.; to become less or smaller in size, quantity, etc.",
+    "sentence": "We need to reduce the noise."
   },
   {
+    "num": 124,
     "word": "REFUSE",
     "level": 2,
-    "pos": "verb",
-    "def": "To indicate or show that one is not willing to do something.",
-    "sentence": "Never refuse an opportunity to learn something new."
+    "pos": "v.",
+    "def": "to say or show that you will not do something that somebody has asked you to do.",
+    "sentence": "They refuse to give up."
   },
   {
+    "num": 125,
     "word": "Romans",
     "level": 2,
-    "pos": "proper noun (plural)",
-    "def": "Citizens or inhabitants of ancient Rome.",
-    "sentence": "The ancient Romans built impressive stone aqueducts.",
+    "pos": "plural n.",
+    "def": "a member of the ancient Roman republic or empire.",
+    "sentence": "The ancient Romans were famous for their engineering.",
     "capital": true
   },
   {
+    "num": 126,
     "word": "SATIRE",
     "level": 2,
-    "pos": "noun",
-    "def": "The use of humor, irony, or exaggeration to expose people's foolishness.",
-    "sentence": "The play used clever satire to comment on society."
+    "pos": "n.",
+    "def": "a piece of writing that uses this type of criticism.",
+    "sentence": "The novel is a stinging satire on American politics."
   },
   {
+    "num": 127,
     "word": "SCREEN",
     "level": 2,
-    "pos": "noun / verb",
-    "def": "A flat panel or area on an electronic device on which images are displayed.",
-    "sentence": "Read the instructions carefully on the screen."
+    "pos": "n.",
+    "def": "the flat surface at the front of a television, computer, or other electronic device, on which you see pictures or information.",
+    "sentence": "We watched the movie on the big screen."
   },
   {
+    "num": 128,
     "word": "SCRIPT",
     "level": 2,
-    "pos": "noun",
-    "def": "The written text of a play, movie, or broadcast.",
-    "sentence": "The actors memorized the entire script in two weeks."
+    "pos": "n.",
+    "def": "a written text of a play, film, broadcast, talk, etc.",
+    "sentence": "The actors studied the script before rehearsal."
   },
   {
+    "num": 129,
     "word": "SHADOW",
     "level": 2,
-    "pos": "noun",
-    "def": "A dark area or shape produced by a body coming between rays of light.",
-    "sentence": "The tall tree cast a cool shadow over the yard."
+    "pos": "n.",
+    "def": "the dark shape that somebody/something's form makes on a surface, for example on the ground, when they are between the light and the surface.",
+    "sentence": "They saw the shadow of a man pass by."
   },
   {
+    "num": 130,
     "word": "WISELY",
     "level": 2,
-    "pos": "adverb",
-    "def": "In a way that shows experience, knowledge, and good judgment.",
-    "sentence": "Use your thirty seconds wisely before spelling."
+    "pos": "adv.",
+    "def": "in a way that shows you have good judgement.",
+    "sentence": "Invest your money wisely for your retirement."
   },
   {
+    "num": 131,
     "word": "ALREADY",
     "level": 2,
-    "pos": "adverb",
-    "def": "Before or by now or the time in question.",
-    "sentence": "She has already mastered all ninety-five basic words."
+    "pos": "adv.",
+    "def": "before now or before a particular time in the past.",
+    "sentence": "We got there early but Mike had already left."
   },
   {
+    "num": 132,
     "word": "ANALYST",
     "level": 2,
-    "pos": "noun",
-    "def": "A person who conducts analysis of a subject or data.",
-    "sentence": "A data analyst studies patterns in test scores."
+    "pos": "n.",
+    "def": "a person whose job involves examining facts or materials in order to give an opinion on them.",
+    "sentence": "The financial analyst predicted a rise in stock prices."
   },
   {
+    "num": 133,
     "word": "BIOLOGY",
     "level": 2,
-    "pos": "noun",
-    "def": "The scientific study of living organisms.",
-    "sentence": "In biology class, we learned about ecosystems."
+    "pos": "n.",
+    "def": "the scientific study of the life and structure of plants and animals.",
+    "sentence": "She's a professor of biology at Stanford."
   },
   {
+    "num": 134,
     "word": "BOWLING",
     "level": 2,
-    "pos": "noun",
-    "def": "A game in which a heavy ball is rolled down a lane at pins.",
-    "sentence": "We went bowling together after the regional finals."
+    "pos": "n.",
+    "def": "a game in which players roll heavy balls along a special track towards a group of pins and try to knock over as many of them as possible.",
+    "sentence": "We went bowling last Friday night."
   },
   {
+    "num": 135,
     "word": "COMPLEX",
     "level": 2,
-    "pos": "adjective / noun",
-    "def": "Consisting of many different and connected parts.",
-    "sentence": "Greek roots help explain complex English words."
+    "pos": "adj.",
+    "def": "made of many different things or parts that are connected; difficult to understand.",
+    "sentence": "The problem was too complex to solve quickly."
   },
   {
+    "num": 136,
     "word": "COMPOST",
     "level": 2,
-    "pos": "noun / verb",
-    "def": "Decayed organic material used as a plant fertilizer.",
-    "sentence": "Our school garden uses natural compost made from leaves."
+    "pos": "n.",
+    "def": "a mixture of decomposed plants, food, etc. that can be added to soil to help plants grow.",
+    "sentence": "We use our food scraps to make compost for the garden."
   },
   {
+    "num": 137,
     "word": "CULTURE",
     "level": 2,
-    "pos": "noun",
-    "def": "The customs, arts, and social institutions of a particular nation or group.",
-    "sentence": "Learning English opens a window to another culture."
+    "pos": "n.",
+    "def": "the customs and beliefs, art, way of life and social organization of a particular country or group.",
+    "sentence": "Learning about a new culture is always fascinating."
   },
   {
+    "num": 138,
     "word": "DANGERS",
     "level": 2,
-    "pos": "noun (plural)",
-    "def": "The possibilities of suffering harm or injury.",
-    "sentence": "The guide warned us about the dangers of deep caves."
+    "pos": "plural n.",
+    "def": "the possibility of something happening that will injure, harm or kill somebody, or damage or destroy something.",
+    "sentence": "Be aware of the dangers of hiking alone in the mountains."
   },
   {
+    "num": 139,
     "word": "DECIMAL",
     "level": 2,
-    "pos": "adjective / noun",
-    "def": "Relating to or denoting a system of numbers based on ten.",
-    "sentence": "Convert the fraction into a decimal number."
+    "pos": "adj.",
+    "def": "based on or counted in tens or tenths.",
+    "sentence": "Please round the answer to two decimal places."
   },
   {
+    "num": 140,
     "word": "DENSITY",
     "level": 2,
-    "pos": "noun",
-    "def": "The degree of compactness of a substance.",
-    "sentence": "Oil floats on water because it has lower density."
+    "pos": "n.",
+    "def": "how thick a solid, liquid or gas is, measured by its mass per unit of volume.",
+    "sentence": "Lead has a high density."
   },
   {
+    "num": 141,
     "word": "DIALECT",
     "level": 2,
-    "pos": "noun",
-    "def": "A particular form of a language specific to a region or social group.",
-    "sentence": "Every region has its own distinctive dialect."
+    "pos": "n.",
+    "def": "the form of a language that is spoken in one area with grammar, words and pronunciation that may be different from other forms of the same language.",
+    "sentence": "The old woman spoke in a regional dialect."
   },
   {
+    "num": 142,
     "word": "DIGITAL",
     "level": 2,
-    "pos": "adjective",
-    "def": "Involving or relating to the use of computer technology.",
-    "sentence": "Digital flashcards make daily review fast and fun."
+    "pos": "adj.",
+    "def": "using a system of receiving and sending information as a series of the numbers one and zero, showing that an electronic signal is there or is not there.",
+    "sentence": "She saved the photo as a digital file."
   },
   {
+    "num": 143,
     "word": "DIGNITY",
     "level": 2,
-    "pos": "noun",
-    "def": "The state or quality of being worthy of honor or respect.",
-    "sentence": "Every participant competed with grace and dignity."
+    "pos": "n.",
+    "def": "the fact of being given honour and respect by people.",
+    "sentence": "Every person deserves to be treated with dignity."
   },
   {
+    "num": 144,
     "word": "DRAWING",
     "level": 2,
-    "pos": "noun",
-    "def": "A picture or diagram made with a pencil, pen, or crayon.",
-    "sentence": "Her pencil drawing won an award at the art fair."
+    "pos": "n.",
+    "def": "the art or skill of making pictures, plans, etc. using a pen or pencil.",
+    "sentence": "She is talented at realistic pencil drawing."
   },
   {
+    "num": 145,
     "word": "EVENING",
     "level": 2,
-    "pos": "noun",
-    "def": "The period of time at the end of the day.",
-    "sentence": "He practices his spelling list every evening."
+    "pos": "n.",
+    "def": "the part of the day between the afternoon and the time you go to bed.",
+    "sentence": "We usually eat dinner late in the evening."
   },
   {
+    "num": 146,
     "word": "EXHIBIT",
     "level": 2,
-    "pos": "verb / noun",
-    "def": "To publicly display a work of art or an item of interest.",
-    "sentence": "The museum will exhibit Mayan artifacts next month."
+    "pos": "n.",
+    "def": "an object or a collection of objects put in a public place, for example a museum, so that people can see it.",
+    "sentence": "The museum opened a new exhibit on ancient Egypt."
   },
   {
+    "num": 147,
     "word": "FANTASY",
     "level": 2,
-    "pos": "noun",
-    "def": "The faculty or activity of imagining impossible or improbable things.",
-    "sentence": "The Hobbit is a classic fantasy story."
+    "pos": "n.",
+    "def": "a type of story that is set in a world, or a version of our world, that does not really exist and involves magic.",
+    "sentence": "She enjoys reading books in the fantasy genre."
   },
   {
+    "num": 148,
     "word": "FOSSILS",
     "level": 2,
-    "pos": "noun (plural)",
-    "def": "The remains or impression of prehistoric plants or animals preserved in rock.",
-    "sentence": "Scientists found marine fossils in the limestone."
+    "pos": "plural n.",
+    "def": "the parts of a dead animal or a plant that have become hard and turned into rock.",
+    "sentence": "Scientists study fossils to learn about ancient life."
   },
   {
+    "num": 149,
     "word": "FREEDOM",
     "level": 2,
-    "pos": "noun",
-    "def": "The power or right to act, speak, or think without hindrance.",
-    "sentence": "Education gives young people greater freedom to choose."
+    "pos": "n.",
+    "def": "the power or right to do or say what you want without anyone stopping you.",
+    "sentence": "The country fought hard for its political freedom."
   },
   {
+    "num": 150,
     "word": "GALLERY",
     "level": 2,
-    "pos": "noun",
-    "def": "A room or building for the display or sale of works of art.",
-    "sentence": "We visited a local art gallery on our field trip."
+    "pos": "n.",
+    "def": "a room or building for showing works of art, especially to the public.",
+    "sentence": "The art gallery is hosting a new exhibition this week."
   },
   {
+    "num": 151,
     "word": "GRAPHIC",
     "level": 2,
-    "pos": "adjective",
-    "def": "Relating to visual art, especially involving drawing or design.",
-    "sentence": "She enjoys reading graphic novels in English."
+    "pos": "adj.",
+    "def": "connected with drawings and design, especially in the production of books, magazines, websites, etc.",
+    "sentence": "The designer created a stunning graphic for the website."
   },
   {
+    "num": 152,
     "word": "HAMMOCK",
     "level": 2,
-    "pos": "noun",
-    "def": "A bed made of canvas or of rope mesh suspended by cords at the ends.",
-    "sentence": "In Yucatan, many families sleep in a woven hammock."
+    "pos": "n.",
+    "def": "a type of bed made from a net or from a piece of strong material, with ropes at each end that are used to hang it between two trees, posts, etc.",
+    "sentence": "I love reading a book in the hammock on a lazy afternoon."
   },
   {
+    "num": 153,
     "word": "Holland",
     "level": 2,
-    "pos": "proper noun",
-    "def": "A region and former province in the western Netherlands.",
-    "sentence": "Holland is well known for its windmills and tulips.",
+    "pos": "n.",
+    "def": "a name that is sometimes used for the Netherlands, a country in western Europe.",
+    "sentence": "Tulips are traditionally associated with Holland.",
     "capital": true
   },
   {
+    "num": 154,
     "word": "HYDRANT",
     "level": 2,
-    "pos": "noun",
-    "def": "An upright pipe with a spout or nozzle for drawing water.",
-    "sentence": "Firefighters connected the hose to the street hydrant."
+    "pos": "n.",
+    "def": "a pipe in the street through which water can be sent using a pump in order to put out fires or to clean the streets.",
+    "sentence": "The fire department connected the hose to the fire hydrant."
   },
   {
+    "num": 155,
     "word": "IGNEOUS",
     "level": 2,
-    "pos": "adjective",
-    "def": "Relating to rock formed by the cooling and solidifying of magma.",
-    "sentence": "Basalt is a common type of igneous rock."
+    "pos": "adj.",
+    "def": "(of rocks) formed when magma becomes solid, especially after it has poured out of a volcano.",
+    "sentence": "Basalt is a type of igneous rock."
   },
   {
+    "num": 156,
     "word": "INQUIRE",
     "level": 2,
-    "pos": "verb",
-    "def": "To ask for information from someone.",
-    "sentence": "You may politely inquire about the word's definition."
+    "pos": "v.",
+    "def": "to ask somebody for some information.",
+    "sentence": "I need to inquire about the status of my application."
   },
   {
+    "num": 157,
     "word": "INVADED",
     "level": 2,
-    "pos": "verb (past)",
-    "def": "Entered a place or country by force.",
-    "sentence": "Weed roots quickly invaded the neglected garden."
+    "pos": "v.",
+    "def": "to enter a country, town, etc. using military force in order to take control of it.",
+    "sentence": "The enemy troops invaded the small town at dawn."
   },
   {
+    "num": 158,
     "word": "JOURNAL",
     "level": 2,
-    "pos": "noun",
-    "def": "A daily record of news and events of a personal nature; a diary.",
-    "sentence": "Keep a vocabulary journal to track tricky words."
+    "pos": "n.",
+    "def": "a newspaper or magazine that deals with a particular subject or profession.",
+    "sentence": "She keeps a scientific journal to record her experiments."
   },
   {
+    "num": 159,
     "word": "JUSTICE",
     "level": 2,
-    "pos": "noun",
-    "def": "Just behavior or treatment; fairness.",
-    "sentence": "The impartial judges ensured fairness and justice."
+    "pos": "n.",
+    "def": "the fair treatment of people.",
+    "sentence": "The community demanded justice for the victims."
   },
   {
+    "num": 160,
     "word": "MESSAGE",
     "level": 2,
-    "pos": "noun",
-    "def": "A verbal, written, or recorded communication sent to a recipient.",
-    "sentence": "The coordinator sent an official message to the school."
+    "pos": "n.",
+    "def": "a written or spoken piece of information, etc. that you send to somebody or leave for somebody when you cannot speak to them yourself.",
+    "sentence": "I sent him a text message earlier."
   },
   {
+    "num": 161,
     "word": "OPINION",
     "level": 2,
-    "pos": "noun",
-    "def": "A view or judgment formed about something.",
-    "sentence": "Share your opinion respectfully during the debate."
+    "pos": "n.",
+    "def": "your feelings or thoughts about somebody/something, rather than a fact.",
+    "sentence": "I respect your opinion, even if I disagree."
   },
   {
+    "num": 162,
     "word": "OPOSSUM",
     "level": 2,
-    "pos": "noun",
-    "def": "A nocturnal marsupial native to the Americas.",
-    "sentence": "An opossum walked quietly along the stone wall."
+    "pos": "n.",
+    "def": "a small American or Australian animal that lives in trees and carries its young in a pouch.",
+    "sentence": "An opossum was rooting through the trash can."
   },
   {
+    "num": 163,
     "word": "OSTRICH",
     "level": 2,
-    "pos": "noun",
-    "def": "A very large flightless swift-running bird native to Africa.",
-    "sentence": "The ostrich is the largest living bird on Earth."
+    "pos": "n.",
+    "def": "a very large African bird with a long neck and long legs, that cannot fly but can run very fast.",
+    "sentence": "An ostrich is the world's largest bird."
   },
   {
+    "num": 164,
     "word": "PLOTTER",
     "level": 2,
-    "pos": "noun",
-    "def": "A person who secretly makes plans, or a printer for large drawings.",
-    "sentence": "Architects use a wide plotter to print blueprints."
+    "pos": "n.",
+    "def": "a device that turns data from a computer into a graph.",
+    "sentence": "He used a large-format plotter to print the blueprints."
   },
   {
+    "num": 165,
     "word": "PROBLEM",
     "level": 2,
-    "pos": "noun",
-    "def": "A matter or situation regarded as unwelcome or needing a solution.",
-    "sentence": "We solved the math problem using two different methods."
+    "pos": "n.",
+    "def": "a question that can be answered by using logical thought or mathematics.",
+    "sentence": "I'm trying to solve a complex math problem."
   },
   {
+    "num": 166,
     "word": "PROMOTE",
     "level": 2,
-    "pos": "verb",
-    "def": "To further the progress of something; to support or encourage.",
-    "sentence": "This contest helps promote English fluency in schools."
+    "pos": "v.",
+    "def": "to move somebody to a higher rank or more senior job.",
+    "sentence": "They plan to promote her to a managerial role."
   },
   {
+    "num": 167,
     "word": "PROPOSE",
     "level": 2,
-    "pos": "verb",
-    "def": "To put forward an idea or plan for consideration.",
-    "sentence": "Let us propose a practice session every Tuesday."
+    "pos": "v.",
+    "def": "to intend to do something.",
+    "sentence": "What do you propose to do now?"
   },
   {
+    "num": 168,
     "word": "READING",
     "level": 2,
-    "pos": "noun",
-    "def": "The action or skill of reading written or printed matter.",
-    "sentence": "Daily reading expands your English vocabulary naturally."
+    "pos": "n.",
+    "def": "the activity of somebody who reads.",
+    "sentence": "He spends his evenings reading classic literature."
   },
   {
+    "num": 169,
     "word": "RESPECT",
     "level": 2,
-    "pos": "noun / verb",
-    "def": "A feeling of deep admiration or due regard for others.",
-    "sentence": "Listen in silence to show respect for each speller."
+    "pos": "n.",
+    "def": "a strong feeling of approval of somebody/something because of their good qualities or achievements.",
+    "sentence": "Show respect to your elders and teachers."
   },
   {
+    "num": 170,
     "word": "RITUALS",
     "level": 2,
-    "pos": "noun (plural)",
-    "def": "Ceremonies or series of actions performed in a prescribed order.",
-    "sentence": "Ancient cultures practiced seasonal agricultural rituals."
+    "pos": "plural n.",
+    "def": "a series of actions that are always performed in the same way, especially as part of a religious ceremony.",
+    "sentence": "Many cultures have daily morning rituals."
   },
   {
+    "num": 171,
     "word": "SADNESS",
     "level": 2,
-    "pos": "noun",
-    "def": "The condition or quality of being sad.",
-    "sentence": "She felt brief sadness when the round ended, then smiled."
+    "pos": "n.",
+    "def": "the feeling of being sad.",
+    "sentence": "A feeling of deep sadness came over him."
   },
   {
+    "num": 172,
     "word": "SULFIDE",
     "level": 2,
-    "pos": "noun",
-    "def": "A chemical compound of sulfur with another element.",
-    "sentence": "Copper sulfide is a mineral found in ore deposits."
+    "pos": "n.",
+    "def": "a compound of sulphur and another chemical element.",
+    "sentence": "Hydrogen sulfide has the smell of rotten eggs."
   },
   {
+    "num": 173,
     "word": "THOUGHT",
     "level": 2,
-    "pos": "noun / verb",
-    "def": "An idea or opinion produced by thinking.",
-    "sentence": "Take a moment of quiet thought before you spell."
+    "pos": "n.",
+    "def": "something that you think of or remember.",
+    "sentence": "That was a really interesting thought."
   },
   {
+    "num": 174,
     "word": "TRAGEDY",
     "level": 2,
-    "pos": "noun",
-    "def": "A play dealing with tragic events, or an event causing great suffering.",
-    "sentence": "Romeo and Juliet is a famous Shakespearean tragedy."
+    "pos": "n.",
+    "def": "a very sad event or situation, especially one that involves death.",
+    "sentence": "The news reported a terrible tragedy at sea."
   },
   {
+    "num": 175,
     "word": "VENTURE",
     "level": 2,
-    "pos": "noun / verb",
-    "def": "A risky or daring journey or undertaking.",
-    "sentence": "Starting a school radio station was an exciting venture."
+    "pos": "n.",
+    "def": "a business project or activity, especially one that involves taking risks.",
+    "sentence": "Their new business venture was risky but successful."
   },
   {
+    "num": 176,
     "word": "Vikings",
     "level": 2,
-    "pos": "proper noun (plural)",
-    "def": "Scandinavian seafaring pirates and traders of the 8th–11th centuries.",
-    "sentence": "The Vikings sailed across the North Atlantic in longships.",
+    "pos": "plural n.",
+    "def": "a member of a Scandinavian people who attacked and sometimes settled in parts of north-west Europe, including Britain, in the 8th to the 11th centuries.",
+    "sentence": "The Vikings were skilled sailors and navigators.",
     "capital": true
   },
   {
+    "num": 177,
     "word": "ANCESTOR",
     "level": 3,
-    "pos": "noun",
-    "def": "A person, typically one more remote than a grandparent, from whom one is descended.",
-    "sentence": "Learning about our ancestors connects us to our history."
+    "pos": "n.",
+    "def": "a person in your family who lived a long time ago.",
+    "sentence": "Her distant ancestor was a famous explorer."
   },
   {
+    "num": 178,
     "word": "ARGUMENT",
     "level": 3,
-    "pos": "noun",
-    "def": "A reason or set of reasons given to persuade others.",
-    "sentence": "She presented a clear argument in the debate."
+    "pos": "n.",
+    "def": "a conversation or discussion in which two or more people disagree, often angrily.",
+    "sentence": "We had a small argument about which movie to watch."
   },
   {
+    "num": 179,
     "word": "ARTISTIC",
     "level": 3,
-    "pos": "adjective",
-    "def": "Having or revealing natural creative skill.",
-    "sentence": "The mural showed impressive artistic talent."
+    "pos": "adj.",
+    "def": "done with skill and imagination; attractive or beautiful.",
+    "sentence": "She has a strong artistic talent for drawing."
   },
   {
+    "num": 180,
     "word": "ATHLETIC",
     "level": 3,
-    "pos": "adjective",
-    "def": "Physically strong, fit, and active.",
-    "sentence": "Swimming and running require great athletic endurance."
+    "pos": "adj.",
+    "def": "physically strong, fit and active.",
+    "sentence": "He maintains an athletic physique through training."
   },
   {
+    "num": 181,
     "word": "BENEFITS",
     "level": 3,
-    "pos": "noun (plural)",
-    "def": "Advantages or profits gained from something.",
-    "sentence": "Bilingualism offers many academic and career benefits."
+    "pos": "plural n.",
+    "def": "money provided by the government to people who need financial help because they are unemployed, ill, etc.",
+    "sentence": "You may be eligible to receive benefits."
   },
   {
+    "num": 182,
     "word": "BUNGALOW",
     "level": 3,
-    "pos": "noun",
-    "def": "A low house having only one story or upper rooms set in the roof.",
-    "sentence": "They stayed in a cozy wooden bungalow near the beach."
+    "pos": "n.",
+    "def": "a house built all on one level, without stairs.",
+    "sentence": "They rented a small seaside bungalow for the summer."
   },
   {
+    "num": 183,
     "word": "CHEMICAL",
     "level": 3,
-    "pos": "adjective / noun",
-    "def": "Relating to chemistry or the interactions of substances.",
-    "sentence": "Never mix an unknown chemical without supervision."
+    "pos": "adj.",
+    "def": "produced by or using processes that involve changes to atoms or molecules.",
+    "sentence": "The lab requires proper handling of all chemical substances."
   },
   {
+    "num": 184,
     "word": "CONFLICT",
     "level": 3,
-    "pos": "noun / verb",
-    "def": "A serious disagreement or argument.",
-    "sentence": "Dialogue is the best way to resolve a conflict."
+    "pos": "n.",
+    "def": "a situation in which people, groups or countries disagree strongly or are involved in a serious argument.",
+    "sentence": "There was a bitter conflict between the two families."
   },
   {
+    "num": 185,
     "word": "CONQUEST",
     "level": 3,
-    "pos": "noun",
-    "def": "The subjugation and assumption of control of a place or people.",
-    "sentence": "We studied the history of the Spanish conquest in class."
+    "pos": "n.",
+    "def": "the act of taking control of a country, city, etc. by force.",
+    "sentence": "The historical book details the Roman conquest of Britain."
   },
   {
+    "num": 186,
     "word": "CULTURAL",
     "level": 3,
-    "pos": "adjective",
-    "def": "Relating to the ideas, customs, and social behavior of a society.",
-    "sentence": "Yucatan has a rich cultural heritage."
+    "pos": "adj.",
+    "def": "connected with the culture of a particular society or group, its customs, beliefs, etc.",
+    "sentence": "We explored the cultural heritage of the region."
   },
   {
+    "num": 187,
     "word": "DECISION",
     "level": 3,
-    "pos": "noun",
-    "def": "A conclusion or resolution reached after consideration.",
-    "sentence": "The judges made a fair and unanimous decision."
+    "pos": "n.",
+    "def": "a choice or judgement that you make after thinking and talking about what is the best thing to do.",
+    "sentence": "Making a big decision can be difficult."
   },
   {
+    "num": 188,
     "word": "DISEASES",
     "level": 3,
-    "pos": "noun (plural)",
-    "def": "Disorders of structure or function in a human, animal, or plant.",
-    "sentence": "Vaccines help prevent many dangerous diseases."
+    "pos": "plural n.",
+    "def": "an illness affecting humans, animals or plants, often caused by infection.",
+    "sentence": "Vaccinations help prevent many common childhood diseases."
   },
   {
+    "num": 189,
     "word": "DRESSING",
     "level": 3,
-    "pos": "noun",
-    "def": "A sauce for salads, or the act of putting on clothes.",
-    "sentence": "She added lemon dressing to the fresh green salad."
+    "pos": "n.",
+    "def": "a thin sauce added to salads, usually made from oil, vinegar, salt, pepper, etc.",
+    "sentence": "She made a delicious salad dressing with olive oil and vinegar."
   },
   {
+    "num": 190,
     "word": "DYNAMITE",
     "level": 3,
-    "pos": "noun",
-    "def": "A high explosive made of nitroglycerin.",
-    "sentence": "Alfred Nobel invented dynamite in the nineteenth century."
+    "pos": "n.",
+    "def": "a powerful explosive.",
+    "sentence": "The workers used dynamite to clear the tunnel path."
   },
   {
+    "num": 191,
     "word": "ELECTRON",
     "level": 3,
-    "pos": "noun",
-    "def": "A stable subatomic particle with a negative electrical charge.",
-    "sentence": "An electron orbits rapidly around the atomic nucleus."
+    "pos": "n.",
+    "def": "a very small piece of matter (= a substance) with a negative electric charge, found in all atoms.",
+    "sentence": "An electron orbits the nucleus of an atom."
   },
   {
+    "num": 192,
     "word": "ELEMENTS",
     "level": 3,
-    "pos": "noun (plural)",
-    "def": "Essential parts of something, or basic chemical substances.",
-    "sentence": "Oxygen and carbon are vital chemical elements."
+    "pos": "plural n.",
+    "def": "a necessary or typical part of something; one of several parts that something contains.",
+    "sentence": "The compound is made up of several chemical elements."
   },
   {
+    "num": 193,
     "word": "EMOTIONS",
     "level": 3,
-    "pos": "noun (plural)",
-    "def": "Strong feelings deriving from one's circumstances or mood.",
-    "sentence": "Music can express deep human emotions."
+    "pos": "plural n.",
+    "def": "a strong feeling such as love, fear or anger; the part of a person's character that consists of feelings.",
+    "sentence": "It's important to understand your own emotions."
   },
   {
+    "num": 194,
     "word": "ENGINEER",
     "level": 3,
-    "pos": "noun / verb",
-    "def": "A person who designs, builds, or maintains engines or structures.",
-    "sentence": "An engineer designed the new solar water pump."
+    "pos": "n.",
+    "def": "a person whose job involves designing and building engines, machines, roads, bridges, etc.",
+    "sentence": "The civil engineer designed the new bridge."
   },
   {
+    "num": 195,
     "word": "EXERCISE",
     "level": 3,
-    "pos": "noun / verb",
-    "def": "Activity requiring physical effort, or a task to practice a skill.",
-    "sentence": "Each spelling exercise builds sharper listening skills."
+    "pos": "n.",
+    "def": "physical or mental activity that you do to stay healthy or become stronger.",
+    "sentence": "Regular exercise is essential for maintaining physical health."
   },
   {
+    "num": 196,
     "word": "FEELINGS",
     "level": 3,
-    "pos": "noun (plural)",
-    "def": "Emotional states or reactions.",
-    "sentence": "Literature helps us understand other people's feelings."
+    "pos": "plural n.",
+    "def": "something that you feel through the mind or through the senses.",
+    "sentence": "Don't let your feelings cloud your judgment."
   },
   {
+    "num": 197,
     "word": "FEMINISM",
     "level": 3,
-    "pos": "noun",
-    "def": "The advocacy of women's rights on the basis of equality.",
-    "sentence": "We discussed the history of feminism in social studies."
+    "pos": "n.",
+    "def": "the belief and aim that women should have the same rights and opportunities as men.",
+    "sentence": "She is a strong advocate for feminism and gender equality."
   },
   {
+    "num": 198,
     "word": "FLOATING",
     "level": 3,
-    "pos": "adjective / verb",
-    "def": "Resting or moving on or near the surface of a liquid.",
-    "sentence": "A wooden boat was floating gently on the lagoon."
+    "pos": "adj.",
+    "def": "not fixed permanently in one particular position or place.",
+    "sentence": "The driftwood was floating on the surface of the lake."
   },
   {
+    "num": 199,
     "word": "FOOTBALL",
     "level": 3,
-    "pos": "noun",
-    "def": "A team game played by kicking a ball or carrying an oval ball.",
-    "sentence": "The students played football on the field after class."
+    "pos": "n.",
+    "def": "a game played by two teams of 11 players, using a round ball that players kick up and down the playing field. Teams try to kick the ball into the other team's goal.",
+    "sentence": "The whole family watches football every Sunday afternoon."
   },
   {
+    "num": 200,
     "word": "HERITAGE",
     "level": 3,
-    "pos": "noun",
-    "def": "Valued objects and qualities passed down from previous generations.",
-    "sentence": "Protecting our linguistic heritage is very important."
+    "pos": "n.",
+    "def": "the history, traditions, buildings and objects that a country or society has had for many years and that are considered an important part of its character.",
+    "sentence": "Spain's rich cultural heritage."
   },
   {
+    "num": 201,
     "word": "HOLOGRAM",
     "level": 3,
-    "pos": "noun",
-    "def": "A three-dimensional image formed by the interference of light beams.",
-    "sentence": "The science museum displayed a glowing hologram."
+    "pos": "n.",
+    "def": "a special type of image that appears to be three-dimensional (= solid rather than flat), especially one created using lasers.",
+    "sentence": "We saw a futuristic hologram display at the tech fair."
   },
   {
+    "num": 202,
     "word": "IRRIGATE",
     "level": 3,
-    "pos": "verb",
-    "def": "To supply water to land or crops to help growth.",
-    "sentence": "Farmers irrigate their fields during the dry season."
+    "pos": "v.",
+    "def": "to supply water to an area of land, typically through pipes or channels, so that crops will grow.",
+    "sentence": "Farmers use canals to irrigate the dry fields."
   },
   {
+    "num": 203,
     "word": "JOURNEYS",
     "level": 3,
-    "pos": "noun (plural)",
-    "def": "Acts of traveling from one place to another.",
-    "sentence": "Books take readers on unforgettable journeys."
+    "pos": "plural n.",
+    "def": "an act of travelling from one place to another, especially when they are far apart.",
+    "sentence": "Don't use the car for short journeys."
   },
   {
+    "num": 204,
     "word": "MACHINES",
     "level": 3,
-    "pos": "noun (plural)",
-    "def": "Apparatuses using mechanical power to perform tasks.",
-    "sentence": "Simple machines make heavy work much easier."
+    "pos": "plural n.",
+    "def": "a piece of equipment with many parts that work together to do a particular task.",
+    "sentence": "Modern factories rely heavily on automated machines."
   },
   {
+    "num": 205,
     "word": "Martians",
     "level": 3,
-    "pos": "proper noun (plural)",
-    "def": "Hypothetical or fictional inhabitants of the planet Mars.",
-    "sentence": "The science fiction novel featured friendly Martians.",
+    "pos": "plural n.",
+    "def": "an imaginary creature from the planet Mars.",
+    "sentence": "Old science fiction often features little green Martians.",
     "capital": true
   },
   {
+    "num": 206,
     "word": "MATERIAL",
     "level": 3,
-    "pos": "noun / adjective",
-    "def": "The matter from which a thing is or can be made.",
-    "sentence": "Cotton is a soft and breathable natural material."
+    "pos": "n.",
+    "def": "a substance that things can be made from.",
+    "sentence": "The coat is made of a waterproof material."
   },
   {
+    "num": 207,
     "word": "MEDIOCRE",
     "level": 3,
-    "pos": "adjective",
-    "def": "Of only moderate quality; not very good.",
-    "sentence": "Never settle for mediocre effort when you can excel."
+    "pos": "adj.",
+    "def": "not very good; of only average standard.",
+    "sentence": "I thought the play was only mediocre."
   },
   {
+    "num": 208,
     "word": "MINERALS",
     "level": 3,
-    "pos": "noun (plural)",
-    "def": "Solid inorganic substances of natural occurrence.",
-    "sentence": "Fruits and vegetables provide essential vitamins and minerals."
+    "pos": "plural n.",
+    "def": "a substance that is naturally present in the earth and is not formed from animal or vegetable matter, for example gold and salt.",
+    "sentence": "Fruits and vegetables are rich in essential minerals."
   },
   {
+    "num": 209,
     "word": "OINTMENT",
     "level": 3,
-    "pos": "noun",
-    "def": "A smooth oily preparation rubbed on the skin for medicinal purposes.",
-    "sentence": "The nurse applied soothing ointment to the scrape."
+    "pos": "n.",
+    "def": "a smooth substance that you rub on your skin to make a wound or painful place get better or stop hurting.",
+    "sentence": "Apply the antiseptic ointment to the cut twice a day."
   },
   {
+    "num": 210,
     "word": "OUTCOMES",
     "level": 3,
-    "pos": "noun (plural)",
-    "def": "The ways things turn out; consequences or results.",
-    "sentence": "Consistent practice leads to positive learning outcomes."
+    "pos": "plural n.",
+    "def": "the result or effect of an action or event.",
+    "sentence": "The study analyzed the long-term health outcomes of the participants."
   },
   {
+    "num": 211,
     "word": "OVERFLOW",
     "level": 3,
-    "pos": "verb / noun",
-    "def": "To flow over the brim of a container.",
-    "sentence": "Heavy rain caused the small canal to overflow."
+    "pos": "v.",
+    "def": "to be so full that the contents go over the sides.",
+    "sentence": "The heavy rain caused the river to overflow its banks."
   },
   {
+    "num": 212,
     "word": "PHYSICAL",
     "level": 3,
-    "pos": "adjective",
-    "def": "Relating to the body as opposed to the mind, or to material things.",
-    "sentence": "Physical activity keeps students energized and focused."
+    "pos": "adj.",
+    "def": "connected with a person's body rather than their mind.",
+    "sentence": "All subjects undergo a physical examination."
   },
   {
+    "num": 213,
     "word": "PIZZERIA",
     "level": 3,
-    "pos": "noun",
-    "def": "A restaurant where pizza is made and sold.",
-    "sentence": "The whole team celebrated at a local pizzeria."
+    "pos": "n.",
+    "def": "a restaurant that serves mainly pizzas.",
+    "sentence": "We ordered a large pizza from the local pizzeria."
   },
   {
+    "num": 214,
     "word": "QUESTION",
     "level": 3,
-    "pos": "noun / verb",
-    "def": "A sentence worded or expressed so as to elicit information.",
-    "sentence": "Raise your hand if you have a question about the rule."
+    "pos": "n.",
+    "def": "a sentence, phrase or word that asks for information.",
+    "sentence": "Do you have a question about the assignment?"
   },
   {
+    "num": 215,
     "word": "REPORTER",
     "level": 3,
-    "pos": "noun",
-    "def": "A person who reports news or conducts interviews for media.",
-    "sentence": "A local reporter interviewed the state spelling champion."
+    "pos": "n.",
+    "def": "a person who collects and reports news for newspapers, radio or television.",
+    "sentence": "A television reporter covered the story live."
   },
   {
+    "num": 216,
     "word": "RESOURCE",
     "level": 3,
-    "pos": "noun",
-    "def": "A stock or supply of money, materials, or assets.",
-    "sentence": "Water is our most precious natural resource."
+    "pos": "n.",
+    "def": "a supply of something that a country, an organization or a person has and can use, especially to increase their wealth.",
+    "sentence": "They promote the use of a renewable resource."
   },
   {
+    "num": 217,
     "word": "SECURITY",
     "level": 3,
-    "pos": "noun",
-    "def": "The state of being free from danger or threat.",
-    "sentence": "Digital security protects students' personal information."
+    "pos": "n.",
+    "def": "the activities involved in protecting a country, building or person against attack, danger, etc.",
+    "sentence": "They carried out security checks at the airport."
   },
   {
+    "num": 218,
     "word": "SKETCHES",
     "level": 3,
-    "pos": "noun (plural)",
-    "def": "Rough or unfinished drawings or paintings.",
-    "sentence": "The artist drew quick charcoal sketches in her pad."
+    "pos": "plural n.",
+    "def": "a simple picture that is drawn quickly and does not have many details.",
+    "sentence": "The artist is making sketches for his next painting."
   },
   {
+    "num": 219,
     "word": "SPECTRUM",
     "level": 3,
-    "pos": "noun",
-    "def": "A band of colors produced by separation of the components of light.",
-    "sentence": "A rainbow displays the full visible light spectrum."
+    "pos": "n.",
+    "def": "a band of coloured lights in order of their wavelengths, as seen in a rainbow and into which light may be separated.",
+    "sentence": "The device can detect a wide spectrum of light."
   },
   {
+    "num": 220,
     "word": "STRUGGLE",
     "level": 3,
-    "pos": "verb / noun",
-    "def": "To make forceful or violent efforts to get free or overcome difficulty.",
-    "sentence": "Even champions struggle with unfamiliar words at first."
+    "pos": "n.",
+    "def": "a hard fight in which people try to obtain or achieve something, especially something that somebody else does not want them to have.",
+    "sentence": "The small business had a long struggle to survive."
   },
   {
+    "num": 221,
     "word": "UNFAIRLY",
     "level": 3,
-    "pos": "adverb",
-    "def": "In a manner that is not in accordance with principles of equality or justice.",
-    "sentence": "No participant should ever be treated unfairly."
+    "pos": "adv.",
+    "def": "in a way that is not right or fair according to a set of rules or principles; in a way that does not treat people equally.",
+    "sentence": "She claims to have been unfairly dismissed."
   },
   {
+    "num": 222,
     "word": "WILDLIFE",
     "level": 3,
-    "pos": "noun",
-    "def": "Wild animals collectively; native fauna of a region.",
-    "sentence": "The reserve protects native Yucatan wildlife."
+    "pos": "n.",
+    "def": "animals, birds, insects, etc. that are wild and live in a natural environment.",
+    "sentence": "Development of the area would endanger wildlife."
   },
   {
+    "num": 223,
     "word": "ABILITIES",
     "level": 3,
-    "pos": "noun (plural)",
-    "def": "Possessions of the means or skills to do something.",
-    "sentence": "This contest showcases students' listening and speaking abilities."
+    "pos": "plural n.",
+    "def": "the fact that somebody/something is able to do something.",
+    "sentence": "She has excellent communication abilities."
   },
   {
+    "num": 224,
     "word": "ACCORDION",
     "level": 3,
-    "pos": "noun",
-    "def": "A portable musical instrument played by squeezing a bellows.",
-    "sentence": "He played a lively melody on the accordion."
+    "pos": "n.",
+    "def": "a musical instrument that you hold in both hands to produce sounds.",
+    "sentence": "He played a cheerful tune on his accordion."
   },
   {
+    "num": 225,
     "word": "AMBITIOUS",
     "level": 3,
-    "pos": "adjective",
-    "def": "Having or showing a strong desire and determination to succeed.",
-    "sentence": "She set an ambitious goal to learn ten words daily."
+    "pos": "adj.",
+    "def": "determined to be successful, rich, powerful, etc.",
+    "sentence": "The young CEO was ambitious and driven to succeed."
   },
   {
+    "num": 226,
     "word": "ANIMATION",
     "level": 3,
-    "pos": "noun",
-    "def": "The technique of photographing successive drawings to create movement.",
-    "sentence": "We learned how computer animation brings stories to life."
+    "pos": "n.",
+    "def": "the process of making films, videos and computer games in which drawings, models or images of people and animals seem to move.",
+    "sentence": "He specializes in 3D animation for video games."
   },
   {
+    "num": 227,
     "word": "ASSERTIVE",
     "level": 3,
-    "pos": "adjective",
-    "def": "Having or showing a confident and forceful personality.",
-    "sentence": "Speak in a clear, assertive voice before the judges."
+    "pos": "adj.",
+    "def": "expressing opinions or desires strongly and with confidence, so that people take notice.",
+    "sentence": "You should try and be more assertive."
   },
   {
+    "num": 228,
     "word": "AUTHENTIC",
     "level": 3,
-    "pos": "adjective",
-    "def": "Of undisputed origin; genuine and real.",
-    "sentence": "Training with authentic rules prepares you for the stage."
+    "pos": "adj.",
+    "def": "known to be real and what somebody claims it is and not a copy.",
+    "sentence": "I don't know if the painting is authentic."
   },
   {
+    "num": 229,
     "word": "BREAKDOWN",
     "level": 3,
-    "pos": "noun",
-    "def": "A mechanical failure, or an analysis into separate parts.",
-    "sentence": "Look at the letter breakdown on the back of the card."
+    "pos": "n.",
+    "def": "an occasion when a vehicle or machine stops working.",
+    "sentence": "Most breakdown services give priority to women travelling alone."
   },
   {
+    "num": 230,
     "word": "BROADCAST",
     "level": 3,
-    "pos": "verb / noun",
-    "def": "To transmit a program or information by radio or television.",
-    "sentence": "The regional final will be broadcast live online."
+    "pos": "v.",
+    "def": "to send out programmes on television or radio.",
+    "sentence": "Most of the programmes are broadcast in English."
   },
   {
+    "num": 231,
     "word": "CHARACTER",
     "level": 3,
-    "pos": "noun",
-    "def": "A person in a novel, play, or movie, or moral qualities.",
-    "sentence": "Honesty and perseverance build strong character."
+    "pos": "n.",
+    "def": "a person or an animal in a book, play or film.",
+    "sentence": "The main character in the book is a detective."
   },
   {
+    "num": 232,
     "word": "COGNITIVE",
     "level": 3,
-    "pos": "adjective",
-    "def": "Relating to the mental process of perception, memory, and reasoning.",
-    "sentence": "Learning a second language boosts cognitive flexibility."
+    "pos": "adj.",
+    "def": "connected with mental processes of understanding.",
+    "sentence": "This is both a cognitive and an emotional process."
   },
   {
+    "num": 233,
     "word": "COLONIZER",
     "level": 3,
-    "pos": "noun",
-    "def": "A person who settles among and establishes control over indigenous people.",
-    "sentence": "History texts examine the impact of every European colonizer."
+    "pos": "n.",
+    "def": "a person who helps take control of an area or a country that is not their own, especially using force, and sends people from their own country to live there.",
+    "sentence": "The colonizer imposed new laws on the native population."
   },
   {
+    "num": 234,
     "word": "CONSCIOUS",
     "level": 3,
-    "pos": "adjective",
-    "def": "Aware of and responding to one's surroundings; intentional.",
-    "sentence": "Be conscious of your pronunciation when you open and close."
+    "pos": "adj.",
+    "def": "aware of something; noticing something.",
+    "sentence": "She's very conscious of the problems involved."
   },
   {
+    "num": 235,
     "word": "CRAFTSMAN",
     "level": 3,
-    "pos": "noun",
-    "def": "A worker skilled in a particular craft.",
-    "sentence": "The skilled craftsman carved intricate patterns in wood."
+    "pos": "n.",
+    "def": "a person with a special skill, especially one who makes beautiful things by hand.",
+    "sentence": "It is clearly the work of a master craftsman."
   },
   {
+    "num": 236,
     "word": "DICTATING",
     "level": 3,
-    "pos": "verb (gerund)",
-    "def": "Saying or reading aloud words for another person to write or spell.",
-    "sentence": "The teacher is dictating twenty words for our mock round."
+    "pos": "v.",
+    "def": "to tell somebody what to do, especially in an annoying way.",
+    "sentence": "The manager was dictating a letter to his secretary."
   },
   {
+    "num": 237,
     "word": "DIFFERENT",
     "level": 3,
-    "pos": "adjective",
-    "def": "Not the same as another or each other.",
-    "sentence": "English and Spanish follow very different spelling rules."
+    "pos": "adj.",
+    "def": "not the same as somebody/something; not like somebody/something else.",
+    "sentence": "American English is significantly different from British English."
   },
   {
+    "num": 238,
     "word": "DOMINANCE",
     "level": 3,
-    "pos": "noun",
-    "def": "Power and influence over others.",
-    "sentence": "Regular practice gives you dominance over tricky suffixes."
+    "pos": "n.",
+    "def": "the fact of being more important, powerful or easy to notice than somebody/something else.",
+    "sentence": "The team asserted its dominance early in the game."
   },
   {
+    "num": 239,
     "word": "DRAMATIZE",
     "level": 3,
-    "pos": "verb",
-    "def": "To adapt a novel or event into a play or present dramatically.",
-    "sentence": "Our group will dramatize a short scene in English."
+    "pos": "v.",
+    "def": "to make something seem more exciting or important than it really is.",
+    "sentence": "Don't worry too much about what she said—she tends to dramatize things."
   },
   {
+    "num": 240,
     "word": "ECOSYSTEM",
     "level": 3,
-    "pos": "noun",
-    "def": "A biological community of interacting organisms and their environment.",
-    "sentence": "Mangroves form a vital coastal ecosystem."
+    "pos": "n.",
+    "def": "all the plants and living creatures in a particular area considered in relation to their physical environment.",
+    "sentence": "Protecting the forest ecosystem is vital for the planet."
   },
   {
+    "num": 241,
     "word": "EDUCATION",
     "level": 3,
-    "pos": "noun",
-    "def": "The process of receiving or giving systematic instruction.",
-    "sentence": "Bilingual education creates new opportunities for youth."
+    "pos": "n.",
+    "def": "a process of teaching, training and learning, especially in schools, colleges or universities, to improve knowledge and develop skills.",
+    "sentence": "Students from lower income families are less likely to continue their education."
   },
   {
+    "num": 242,
     "word": "ETHNICITY",
     "level": 3,
-    "pos": "noun",
-    "def": "The quality or fact of belonging to a population group with shared heritage.",
-    "sentence": "We celebrate the diverse ethnicity and culture of Mexico."
+    "pos": "n.",
+    "def": "the fact of belonging to a particular ethnic group (= a group of people that share a cultural tradition).",
+    "sentence": "The census collects data on ethnicity and language."
   },
   {
+    "num": 243,
     "word": "EXTENSION",
     "level": 3,
-    "pos": "noun",
-    "def": "A part that is added to something to enlarge or prolong it.",
-    "sentence": "The library requested an extension to finish renovations."
+    "pos": "n.",
+    "def": "the act of increasing the area of activity, group of people, etc. that is affected by something.",
+    "sentence": "The bank plans an extension to its credit facilities."
   },
   {
+    "num": 244,
     "word": "FISHERMAN",
     "level": 3,
-    "pos": "noun",
-    "def": "A person who catches fish for a living or for sport.",
-    "sentence": "The fisherman cast his net at sunrise."
+    "pos": "n.",
+    "def": "a person who catches fish, either as a job or as a sport.",
+    "sentence": "The fisherman cast his net early in the morning."
   },
   {
+    "num": 245,
     "word": "FORGOTTEN",
     "level": 3,
-    "pos": "adjective / verb",
-    "def": "Failed to remember; no longer remembered.",
-    "sentence": "Review old lists so tough words are never forgotten."
+    "pos": "v.",
+    "def": "to not remember to do something that you ought to do, or to bring or buy something that you ought to bring or buy.",
+    "sentence": "The old story has been largely forgotten over time."
   },
   {
+    "num": 246,
     "word": "FRATERNAL",
     "level": 3,
-    "pos": "adjective",
-    "def": "Of or like a brother or brothers; friendly and supportive.",
-    "sentence": "The contest promotes fraternal bonds among schools."
+    "pos": "adj.",
+    "def": "connected with the relationship that exists between people or groups that share the same ideas or interests.",
+    "sentence": "They had a close, fraternal relationship."
   },
   {
+    "num": 247,
     "word": "GENTLEMAN",
     "level": 3,
-    "pos": "noun",
-    "def": "A chivalrous, courteous, or honorable man.",
-    "sentence": "He congratulated his opponent like a true gentleman."
+    "pos": "n.",
+    "def": "a man who is polite and well educated, who has excellent manners and always behaves well.",
+    "sentence": "He always acts like a true gentleman."
   },
   {
+    "num": 248,
     "word": "GEOGRAPHY",
     "level": 3,
-    "pos": "noun",
-    "def": "The study of the physical features of the earth and its atmosphere.",
-    "sentence": "Geography helps us locate countries mentioned in the list."
+    "pos": "n.",
+    "def": "the scientific study of the earth's surface, physical features, divisions, products, population, etc.",
+    "sentence": "She teaches geography and history at the high school."
   },
   {
+    "num": 249,
     "word": "GREATNESS",
     "level": 3,
-    "pos": "noun",
-    "def": "The quality of being great, distinguished, or eminent.",
-    "sentence": "Daily discipline is the quiet path to greatness."
+    "pos": "n.",
+    "def": "the fact of having high status or a lot of influence.",
+    "sentence": "He was made into a symbol of national greatness."
   },
   {
+    "num": 250,
     "word": "HARMONICA",
     "level": 3,
-    "pos": "noun",
-    "def": "A small rectangular wind instrument played by blowing and sucking air.",
-    "sentence": "He carried a silver harmonica in his jacket pocket."
+    "pos": "n.",
+    "def": "a small musical instrument that you hold against your lips and play by blowing or taking air in through it.",
+    "sentence": "He played a soulful tune on his harmonica."
   }
 ];
 
     // STATE VARIABLES
     let currentLevelFilter = 0; // 0: All, 1: Basic, 2: Inter, 3: Adv
     let filteredWords = [...WORDS];
+    let fcDeck = [];
     let currentFcIndex = 0;
     let isFcFlipped = false;
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function advanceFcDeckIndex() {
+      if (fcDeck.length === 0) return;
+      const lastWord = fcDeck[currentFcIndex] ? fcDeck[currentFcIndex].word : null;
+      if (currentFcIndex + 1 >= fcDeck.length) {
+        fcDeck = shuffleArray(filteredWords);
+        if (fcDeck.length > 1 && lastWord && fcDeck[0].word === lastWord) {
+          [fcDeck[0], fcDeck[1]] = [fcDeck[1], fcDeck[0]];
+        }
+        currentFcIndex = 0;
+      } else {
+        currentFcIndex += 1;
+      }
+    }
+
+    fcDeck = shuffleArray(filteredWords);
 
     // GAME STATE
     let gameScore = 0;
@@ -2930,37 +3259,47 @@
     // SOUND SYNTHESIZER (Web Audio API for zero-file-dependency sounds)
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
+    function runWithAudioCtx(fn) {
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().then(fn).catch(() => {});
+      } else {
+        fn();
+      }
+    }
+
     function playCorrectSound() {
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const now = audioCtx.currentTime;
-      [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.value = freq;
-        gain.gain.setValueAtTime(0.2, now + idx * 0.08);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.3);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now + idx * 0.08);
-        osc.stop(now + idx * 0.08 + 0.3);
+      runWithAudioCtx(() => {
+        const now = audioCtx.currentTime;
+        [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.2, now + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.3);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.08);
+          osc.stop(now + idx * 0.08 + 0.3);
+        });
       });
     }
 
     function playWrongSound() {
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(220, now);
-      osc.frequency.exponentialRampToValueAtTime(130, now + 0.3);
-      gain.gain.setValueAtTime(0.3, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + 0.3);
+      runWithAudioCtx(() => {
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.exponentialRampToValueAtTime(130, now + 0.3);
+        gain.gain.setValueAtTime(0.3, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.3);
+      });
     }
 
     // TTS SPEECH ENGINE (Optimized for iOS WebKit & Android Chrome)
@@ -3128,6 +3467,10 @@
         document.querySelectorAll('.tab-btn')[2].classList.add('active');
         document.getElementById('tab-game').classList.add('active');
         setupGameQuestion();
+      } else if (tabId === 'urn') {
+        document.querySelectorAll('.tab-btn')[3].classList.add('active');
+        document.getElementById('tab-urn').classList.add('active');
+        updateUrnPoolStatus();
       }
     }
 
@@ -3148,6 +3491,7 @@
       });
 
       renderWordsGrid();
+      fcDeck = shuffleArray(filteredWords);
       currentFcIndex = 0;
       if (document.getElementById('tab-flashcards').classList.contains('active')) {
         renderFlashcard();
@@ -3192,12 +3536,12 @@
       box.classList.toggle('active');
     }
 
-    // FLASHCARD RENDER & NAVIGATION
+    // FLASHCARD RENDER & NAVIGATION (RANDOMIZED DECK)
     function renderFlashcard() {
-      if (filteredWords.length === 0) return;
-      if (currentFcIndex >= filteredWords.length) currentFcIndex = 0;
+      if (fcDeck.length === 0) return;
+      if (currentFcIndex >= fcDeck.length) currentFcIndex = 0;
       
-      const w = filteredWords[currentFcIndex];
+      const w = fcDeck[currentFcIndex];
       const fcEl = document.getElementById('flashcardElement');
       fcEl.classList.remove('is-flipped');
       isFcFlipped = false;
@@ -3219,7 +3563,7 @@
       const dot = document.getElementById('fcLevelDot');
       dot.className = `level-dot dot-${w.level}`;
 
-      document.getElementById('fcTracker').textContent = `${currentFcIndex + 1} / ${filteredWords.length}`;
+      document.getElementById('fcTracker').textContent = `${currentFcIndex + 1} / ${fcDeck.length}`;
     }
 
     function flipCard() {
@@ -3230,31 +3574,37 @@
     }
 
     function prevFlashcard() {
-      if (filteredWords.length === 0) return;
-      currentFcIndex = (currentFcIndex - 1 + filteredWords.length) % filteredWords.length;
+      if (fcDeck.length === 0) return;
+      currentFcIndex = (currentFcIndex - 1 + fcDeck.length) % fcDeck.length;
       renderFlashcard();
     }
 
     function nextFlashcard() {
-      if (filteredWords.length === 0) return;
-      currentFcIndex = (currentFcIndex + 1) % filteredWords.length;
+      if (fcDeck.length === 0) return;
+      advanceFcDeckIndex();
       renderFlashcard();
     }
 
     function randomFlashcard() {
-      if (filteredWords.length === 0) return;
-      currentFcIndex = Math.floor(Math.random() * filteredWords.length);
+      if (fcDeck.length === 0) return;
+      if (fcDeck.length > 1) {
+        let nextIdx;
+        do {
+          nextIdx = Math.floor(Math.random() * fcDeck.length);
+        } while (nextIdx === currentFcIndex);
+        currentFcIndex = nextIdx;
+      }
       renderFlashcard();
     }
 
     function speakCurrentFcWord() {
-      if (filteredWords[currentFcIndex]) speakWord(filteredWords[currentFcIndex].word);
+      if (fcDeck[currentFcIndex]) speakWord(fcDeck[currentFcIndex].word);
     }
     function spellCurrentFcWord() {
-      if (filteredWords[currentFcIndex]) spellWord(filteredWords[currentFcIndex].word);
+      if (fcDeck[currentFcIndex]) spellWord(fcDeck[currentFcIndex].word);
     }
     function speakCurrentFcSentence() {
-      if (filteredWords[currentFcIndex]) speakText(filteredWords[currentFcIndex].sentence, 0.9);
+      if (fcDeck[currentFcIndex]) speakText(fcDeck[currentFcIndex].sentence, 0.9);
     }
 
     // =========================================================
@@ -3262,6 +3612,11 @@
     // =========================================================
     let fcSimActive = false;
     let fcSimAttempt = 1;
+    let fcSimMode = 'practice'; // 'practice' | 'contest'
+    let fcSimRound = 1;
+    let fcSimDefUsed = false;
+    let fcSimSenUsed = false;
+    let fcSimRestartUsed = false;
     let fcSimTimerInterval = null;
     let fcSimTimeLeft = 30;
     let fcSimRecognition = null;
@@ -3269,10 +3624,12 @@
     let fcSimAttemptResolved = false;
     let fcSimRepeatUsed = false;
     let fcSimStepTimeout = null;
+    let fcSimSpeechFallbackTimeout = null;
 
     function speakWordWithCallback(word, onDone) {
+      clearTimeout(fcSimSpeechFallbackTimeout);
       if (!('speechSynthesis' in window)) {
-        setTimeout(onDone, 600);
+        fcSimSpeechFallbackTimeout = setTimeout(onDone, 600);
         return;
       }
       if (window.speechSynthesis.speaking) {
@@ -3291,6 +3648,7 @@
       const safeDone = () => {
         if (!called) {
           called = true;
+          clearTimeout(fcSimSpeechFallbackTimeout);
           onDone();
         }
       };
@@ -3302,13 +3660,19 @@
       }
       window.speechSynthesis.speak(utterance);
       // Fallback in case mobile WebKit doesn't fire onend
-      setTimeout(safeDone, 2500);
+      fcSimSpeechFallbackTimeout = setTimeout(safeDone, 3200);
     }
 
     function startFcSimulation() {
-      if (filteredWords.length === 0) return;
+      if (fcDeck.length === 0) return;
+      fcDeck = shuffleArray(filteredWords);
+      currentFcIndex = 0;
+      const modeEl = document.getElementById('fcSimModeSelect');
+      fcSimMode = modeEl ? modeEl.value : 'practice';
       fcSimActive = true;
       fcSimAttempt = 1;
+      fcSimRound = 1;
+      if (modeEl) modeEl.disabled = true;
       document.getElementById('btnStartFcSim').style.display = 'none';
       document.getElementById('fcSimPanel').classList.add('active');
       document.querySelector('.card-controls').style.opacity = '0.4';
@@ -3319,8 +3683,11 @@
     function stopFcSimulation() {
       fcSimActive = false;
       clearTimeout(fcSimStepTimeout);
+      clearTimeout(fcSimSpeechFallbackTimeout);
       stopFcSimTimer();
       stopFcSimMic();
+      const modeEl = document.getElementById('fcSimModeSelect');
+      if (modeEl) modeEl.disabled = false;
       document.getElementById('btnStartFcSim').style.display = 'inline-flex';
       document.getElementById('fcSimPanel').classList.remove('active');
       document.querySelector('.card-controls').style.opacity = '1';
@@ -3350,28 +3717,57 @@
     }
 
     function runFcSimAttempt() {
-      if (!fcSimActive || filteredWords.length === 0) return;
+      if (!fcSimActive || fcDeck.length === 0) return;
       fcSimAttemptResolved = false;
       fcSimRepeatUsed = false;
+      fcSimDefUsed = false;
+      fcSimSenUsed = false;
+      fcSimRestartUsed = false;
       fcSimTranscriptText = '';
       clearTimeout(fcSimStepTimeout);
+      clearTimeout(fcSimSpeechFallbackTimeout);
       stopFcSimTimer();
       stopFcSimMic();
 
       renderFlashcard(); // hides word & alerts
 
-      const w = filteredWords[currentFcIndex];
+      const w = fcDeck[currentFcIndex];
       const badge = document.getElementById('fcSimAttemptBadge');
-      badge.textContent = fcSimAttempt === 1 ? 'Intento 1 de 2' : 'Intento 2 de 2 (Última oportunidad)';
+      if (fcSimMode === 'contest') {
+        badge.textContent = fcSimRound === 1
+          ? '🟢 Ronda 1: Práctica (Sin eliminación)'
+          : `🏆 Ronda ${fcSimRound}: Oficial (Al 1er error termina)`;
+      } else {
+        badge.textContent = fcSimAttempt === 1 ? '🎯 Práctica • Intento 1 de 2' : '🎯 Práctica • Intento 2 de 2';
+      }
 
       const fb = document.getElementById('fcSimFeedback');
       fb.className = 'fc-sim-feedback';
       fb.textContent = '';
 
+      const clueBox = document.getElementById('fcSimClueBox');
+      if (clueBox) { clueBox.style.display = 'none'; clueBox.textContent = ''; }
+
       const repBtn = document.getElementById('fcSimRepeatBtn');
       if (repBtn) {
         repBtn.disabled = false;
-        repBtn.textContent = '🔁 Repetir palabra (1/1)';
+        repBtn.textContent = '🔁 "Could you repeat the word, please?" (1/1)';
+      }
+      const defBtn = document.getElementById('fcSimDefBtn');
+      if (defBtn) {
+        defBtn.disabled = false;
+        defBtn.textContent = '💡 "Could you give me the definition, please?" (1/1)';
+      }
+      const senBtn = document.getElementById('fcSimSenBtn');
+      if (senBtn) {
+        senBtn.disabled = false;
+        senBtn.textContent = '📝 "Could you use the word in a sentence, please?" (1/1)';
+      }
+      const restBtn = document.getElementById('fcSimRestartBtn');
+      if (restBtn) {
+        restBtn.style.display = fcSimMode === 'contest' ? 'inline-flex' : 'none';
+        restBtn.disabled = false;
+        restBtn.textContent = '🗣️ "May I start again?" (1/1)';
       }
 
       document.getElementById('fcSimTranscript').textContent = 'Escucha la palabra...';
@@ -3382,11 +3778,15 @@
       timerEl.className = 'timer-badge';
       timerEl.textContent = '⏱️ 30s';
 
-      speakWordWithCallback(w.word, () => {
+      // Brief 450ms settle pause so iOS releases prior audio/mic route cleanly before speaking
+      fcSimStepTimeout = setTimeout(() => {
         if (!fcSimActive || fcSimAttemptResolved) return;
-        startFcSimTimer();
-        startFcSimMic();
-      });
+        speakWordWithCallback(w.word, () => {
+          if (!fcSimActive || fcSimAttemptResolved) return;
+          startFcSimTimer();
+          startFcSimMic();
+        });
+      }, 450);
     }
 
     function repeatFcSimWord() {
@@ -3395,10 +3795,42 @@
       const repBtn = document.getElementById('fcSimRepeatBtn');
       if (repBtn) {
         repBtn.disabled = true;
-        repBtn.textContent = '🔁 Repetir (0/1)';
+        repBtn.textContent = '🔁 Repetir usado (0/1)';
       }
-      const w = filteredWords[currentFcIndex];
+      const w = fcDeck[currentFcIndex];
       speakWord(w.word);
+    }
+
+    function playFcSimHint(type) {
+      if (!fcSimActive || fcSimAttemptResolved) return;
+      const w = fcDeck[currentFcIndex];
+      const clueBox = document.getElementById('fcSimClueBox');
+      if (type === 'def') {
+        if (fcSimDefUsed) return;
+        fcSimDefUsed = true;
+        const btn = document.getElementById('fcSimDefBtn');
+        if (btn) { btn.disabled = true; btn.textContent = '💡 Definición usada (0/1)'; }
+        if (clueBox) { clueBox.textContent = `💡 Definition (${w.pos}): ${w.def}`; clueBox.style.display = 'block'; }
+        speakText(w.def, 0.9);
+      } else if (type === 'sentence') {
+        if (fcSimSenUsed) return;
+        fcSimSenUsed = true;
+        const btn = document.getElementById('fcSimSenBtn');
+        if (btn) { btn.disabled = true; btn.textContent = '📝 Oración usada (0/1)'; }
+        if (clueBox) { clueBox.textContent = `📝 Sentence: "${w.sentence}"`; clueBox.style.display = 'block'; }
+        speakText(w.sentence, 0.9);
+      }
+    }
+
+    function restartFcSimTurn() {
+      if (!fcSimActive || fcSimRestartUsed || fcSimAttemptResolved) return;
+      fcSimRestartUsed = true;
+      const btn = document.getElementById('fcSimRestartBtn');
+      if (btn) { btn.disabled = true; btn.textContent = '🗣️ Reinicio usado (0/1)'; }
+      fcSimTranscriptText = '';
+      document.getElementById('fcSimTranscript').textContent = '🔄 Reiniciando turno ("May I start again?")...';
+      stopFcSimTimer();
+      startFcSimTimer();
     }
 
     function startFcSimTimer() {
@@ -3460,7 +3892,7 @@
           // Auto-validate early if final result already matches full Say-Spell-Say
           const lastRes = event.results[event.results.length - 1];
           if (lastRes && lastRes.isFinal) {
-            const w = filteredWords[currentFcIndex];
+            const w = fcDeck[currentFcIndex];
             const check = validateSepSpelling(fcSimTranscriptText, w.word);
             if (check.valid) {
               evaluateFcSimAttempt(false);
@@ -3601,7 +4033,7 @@
       stopFcSimTimer();
       stopFcSimMic();
 
-      const w = filteredWords[currentFcIndex];
+      const w = fcDeck[currentFcIndex];
       if (isTimeout && !fcSimTranscriptText) {
         processFcSimOutcome(false, '⏰ Tiempo agotado (30s) sin respuesta.');
         return;
@@ -3612,41 +4044,75 @@
     }
 
     function processFcSimOutcome(isCorrect, detailMsg) {
-      const w = filteredWords[currentFcIndex];
+      const w = fcDeck[currentFcIndex];
       const fb = document.getElementById('fcSimFeedback');
 
       if (isCorrect) {
         playCorrectSound();
         showToastApplause();
         fb.className = 'fc-sim-feedback ok';
-        fb.textContent = `✅ ¡Validada! ${w.word} (${detailMsg})`;
+        fb.textContent = fcSimMode === 'contest'
+          ? `✅ ¡Ronda ${fcSimRound} superada! ${w.word} (${detailMsg})`
+          : `✅ ¡Validada! ${w.word} (${detailMsg})`;
 
         // Reveal word briefly
         document.getElementById('fcWord').textContent = w.word;
         document.getElementById('fcWord').style.fontSize = '';
 
         sendAnalytics({
-          evento: "Simulación Oral Flashcard",
-          puntaje: `Acierto (Intento ${fcSimAttempt})`,
+          evento: fcSimMode === 'contest' ? `Concurso Real (Ronda ${fcSimRound})` : "Simulación Oral Flashcard",
+          puntaje: fcSimMode === 'contest' ? `Ronda ${fcSimRound} Superada` : `Acierto (Intento ${fcSimAttempt})`,
           detalles: w.word
         });
 
         fcSimStepTimeout = setTimeout(() => {
           if (!fcSimActive) return;
-          currentFcIndex = (currentFcIndex + 1) % filteredWords.length;
+          advanceFcDeckIndex();
           fcSimAttempt = 1;
+          if (fcSimMode === 'contest') fcSimRound += 1;
           runFcSimAttempt();
-        }, 2000);
+        }, 3000);
       } else {
         playWrongSound();
-        if (fcSimAttempt === 1) {
+        if (fcSimMode === 'contest') {
+          if (fcSimRound === 1) {
+            fb.className = 'fc-sim-feedback warn';
+            fb.textContent = `🟢 Ronda 1 de Práctica (Sin eliminación): ${detailMsg}. Correcta: ${w.word} (${w.word.split('').join(' - ')}). Pasas a Ronda 2...`;
+            document.getElementById('fcWord').textContent = w.word;
+            document.getElementById('fcWord').style.fontSize = '';
+            document.getElementById('fcRuleAlerts').innerHTML = getWordRuleAlertsHtml(w);
+            sendAnalytics({
+              evento: "Concurso Real (Ronda 1 Práctica)",
+              puntaje: "Práctica sin eliminación",
+              detalles: `${w.word} | ${detailMsg}`
+            });
+            fcSimStepTimeout = setTimeout(() => {
+              if (!fcSimActive) return;
+              advanceFcDeckIndex();
+              fcSimAttempt = 1;
+              fcSimRound = 2;
+              runFcSimAttempt();
+            }, 3800);
+          } else {
+            fb.className = 'fc-sim-feedback err';
+            fb.textContent = `❌ Eliminado en Ronda ${fcSimRound}: ${detailMsg}. Correcta: ${w.word} (${w.word.split('').join(' - ')})`;
+            document.getElementById('fcWord').textContent = w.word;
+            document.getElementById('fcWord').style.fontSize = '';
+            document.getElementById('fcRuleAlerts').innerHTML = getWordRuleAlertsHtml(w);
+            sendAnalytics({
+              evento: `Concurso Real (Ronda ${fcSimRound})`,
+              puntaje: `Eliminado en Ronda ${fcSimRound}`,
+              detalles: `${w.word} | ${detailMsg}`
+            });
+          }
+        } else if (fcSimAttempt === 1) {
           fb.className = 'fc-sim-feedback warn';
           fb.textContent = `⚠️ ${detailMsg} — Tienes una 2da oportunidad...`;
           fcSimAttempt = 2;
           fcSimStepTimeout = setTimeout(() => {
             if (!fcSimActive) return;
             runFcSimAttempt();
-          }, 2500);
+          }, 3200);
         } else {
           fb.className = 'fc-sim-feedback err';
           fb.textContent = `❌ No acertada. Correcta: ${w.word} (${w.word.split('').join(' - ')})`;
@@ -3662,10 +4128,10 @@
 
           fcSimStepTimeout = setTimeout(() => {
             if (!fcSimActive) return;
-            currentFcIndex = (currentFcIndex + 1) % filteredWords.length;
+            advanceFcDeckIndex();
             fcSimAttempt = 1;
             runFcSimAttempt();
-          }, 3200);
+          }, 3800);
         }
       }
     }
@@ -3801,11 +4267,11 @@
 
       document.getElementById('gameHighScore').textContent = gameHighScore;
 
-      // Auto play audio and start 30s official timer
+      // Auto play audio and start 30s official timer (500ms settle pause for iOS audio)
       setTimeout(() => {
         speakWord(currentGameTarget.word);
         startGameTimer();
-      }, 300);
+      }, 500);
     }
 
     function playGameTargetAudio() {
@@ -3825,7 +4291,7 @@
         const btnRep = document.getElementById('btnRepeatAudio');
         if (btnRep) {
           btnRep.disabled = true;
-          btnRep.textContent = '🔁 Repetir (0/1)';
+          btnRep.textContent = '🔁 Repetir usado (0/1)';
         }
       }
       speakWord(currentGameTarget.word);
@@ -3848,7 +4314,7 @@
           if (wildcardsUsed.def) return;
           wildcardsUsed.def = true;
           const btnDef = document.getElementById('btnHintDef');
-          if (btnDef) { btnDef.disabled = true; btnDef.textContent = '💡 Definición (0/1)'; }
+          if (btnDef) { btnDef.disabled = true; btnDef.textContent = '💡 Definición usada (0/1)'; }
         }
         hintBox.textContent = `💡 Definición: ${currentGameTarget.def}`;
       } else if (type === 'sentence') {
@@ -3856,7 +4322,7 @@
           if (wildcardsUsed.sentence) return;
           wildcardsUsed.sentence = true;
           const btnSen = document.getElementById('btnHintSen');
-          if (btnSen) { btnSen.disabled = true; btnSen.textContent = '📝 Oración (0/1)'; }
+          if (btnSen) { btnSen.disabled = true; btnSen.textContent = '📝 Oración usada (0/1)'; }
         }
         hintBox.textContent = `📝 Oración: ${currentGameTarget.sentence}`;
       } else if (type === 'spell') {
@@ -3891,7 +4357,7 @@
           puntaje: gameScore + " pts (Racha: " + gameStreak + ")",
           detalles: "Acierto: " + currentGameTarget.word + (isOfficialMode() ? ` (${30 - gameTimeLeft}s)` : "")
         });
-        setTimeout(setupGameQuestion, 1600);
+        setTimeout(setupGameQuestion, 2600);
       } else {
         btnEl.classList.add('wrong');
         playWrongSound();
@@ -3945,17 +4411,128 @@
     const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzZ7RXI8hs2BSmu5Gd5IcH2C6wUrF0wZ_n_jcwqGyhkvKtPYvVohIK-Io_kiFpXAjOp/exec"; // Pega aquí la URL de tu Google Apps Script desplegado
 
     const STUDENT_PINS = {
-      "1. Alumno 01": "101",
-      "2. Alumno 02": "102",
-      "3. Alumno 03": "103",
-      "4. Alumno 04": "104",
-      "5. Alumno 05": "105",
-      "6. Alumno 06": "106",
-      "7. Alumno 07": "107",
-      "8. Alumno 08": "108",
-      "9. Alumno 09": "109",
-      "10. Alumno 10": "110"
+      "1°A - Alumno 01": "101",
+      "1°A - Alumno 02": "102",
+      "1°A - Alumno 03": "103",
+      "1°A - Alumno 04": "104",
+      "1°A - Alumno 05": "105",
+      "1°A - Alumno 06": "106",
+      "1°A - Alumno 07": "107",
+      "1°A - Alumno 08": "108",
+      "1°A - Alumno 09": "109",
+      "1°A - Alumno 10": "110",
+      "1°B - Alumno 01": "201",
+      "1°B - Alumno 02": "202",
+      "1°B - Alumno 03": "203",
+      "1°B - Alumno 04": "204",
+      "1°B - Alumno 05": "205",
+      "1°B - Alumno 06": "206",
+      "1°B - Alumno 07": "207",
+      "1°B - Alumno 08": "208",
+      "1°B - Alumno 09": "209",
+      "1°B - Alumno 10": "210"
     };
+
+    // URNA & SORTEO DE CLASE
+    let urnRemainingIndices = [];
+    let currentUrnWord = null;
+    let urnWordVisible = false;
+
+    function getUrnBasePool() {
+      return (currentLevelFilter === 0) ? WORDS : WORDS.filter(w => w.level === currentLevelFilter);
+    }
+
+    function updateUrnPoolStatus() {
+      const base = getUrnBasePool();
+      if (urnRemainingIndices.length === 0) {
+        urnRemainingIndices = base.map(w => w.num);
+      }
+      const el = document.getElementById('urnPoolStatus');
+      if (el) {
+        el.textContent = `Quedan ${urnRemainingIndices.length} de ${base.length} palabras disponibles en la urna.`;
+      }
+    }
+
+    function resetUrnPool() {
+      const base = getUrnBasePool();
+      urnRemainingIndices = base.map(w => w.num);
+      currentUrnWord = null;
+      urnWordVisible = false;
+      const box = document.getElementById('urnDrawnBox');
+      if (box) box.style.display = 'none';
+      updateUrnPoolStatus();
+    }
+
+    function drawWordFromUrn() {
+      const base = getUrnBasePool();
+      if (base.length === 0) return;
+      const validSet = new Set(base.map(w => w.num));
+      urnRemainingIndices = urnRemainingIndices.filter(n => validSet.has(n));
+      if (urnRemainingIndices.length === 0) {
+        urnRemainingIndices = base.map(w => w.num);
+      }
+      const randIdx = Math.floor(Math.random() * urnRemainingIndices.length);
+      const drawnNum = urnRemainingIndices.splice(randIdx, 1)[0];
+      currentUrnWord = WORDS.find(w => w.num === drawnNum);
+      urnWordVisible = false;
+
+      document.getElementById('urnDrawnBox').style.display = 'block';
+      document.getElementById('urnWordNumber').textContent = `#${currentUrnWord.num}`;
+      const lvlNames = { 1: '🟢 Nivel 1: Básico', 2: '🟡 Nivel 2: Intermedio', 3: '🔴 Nivel 3: Avanzado' };
+      document.getElementById('urnWordLevel').textContent = lvlNames[currentUrnWord.level] || '';
+      document.getElementById('urnWordDisplay').textContent = '••••••';
+      document.getElementById('urnWordAlerts').innerHTML = '';
+      document.getElementById('btnToggleUrnWord').textContent = '👁️ Ver Palabra';
+      const clueBox = document.getElementById('urnClueBox');
+      clueBox.style.display = 'none';
+      clueBox.textContent = '';
+
+      updateUrnPoolStatus();
+      speakWord(currentUrnWord.word);
+    }
+
+    function speakUrnWord() {
+      if (currentUrnWord) speakWord(currentUrnWord.word);
+    }
+
+    function showUrnHint(type) {
+      if (!currentUrnWord) return;
+      const clueBox = document.getElementById('urnClueBox');
+      if (type === 'def') {
+        clueBox.textContent = `💡 Definition (${currentUrnWord.pos}): ${currentUrnWord.def}`;
+        speakText(currentUrnWord.def, 0.9);
+      } else {
+        clueBox.textContent = `📝 Sentence: "${currentUrnWord.sentence}"`;
+        speakText(currentUrnWord.sentence, 0.9);
+      }
+      clueBox.style.display = 'block';
+    }
+
+    function toggleUrnWordVisibility() {
+      if (!currentUrnWord) return;
+      urnWordVisible = !urnWordVisible;
+      document.getElementById('urnWordDisplay').textContent = urnWordVisible ? currentUrnWord.word : '••••••';
+      document.getElementById('urnWordAlerts').innerHTML = urnWordVisible ? getWordRuleAlertsHtml(currentUrnWord) : '';
+      document.getElementById('btnToggleUrnWord').textContent = urnWordVisible ? '🙈 Ocultar Palabra' : '👁️ Ver Palabra';
+    }
+
+    function drawTurnOrder() {
+      const grp = document.getElementById('urnGroupSelect').value;
+      let list = Object.keys(STUDENT_PINS);
+      if (grp === '1A') list = list.filter(n => n.startsWith('1°A'));
+      else if (grp === '1B') list = list.filter(n => n.startsWith('1°B'));
+      for (let i = list.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [list[i], list[j]] = [list[j], list[i]];
+      }
+      const container = document.getElementById('urnOrderResult');
+      container.innerHTML = list.map((name, idx) =>
+        `<div style="background:#0f172a; border:1px solid #334155; border-radius:8px; padding:8px 10px; display:flex; align-items:center; gap:8px;">
+          <span style="background:#2563eb; color:#fff; font-weight:800; padding:2px 7px; border-radius:6px;">${idx + 1}</span>
+          <span style="font-weight:600;">${name}</span>
+        </div>`
+      ).join('');
+    }
 
     function initStudentAuth() {
       const savedStudent = localStorage.getItem('sb_student_name');
@@ -4004,8 +4581,10 @@
     function sendAnalytics(data) {
       if (!GOOGLE_SHEET_WEBHOOK_URL || GOOGLE_SHEET_WEBHOOK_URL.trim() === "") return;
       const studentName = localStorage.getItem('sb_student_name') || 'Desconocido';
+      const grupo = studentName.startsWith('1°A') ? '1°A' : (studentName.startsWith('1°B') ? '1°B' : 'Invitado');
       const payload = {
         fecha: new Date().toLocaleString('es-MX'),
+        grupo: grupo,
         alumno: studentName,
         nip: localStorage.getItem('sb_student_nip') || 'N/A',
         evento: data.evento || 'Práctica',
@@ -4045,17 +4624,31 @@
       <div style="text-align:left; margin-bottom:12px;">
         <label style="font-size:12px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">Nombre del Alumno:</label>
         <select id="studentSelect" style="width:100%; padding:10px 12px; background:#0f172a; border:1px solid #334155; border-radius:8px; color:var(--text-main); font-size:14px;">
-          <option value="">-- Selecciona tu nombre --</option>
-          <option value="1. Alumno 01">1. Alumno 01</option>
-          <option value="2. Alumno 02">2. Alumno 02</option>
-          <option value="3. Alumno 03">3. Alumno 03</option>
-          <option value="4. Alumno 04">4. Alumno 04</option>
-          <option value="5. Alumno 05">5. Alumno 05</option>
-          <option value="6. Alumno 06">6. Alumno 06</option>
-          <option value="7. Alumno 07">7. Alumno 07</option>
-          <option value="8. Alumno 08">8. Alumno 08</option>
-          <option value="9. Alumno 09">9. Alumno 09</option>
-          <option value="10. Alumno 10">10. Alumno 10</option>
+          <option value="">-- Selecciona tu grupo y código --</option>
+          <optgroup label="Grupo 1° A (NIPs 101–110)">
+            <option value="1°A - Alumno 01">1°A - Alumno 01</option>
+            <option value="1°A - Alumno 02">1°A - Alumno 02</option>
+            <option value="1°A - Alumno 03">1°A - Alumno 03</option>
+            <option value="1°A - Alumno 04">1°A - Alumno 04</option>
+            <option value="1°A - Alumno 05">1°A - Alumno 05</option>
+            <option value="1°A - Alumno 06">1°A - Alumno 06</option>
+            <option value="1°A - Alumno 07">1°A - Alumno 07</option>
+            <option value="1°A - Alumno 08">1°A - Alumno 08</option>
+            <option value="1°A - Alumno 09">1°A - Alumno 09</option>
+            <option value="1°A - Alumno 10">1°A - Alumno 10</option>
+          </optgroup>
+          <optgroup label="Grupo 1° B (NIPs 201–210)">
+            <option value="1°B - Alumno 01">1°B - Alumno 01</option>
+            <option value="1°B - Alumno 02">1°B - Alumno 02</option>
+            <option value="1°B - Alumno 03">1°B - Alumno 03</option>
+            <option value="1°B - Alumno 04">1°B - Alumno 04</option>
+            <option value="1°B - Alumno 05">1°B - Alumno 05</option>
+            <option value="1°B - Alumno 06">1°B - Alumno 06</option>
+            <option value="1°B - Alumno 07">1°B - Alumno 07</option>
+            <option value="1°B - Alumno 08">1°B - Alumno 08</option>
+            <option value="1°B - Alumno 09">1°B - Alumno 09</option>
+            <option value="1°B - Alumno 10">1°B - Alumno 10</option>
+          </optgroup>
         </select>
       </div>
 
@@ -4078,7 +4671,7 @@
       <button class="modal-close" onclick="closeModal('modalAbout')">✕</button>
       <div style="font-size: 40px; margin-bottom: 8px;">🐝</div>
       <h2 style="font-size: 20px; font-weight: 800; color: #60a5fa; margin-bottom: 4px;">Spelling Bee Trainer 2027</h2>
-      <div style="font-size: 12px; font-weight: 700; color: var(--accent-amber); margin-bottom: 12px;">Versión v1.3.0 (Edición Reglas Oficiales SEGEY)</div>
+      <div style="font-size: 12px; font-weight: 700; color: var(--accent-amber); margin-bottom: 12px;">Versión v1.5.0 (Edición Reglas Oficiales SEGEY)</div>
       
       <div style="background: #0f172a; padding: 14px; border-radius: 10px; border: 1px solid var(--card-border); text-align: left; margin-bottom: 14px; font-size: 12px; line-height: 1.6; color: #cbd5e1;">
         <p style="margin-bottom: 8px;"><strong>👨‍🏫 Diseñador & Arquitecto:</strong> Lic. Jose Luis Sanchez</p>
