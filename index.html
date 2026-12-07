@@ -1,6 +1,6 @@
 <!--
   ================================================================
-  SPELLING BEE TRAINER 2027 - NIVEL SECUNDARIA (v1.7.0)
+  SPELLING BEE TRAINER 2027 - NIVEL SECUNDARIA (v1.8.0)
   Diseñado y Desarrollado por: Lic. Jose Luis Sanchez
   Chacsinkín, Yucatán, México.
   © 2026-2027 Todos los derechos reservados.
@@ -1147,7 +1147,7 @@
   <!-- FOOTER CREDITOS & VERSION -->
   <footer style="text-align: center; padding: 24px 20px; border-top: 1px solid var(--card-border); margin-top: 40px; font-size: 12px; color: var(--text-muted);">
     <p style="margin-bottom: 6px;">
-      <strong>Spelling Bee Trainer 2027</strong> v1.7.0 • Diseñado por <strong>Lic. Jose Luis Sanchez</strong> © 2026-2027
+      <strong>Spelling Bee Trainer 2027</strong> v1.8.0 • Diseñado por <strong>Lic. Jose Luis Sanchez</strong> © 2026-2027
     </p>
     <p style="font-size: 11px; opacity: 0.8;">
       Chacsinkín, Yucatán • Todos los derechos reservados • 
@@ -3389,10 +3389,18 @@
       document.addEventListener('click', unlockAudio, { once: true });
     }
 
-    // HUMAN AUDIO ENGINE (ElevenLabs MP3 in audio/001.mp3..250.mp3 with TTS fallback)
+    // HUMAN AUDIO ENGINE (ElevenLabs MP3 in audio/001.mp3..250.mp3 & audio/letters/*.mp3 with TTS fallback)
     let currentWordAudio = null;
+    let spellingSessionId = 0;
+    let spellingTimeout = null;
+    let sharedSpellingAudio = null;
 
     function stopCurrentWordAudio() {
+      spellingSessionId++;
+      if (spellingTimeout) {
+        clearTimeout(spellingTimeout);
+        spellingTimeout = null;
+      }
       if (currentWordAudio) {
         try {
           currentWordAudio.pause();
@@ -3401,6 +3409,14 @@
           currentWordAudio.onerror = null;
         } catch (e) {}
         currentWordAudio = null;
+      }
+      if (sharedSpellingAudio) {
+        try {
+          sharedSpellingAudio.pause();
+          sharedSpellingAudio.currentTime = 0;
+          sharedSpellingAudio.onended = null;
+          sharedSpellingAudio.onerror = null;
+        } catch (e) {}
       }
     }
 
@@ -3442,7 +3458,7 @@
     }
 
     const LETTER_NAMES = {
-      A: 'ay', B: 'bee', C: 'see', D: 'dee', E: 'ee',
+      A: 'A', B: 'bee', C: 'see', D: 'dee', E: 'ee',
       F: 'eff', G: 'jee', H: 'aitch', I: 'eye', J: 'jay',
       K: 'kay', L: 'ell', M: 'em', N: 'en', O: 'oh',
       P: 'pee', Q: 'cue', R: 'are', S: 'ess', T: 'tee',
@@ -3503,8 +3519,104 @@
       return spokenParts.join(', ');
     }
 
+    function buildLetterAudioQueue(word) {
+      const wordObj = WORDS.find(x => x.word.toUpperCase() === word.toUpperCase());
+      const isCapitalWord = Boolean(wordObj && wordObj.capital);
+      const chars = word.toUpperCase().split('');
+      const queue = [];
+
+      chars.forEach((ch, idx) => {
+        if (idx === 0 && isCapitalWord) {
+          queue.push({ type: 'audio', src: 'audio/letters/capital.mp3' });
+        }
+        if (/^[A-Z]$/.test(ch)) {
+          queue.push({ type: 'audio', src: `audio/letters/${ch.toLowerCase()}.mp3` });
+        } else if (ch === '-') {
+          queue.push({ type: 'tts', text: 'hyphen' });
+        } else if (ch === "'") {
+          queue.push({ type: 'tts', text: 'apostrophe' });
+        } else if (ch === ' ') {
+          queue.push({ type: 'tts', text: 'space' });
+        }
+      });
+      return queue;
+    }
+
     function spellWord(word) {
-      speakText(buildSpokenSpelling(word), 0.8);
+      stopCurrentWordAudio();
+      if ('speechSynthesis' in window && window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+      }
+
+      const queue = buildLetterAudioQueue(word);
+      if (queue.length === 0) return;
+
+      const sessionId = spellingSessionId;
+      if (!sharedSpellingAudio) {
+        sharedSpellingAudio = new Audio();
+      }
+
+      let stepIndex = 0;
+
+      const fallbackFullTts = () => {
+        if (sessionId !== spellingSessionId) return;
+        stopCurrentWordAudio();
+        speakText(buildSpokenSpelling(word), 0.8);
+      };
+
+      const playNext = () => {
+        if (sessionId !== spellingSessionId) return;
+        if (stepIndex >= queue.length) {
+          currentWordAudio = null;
+          return;
+        }
+
+        const step = queue[stepIndex++];
+        if (step.type === 'tts') {
+          if ('speechSynthesis' in window) {
+            loadVoices();
+            const u = new SpeechSynthesisUtterance(step.text);
+            u.lang = 'en-US';
+            u.rate = 0.85;
+            if (usVoiceSelected) u.voice = usVoiceSelected;
+            u.onend = () => {
+              if (sessionId !== spellingSessionId) return;
+              spellingTimeout = setTimeout(playNext, 120);
+            };
+            u.onerror = () => {
+              if (sessionId !== spellingSessionId) return;
+              spellingTimeout = setTimeout(playNext, 120);
+            };
+            window.speechSynthesis.speak(u);
+          } else {
+            spellingTimeout = setTimeout(playNext, 150);
+          }
+          return;
+        }
+
+        const audio = sharedSpellingAudio;
+        currentWordAudio = audio;
+        audio.onended = () => {
+          if (sessionId !== spellingSessionId) return;
+          spellingTimeout = setTimeout(playNext, 110);
+        };
+        audio.onerror = () => {
+          if (stepIndex === 1) {
+            fallbackFullTts();
+          } else if (sessionId === spellingSessionId) {
+            spellingTimeout = setTimeout(playNext, 110);
+          }
+        };
+        audio.src = step.src;
+        const p = audio.play();
+        if (p !== undefined) {
+          p.catch(() => {
+            if (stepIndex === 1) fallbackFullTts();
+          });
+        }
+      };
+
+      playNext();
     }
 
     function getWordRuleAlertsHtml(wordObj) {
@@ -4821,7 +4933,7 @@
       <button class="modal-close" onclick="closeModal('modalAbout')">✕</button>
       <div style="font-size: 40px; margin-bottom: 8px;">🐝</div>
       <h2 style="font-size: 20px; font-weight: 800; color: #60a5fa; margin-bottom: 4px;">Spelling Bee Trainer 2027</h2>
-      <div style="font-size: 12px; font-weight: 700; color: var(--accent-amber); margin-bottom: 12px;">Versión v1.7.0 (Edición Reglas Oficiales SEGEY)</div>
+      <div style="font-size: 12px; font-weight: 700; color: var(--accent-amber); margin-bottom: 12px;">Versión v1.8.0 (Edición Reglas Oficiales SEGEY)</div>
       
       <div style="background: #0f172a; padding: 14px; border-radius: 10px; border: 1px solid var(--card-border); text-align: left; margin-bottom: 14px; font-size: 12px; line-height: 1.6; color: #cbd5e1;">
         <p style="margin-bottom: 8px;"><strong>👨‍🏫 Diseñador & Arquitecto:</strong> Lic. Jose Luis Sanchez</p>
