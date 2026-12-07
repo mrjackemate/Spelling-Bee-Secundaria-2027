@@ -1,6 +1,6 @@
 <!--
   ================================================================
-  SPELLING BEE TRAINER 2027 - NIVEL SECUNDARIA (v1.8.0)
+  SPELLING BEE TRAINER 2027 - NIVEL SECUNDARIA (v2.0.0)
   Diseñado y Desarrollado por: Lic. Jose Luis Sanchez
   Chacsinkín, Yucatán, México.
   © 2026-2027 Todos los derechos reservados.
@@ -918,9 +918,98 @@
     .toast-applause.show {
       transform: translateX(-50%) translateY(0);
     }
+
+    /* ACCESS GATE OVERLAY */
+    #appAccessGate {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: radial-gradient(circle at top, #1e293b 0%, #0b1120 70%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .gate-card {
+      width: 100%;
+      max-width: 430px;
+      background: #111827;
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      border-radius: 18px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+    }
+    .gate-notice {
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #cbd5e1;
+      margin: 14px 0 18px;
+    }
+    .gate-input-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .gate-input-wrap input {
+      width: 100%;
+      padding: 12px 42px 12px 14px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      color: #f8fafc;
+      font-size: 15px;
+      text-align: center;
+      letter-spacing: 2px;
+      box-sizing: border-box;
+    }
+    .gate-input-wrap input:focus {
+      outline: none;
+      border-color: #60a5fa;
+    }
+    .gate-toggle-pw {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 16px;
+      padding: 4px;
+    }
   </style>
+
 </head>
 <body>
+
+  <!-- PANTALLA DE BLOQUEO INICIAL (BIENVENIDA Y USO EXCLUSIVO) -->
+  <div id="appAccessGate">
+    <div class="gate-card">
+      <div style="font-size:44px; margin-bottom:6px;">🔒🐝</div>
+      <h2 style="font-size:20px; font-weight:800; color:#60a5fa; margin:0 0 4px;">¡Bienvenido a Spelling Bee Trainer 2027!</h2>
+      <div style="font-size:12px; font-weight:700; color:#fbbf24; margin-bottom:4px;">Nivel Secundaria • Chacsinkín, Yucatán</div>
+      <div class="gate-notice" style="text-align:left;">
+        <p style="margin:0 0 8px;">
+          Esta plataforma de entrenamiento interactivo está dirigida a <strong>estudiantes de Nivel Secundaria</strong> que se preparan rumbo al <strong>Concurso Estatal de Spelling Bee 2027</strong>, fortaleciendo su pronunciación, deletreo y vocabulario oficial.
+        </p>
+        <p style="margin:0;">
+          Su acceso es de <strong>uso exclusivo para los alumnos inscritos con el Prof. José Luis Sánchez</strong>. Para comenzar, ingresa la contraseña general proporcionada en clase y después selecciona tu usuario y NIP personal.
+        </p>
+      </div>
+      <div class="gate-input-wrap">
+        <input type="password" id="gatePasswordInput" placeholder="Contraseña de acceso" autocomplete="off" onkeydown="if(event.key==='Enter') verifyAccessGate()">
+        <button type="button" class="gate-toggle-pw" onclick="toggleGatePasswordVisibility()" title="Mostrar/ocultar contraseña">👁️</button>
+      </div>
+      <div id="gateError" style="color:#f87171; font-size:12px; margin-bottom:12px; display:none;">Contraseña incorrecta. Solicita la clave de acceso a tu maestro.</div>
+      <button class="btn-primary" onclick="verifyAccessGate()" style="width:100%; padding:12px; font-size:15px; font-weight:700; border-radius:10px;">🔓 Ingresar a la Aplicación</button>
+    </div>
+  </div>
+
 
   <!-- HEADER -->
   <header>
@@ -1147,7 +1236,7 @@
   <!-- FOOTER CREDITOS & VERSION -->
   <footer style="text-align: center; padding: 24px 20px; border-top: 1px solid var(--card-border); margin-top: 40px; font-size: 12px; color: var(--text-muted);">
     <p style="margin-bottom: 6px;">
-      <strong>Spelling Bee Trainer 2027</strong> v1.8.0 • Diseñado por <strong>Lic. Jose Luis Sanchez</strong> © 2026-2027
+      <strong>Spelling Bee Trainer 2027</strong> v2.0.0 • Diseñado por <strong>Lic. Jose Luis Sanchez</strong> © 2026-2027
     </p>
     <p style="font-size: 11px; opacity: 0.8;">
       Chacsinkín, Yucatán • Todos los derechos reservados • 
@@ -4796,12 +4885,134 @@
       ).join('');
     }
 
-    function initStudentAuth() {
-      const savedStudent = localStorage.getItem('sb_student_name');
-      if (savedStudent) {
-        document.getElementById('currentStudentName').textContent = savedStudent;
+    const ACCESS_GATE_HASH = "8c337a664cb6129c3d33ff67fbf6aa2476fcacc6ba5ba419f3723ac245d7db2c";
+    const ACCESS_GATE_STORAGE_KEY = "sb_access_gate_v19";
+
+    function sha256Fallback(ascii) {
+      function rightRotate(value, amount) { return (value >>> amount) | (value << (32 - amount)); }
+      const maxWord = Math.pow(2, 32);
+      const lengthProperty = "length";
+      let i, j, result = "";
+      const words = [], asciiBitLength = ascii[lengthProperty] * 8;
+      let hash = sha256Fallback.h = sha256Fallback.h || [];
+      let k = sha256Fallback.k = sha256Fallback.k || [];
+      let primeCounter = k[lengthProperty];
+      const isComposite = {};
+      for (let candidate = 2; primeCounter < 64; candidate++) {
+        if (!isComposite[candidate]) {
+          for (i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+          hash[primeCounter] = (Math.pow(candidate, 0.5) * maxWord) | 0;
+          k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+        }
+      }
+      ascii += "\x80";
+      while (ascii[lengthProperty] % 64 - 56) ascii += "\x00";
+      for (i = 0; i < ascii[lengthProperty]; i++) {
+        j = ascii.charCodeAt(i);
+        if (j >> 8) return "";
+        words[i >> 2] |= j << ((3 - i) % 4) * 8;
+      }
+      words[words[lengthProperty]] = (asciiBitLength / maxWord) | 0;
+      words[words[lengthProperty]] = asciiBitLength;
+      for (j = 0; j < words[lengthProperty];) {
+        const w = words.slice(j, j += 16);
+        const oldHash = hash;
+        hash = hash.slice(0, 8);
+        for (i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const a = hash[0], e = hash[4];
+          const temp1 = hash[7]
+            + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+            + ((e & hash[5]) ^ ((~e) & hash[6]))
+            + k[i]
+            + (w[i] = (i < 16) ? w[i] : (
+              w[i - 16]
+              + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+              + w[i - 7]
+              + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+            ) | 0);
+          const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+            + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+          hash = [(temp1 + temp2) | 0].concat(hash);
+          hash[4] = (hash[4] + temp1) | 0;
+        }
+        for (i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+      }
+      for (i = 0; i < 8; i++) {
+        for (j = 3; j + 1; j--) {
+          const b = (hash[i] >> (j * 8)) & 255;
+          result += ((b < 16) ? 0 : "") + b.toString(16);
+        }
+      }
+      return result;
+    }
+
+    async function computeSha256(text) {
+      if (window.crypto && window.crypto.subtle) {
+        try {
+          const data = new TextEncoder().encode(text);
+          const hashBuf = await window.crypto.subtle.digest("SHA-256", data);
+          return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, "0")).join("");
+        } catch (e) {}
+      }
+      return sha256Fallback(unescape(encodeURIComponent(text)));
+    }
+
+    function toggleGatePasswordVisibility() {
+      const input = document.getElementById("gatePasswordInput");
+      if (!input) return;
+      input.type = input.type === "password" ? "text" : "password";
+    }
+
+    function isAccessGateUnlocked() {
+      return localStorage.getItem(ACCESS_GATE_STORAGE_KEY) === ACCESS_GATE_HASH;
+    }
+
+    function unlockAccessGateUI() {
+      const gate = document.getElementById("appAccessGate");
+      if (gate) gate.style.display = "none";
+    }
+
+    async function verifyAccessGate() {
+      const input = document.getElementById("gatePasswordInput");
+      const errorDiv = document.getElementById("gateError");
+      if (!input) return;
+      const entered = input.value.trim();
+      const enteredHash = await computeSha256(entered);
+      if (enteredHash === ACCESS_GATE_HASH) {
+        if (errorDiv) errorDiv.style.display = "none";
+        localStorage.setItem(ACCESS_GATE_STORAGE_KEY, ACCESS_GATE_HASH);
+        unlockAccessGateUI();
+        initStudentAuth();
       } else {
-        setTimeout(() => { openModal('modalStudentAuth'); }, 600);
+        if (errorDiv) errorDiv.style.display = "block";
+        input.focus();
+      }
+    }
+
+    function updateStudentModalCloseBtn() {
+      const closeBtn = document.getElementById("studentAuthCloseBtn");
+      if (!closeBtn) return;
+      const savedStudent = localStorage.getItem("sb_student_name");
+      closeBtn.style.display = (savedStudent && savedStudent !== "Invitado") ? "block" : "none";
+    }
+
+    function initStudentAuth() {
+      if (!isAccessGateUnlocked()) {
+        return;
+      }
+      unlockAccessGateUI();
+      let savedStudent = localStorage.getItem("sb_student_name");
+      if (savedStudent === "Invitado") {
+        localStorage.removeItem("sb_student_name");
+        localStorage.removeItem("sb_student_nip");
+        savedStudent = null;
+      }
+      updateStudentModalCloseBtn();
+      if (savedStudent) {
+        document.getElementById("currentStudentName").textContent = savedStudent;
+      } else {
+        setTimeout(() => { openModal("modalStudentAuth"); }, 300);
       }
     }
 
@@ -4829,16 +5040,13 @@
       localStorage.setItem('sb_student_name', selectedName);
       localStorage.setItem('sb_student_nip', enteredPin);
       document.getElementById('currentStudentName').textContent = selectedName;
+      updateStudentModalCloseBtn();
       closeModal('modalStudentAuth');
       
       sendAnalytics({ evento: "Inicio de Sesión", detalles: "Acceso con NIP" });
     }
 
-    function setGuestMode() {
-      localStorage.setItem('sb_student_name', 'Invitado');
-      document.getElementById('currentStudentName').textContent = 'Invitado';
-      closeModal('modalStudentAuth');
-    }
+
 
     function sendAnalytics(data) {
       if (!GOOGLE_SHEET_WEBHOOK_URL || GOOGLE_SHEET_WEBHOOK_URL.trim() === "") return;
@@ -4878,7 +5086,7 @@
   <!-- MODAL IDENTIFICACIÓN DE ALUMNO -->
   <div class="modal-overlay" id="modalStudentAuth">
     <div class="modal-card" style="max-width: 420px; text-align: center;">
-      <button class="modal-close" onclick="closeModal('modalStudentAuth')">✕</button>
+      <button class="modal-close" id="studentAuthCloseBtn" onclick="closeModal('modalStudentAuth')" style="display:none;">✕</button>
       <div style="font-size:40px; margin-bottom:8px;">🎓</div>
       <h2 style="font-size:20px; font-weight:800; color:#60a5fa; margin-bottom:6px;">Ingreso de Alumnos</h2>
       <p style="font-size:13px; color:var(--text-muted); margin-bottom:16px;">Selecciona tu nombre e ingresa tu NIP de 3 dígitos para registrar tus avances y puntos de racha.</p>
@@ -4922,7 +5130,7 @@
       <div id="authError" style="color:var(--accent-red); font-size:12px; margin-bottom:12px; display:none;">NIP incorrecto. Intenta de nuevo.</div>
 
       <button class="btn-primary" onclick="loginStudent()" style="width:100%; padding:12px; font-size:14px; font-weight:700; border-radius:8px; margin-bottom:8px;">🚀 Iniciar Práctica</button>
-      <button style="background:transparent; border:none; color:var(--text-muted); font-size:12px; text-decoration:underline; cursor:pointer;" onclick="setGuestMode()">Entrar como Invitado / Modo Libre</button>
+
     </div>
   </div>
 
@@ -4933,7 +5141,7 @@
       <button class="modal-close" onclick="closeModal('modalAbout')">✕</button>
       <div style="font-size: 40px; margin-bottom: 8px;">🐝</div>
       <h2 style="font-size: 20px; font-weight: 800; color: #60a5fa; margin-bottom: 4px;">Spelling Bee Trainer 2027</h2>
-      <div style="font-size: 12px; font-weight: 700; color: var(--accent-amber); margin-bottom: 12px;">Versión v1.8.0 (Edición Reglas Oficiales SEGEY)</div>
+      <div style="font-size: 12px; font-weight: 700; color: var(--accent-amber); margin-bottom: 12px;">Versión v2.0.0 (Edición Reglas Oficiales SEGEY)</div>
       
       <div style="background: #0f172a; padding: 14px; border-radius: 10px; border: 1px solid var(--card-border); text-align: left; margin-bottom: 14px; font-size: 12px; line-height: 1.6; color: #cbd5e1;">
         <p style="margin-bottom: 8px;"><strong>👨‍🏫 Diseñador & Arquitecto:</strong> Lic. Jose Luis Sanchez</p>
