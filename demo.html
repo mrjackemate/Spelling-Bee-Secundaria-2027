@@ -1,0 +1,3213 @@
+<!--
+  ================================================================
+  SPELLING BEE TRAINER 2027 - DEMO GRATUITA (v2.0.0-demo)
+  Diseñado y Desarrollado por: Lic. Jose Luis Sanchez
+  Chacsinkín, Yucatán, México.
+  © 2026-2027 Todos los derechos reservados.
+  
+  Queda prohibida la reproducción parcial o total, distribución o
+  modificación no autorizada de la arquitectura de este software.
+  ================================================================
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta name="author" content="Lic. Jose Luis Sanchez">
+  <meta property="og:title" content="Spelling Bee Trainer 2027 - Nivel Secundaria">
+  <meta property="og:description" content="Plataforma interactiva de entrenamiento auditivo y ortográfico. Diseñada por Lic. Jose Luis Sanchez.">
+  <meta property="og:image" content="icon_bee.png">
+  <meta property="og:type" content="website">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Spelling bee trainer 2027 - Nivel Secundaria</title>
+  <!-- Icons and Web App settings for iOS & Web -->
+  <link rel="apple-touch-icon" href="icon_bee.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icon_bee.png">
+  <link rel="icon" type="image/png" href="icon_bee.png">
+  <link rel="shortcut icon" href="icon_bee.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Spelling Bee 2027">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent-green: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-red: #ef4444;
+      --accent-purple: #8b5cf6;
+      --font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-family);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 30px;
+    }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border-bottom: 1px solid var(--card-border);
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+
+    .header-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      font-size: 28px;
+      filter: drop-shadow(0 2px 8px rgba(245,158,11,0.5));
+    }
+
+    h1 {
+      font-size: 20px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #60a5fa, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-widgets {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .streak-badge {
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fbbf24;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.2);
+    }
+
+    .btn-header {
+      background: #334155;
+      color: var(--text-main);
+      border: 1px solid #475569;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-header:hover, .btn-header:active {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* MAIN CONTAINER */
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 16px;
+      flex: 1;
+    }
+
+    /* NAV TABS */
+    .tabs-nav {
+      display: flex;
+      gap: 8px;
+      background: var(--card-bg);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 10px 8px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(59,130,246,0.4);
+    }
+
+    /* FILTER BAR */
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      padding: 12px 16px 12px 40px;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+
+    .level-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .level-pills::-webkit-scrollbar { display: none; }
+
+    .pill {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .pill.active {
+      background: #334155;
+      color: var(--text-main);
+      border-color: #64748b;
+    }
+
+    .pill.level-1.active { border-color: var(--accent-green); color: #34d399; }
+    .pill.level-2.active { border-color: var(--accent-amber); color: #fbbf24; }
+    .pill.level-3.active { border-color: var(--accent-red); color: #f87171; }
+
+    /* TAB CONTENT PANELS */
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+
+    /* VOCABULARY LIST VIEW */
+    .words-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .word-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .word-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .word-header-left {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .word-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .pos-badge {
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(255,255,255,0.08);
+      padding: 2px 8px;
+      border-radius: 6px;
+      color: var(--text-muted);
+      text-transform: lowercase;
+
+    }
+
+    .level-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .dot-1 { background: var(--accent-green); box-shadow: 0 0 8px var(--accent-green); }
+    .dot-2 { background: var(--accent-amber); box-shadow: 0 0 8px var(--accent-amber); }
+    .dot-3 { background: var(--accent-red); box-shadow: 0 0 8px var(--accent-red); }
+
+    .audio-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-audio {
+      flex: 1;
+      background: #334155;
+      border: none;
+      color: var(--text-main);
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.2s;
+    }
+
+    .btn-audio:hover { background: var(--primary); }
+    .btn-audio.spell { background: #1e1b4b; border: 1px solid #4338ca; color: #a5b4fc; }
+    .btn-audio.spell:hover { background: #3730a3; }
+
+    .clues-section {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-top: 1px dashed var(--card-border);
+      padding-top: 8px;
+    }
+
+    .clue-toggle {
+      background: transparent;
+      border: none;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .clue-box {
+      display: none;
+      background: #0f172a;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.4;
+      border-left: 3px solid var(--primary);
+    }
+
+    .clue-box.active { display: block; }
+
+    /* FLASHCARDS VIEW */
+    .flashcard-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .scene {
+      width: 100%;
+      height: 320px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flashcard {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+      border-radius: 20px;
+    }
+
+    .flashcard.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      border: 2px solid var(--card-border);
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .card-face.back {
+      transform: rotateY(180deg);
+      background: linear-gradient(145deg, #0f172a, #1e293b);
+      border-color: var(--primary);
+    }
+
+    .fc-word {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #60a5fa;
+      margin-top: auto;
+      margin-bottom: auto;
+    }
+
+    .fc-hint-btn {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .card-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .btn-ctrl {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-ctrl:hover { background: var(--primary); }
+
+    /* LISTENING CHALLENGE (MINI-GAME) */
+    .game-container {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 24px;
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+
+    .score-board {
+      display: flex;
+      justify-content: space-around;
+      background: #0f172a;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+    }
+
+    .score-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .score-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: #38bdf8;
+    }
+    .score-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .audio-prompt-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 20px;
+      background: rgba(59, 130, 246, 0.1);
+      border: 2px dashed rgba(59, 130, 246, 0.4);
+      border-radius: 16px;
+    }
+
+    .btn-big-play {
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      border: none;
+      color: #fff;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      font-size: 28px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(59,130,246,0.5);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-big-play:active { transform: scale(0.95); }
+
+    .game-hints {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+
+    .official-mode-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fde68a;
+    }
+
+    .switch-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .switch-input {
+      accent-color: var(--accent-amber);
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+
+    /* FLASHCARD ORAL SIMULATION (SEGEY) */
+    .fc-sim-bar {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+    .btn-sim-start {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-sim-start:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(16, 185, 129, 0.45); }
+    .btn-sim-start:active { transform: scale(0.97); }
+
+    .fc-sim-panel {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      border-radius: 16px;
+      padding: 16px;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+      text-align: center;
+    }
+    .fc-sim-panel.active { display: flex; }
+
+    .fc-sim-header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .fc-sim-attempt {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.2);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+    }
+    .fc-sim-mic-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+    .mic-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #64748b;
+    }
+    .mic-dot.listening {
+      background: #ef4444;
+      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.3);
+      animation: pulseTimer 0.8s infinite alternate;
+    }
+    .fc-sim-transcript {
+      width: 100%;
+      min-height: 44px;
+      background: #0f172a;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #94a3b8;
+      word-break: break-word;
+    }
+    .fc-sim-feedback {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+    }
+    .fc-sim-feedback.ok {
+      display: block;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid #10b981;
+      color: #34d399;
+    }
+    .fc-sim-feedback.warn {
+      display: block;
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid #f59e0b;
+      color: #fbbf24;
+    }
+    .fc-sim-feedback.err {
+      display: block;
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid #ef4444;
+      color: #f87171;
+    }
+    .fc-sim-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .timer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #34d399;
+      font-size: 15px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      transition: all 0.2s;
+    }
+
+    .timer-badge.timer-warning {
+      background: rgba(245, 158, 11, 0.2);
+      border-color: var(--accent-amber);
+      color: #fbbf24;
+    }
+
+    .timer-badge.timer-danger {
+      background: rgba(239, 68, 68, 0.25);
+      border-color: var(--accent-red);
+      color: #f87171;
+      animation: pulseTimer 0.8s infinite alternate;
+    }
+
+    @keyframes pulseTimer {
+      from { transform: scale(1); }
+      to { transform: scale(1.06); }
+    }
+
+    .btn-game-hint:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+
+    .btn-restart-phrase {
+      background: rgba(139, 92, 246, 0.18);
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      color: #ddd6fe;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-restart-phrase:hover {
+      background: rgba(139, 92, 246, 0.35);
+    }
+
+    .segey-alerts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .segey-alert-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fbbf24;
+    }
+
+    .segey-alert-badge.sign-badge {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #38bdf8;
+    }
+
+    .btn-game-hint {
+      background: #334155;
+      border: none;
+      color: var(--text-muted);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn-option {
+      background: #0f172a;
+      border: 2px solid var(--card-border);
+      color: var(--text-main);
+      padding: 16px;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-option:hover { border-color: var(--primary); }
+    .btn-option.correct { background: #065f46; border-color: #34d399; color: #a7f3d0; }
+    .btn-option.wrong { background: #991b1b; border-color: #f87171; color: #fecaca; }
+
+    /* MODAL DIALOGS */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.active { display: flex; }
+
+    .modal-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      max-width: 500px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px; right: 16px;
+      background: #334155;
+      border: none;
+      color: var(--text-main);
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .teacher-profile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .teacher-img-wrapper {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--primary);
+      box-shadow: 0 4px 14px rgba(59,130,246,0.4);
+      background: #334155;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .teacher-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%; /* Ajuste vertical para evitar recorte de frente */
+    }
+
+    /* TOAST / VIRTUAL APPLAUSE */
+    .toast-applause {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-weight: 800;
+      font-size: 16px;
+      box-shadow: 0 10px 25px rgba(16,185,129,0.5);
+      z-index: 2000;
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .toast-applause.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ACCESS GATE OVERLAY */
+    #appAccessGate {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: radial-gradient(circle at top, #1e293b 0%, #0b1120 70%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .gate-card {
+      width: 100%;
+      max-width: 430px;
+      background: #111827;
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      border-radius: 18px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+    }
+    .gate-notice {
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #cbd5e1;
+      margin: 14px 0 18px;
+    }
+    .gate-input-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .gate-input-wrap input {
+      width: 100%;
+      padding: 12px 42px 12px 14px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      color: #f8fafc;
+      font-size: 15px;
+      text-align: center;
+      letter-spacing: 2px;
+      box-sizing: border-box;
+    }
+    .gate-input-wrap input:focus {
+      outline: none;
+      border-color: #60a5fa;
+    }
+    .gate-toggle-pw {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 16px;
+      padding: 4px;
+    }
+  </style>
+
+</head>
+<body>
+
+  <!-- PANTALLA DE BIENVENIDA DEMO GRATUITA -->
+  <div id="appAccessGate">
+    <div class="gate-card">
+      <div style="font-size:44px; margin-bottom:6px;">🐝✨</div>
+      <h2 style="font-size:20px; font-weight:800; color:#60a5fa; margin:0 0 4px;">¡Bienvenido a Spelling Bee Trainer 2027!</h2>
+      <div style="font-size:12px; font-weight:700; color:#fbbf24; margin-bottom:4px;">Prueba Gratuita • Nivel Secundaria • Chacsinkín, Yucatán</div>
+      <div class="gate-notice" style="text-align:left;">
+        <p style="margin:0 0 8px;">
+          Explora esta plataforma interactiva de entrenamiento rumbo al <strong>Concurso Estatal de Spelling Bee 2027</strong> con pronunciación de voz humana, deletreo letra por letra, alertas oficiales SEGEY, <em>Flashcards</em>, Simulador Oral, <em>Listening Challenge</em> y Urna de clase.
+        </p>
+        <p style="margin:0;">
+          Esta versión demo incluye <strong>15 palabras variadas</strong> (básicas, intermedias y avanzadas) con <strong>todas las herramientas activas</strong> para que evalúes la experiencia completa sin necesidad de contraseña.
+        </p>
+      </div>
+      <button class="btn-primary" onclick="enterFreeDemo()" style="width:100%; padding:13px; font-size:15px; font-weight:800; border-radius:10px; cursor:pointer;">🚀 Entrar a Prueba Gratuita</button>
+    </div>
+  </div>
+
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-container">
+      <div class="header-top">
+        <div class="brand-title">
+          <span class="brand-logo">🐝</span>
+          <div>
+            <h1>Spelling Bee Trainer 2027</h1>
+            <div class="subtitle">Nivel Secundaria • Chacsinkín, Yucatán</div>
+          </div>
+        </div>
+        <div class="header-widgets">
+          <div class="user-badge" id="userWidget" onclick="openModal('modalAbout')" title="Versión Demo Gratuita" style="background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.4); color: #60a5fa; padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; cursor: pointer;">
+            👤 <span id="currentStudentName">Modo Demo</span>
+          </div>
+          <div class="streak-badge" id="streakWidget" title="Días consecutivos practicando">
+            🔥 <span id="streakCount">1</span> Días
+          </div>
+          <button class="btn-header" onclick="openModal('modalParents')">👨‍👩‍👧‍👦 Padres</button>
+          <button class="btn-header" onclick="openModal('modalTeacher')">👨‍🏫 Jose Luis Sanchez</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+    <div style="background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.4); border-radius: 10px; padding: 9px 14px; margin-bottom: 14px; font-size: 12.5px; color: #fde68a; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+      <span>🔒 <strong>Modo Demo:</strong> 15 de 250 palabras oficiales desbloqueadas • Activa el acceso completo con el <strong>Lic. José Luis Sánchez</strong>.</span>
+    </div>
+    <!-- NAV TABS -->
+    <div class="tabs-nav">
+      <button class="tab-btn active" onclick="switchTab('vocab')">📖 Vocabulario</button>
+      <button class="tab-btn" onclick="switchTab('flashcards')">🎴 Flashcards</button>
+      <button class="tab-btn" onclick="switchTab('game')">🎧 Listening Challenge</button>
+      <button class="tab-btn" onclick="switchTab('urn')">🎱 Urna / Sorteo</button>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Buscar palabra en inglés..." oninput="filterWords()">
+      </div>
+      <div class="level-pills">
+        <button class="pill active" onclick="setLevelFilter(0, this)">🌟 Todas (15)</button>
+        <button class="pill level-1" onclick="setLevelFilter(1, this)">🟢 Nivel 1: Básico (5)</button>
+        <button class="pill level-2" onclick="setLevelFilter(2, this)">🟡 Nivel 2: Intermedio (5)</button>
+        <button class="pill level-3" onclick="setLevelFilter(3, this)">🔴 Nivel 3: Avanzado (5)</button>
+      </div>
+    </div>
+
+    <!-- TAB 1: VOCABULARIO -->
+    <div id="tab-vocab" class="tab-content active">
+      <div class="words-grid" id="wordsGrid"></div>
+    </div>
+
+    <!-- TAB 2: FLASHCARDS -->
+    <div id="tab-flashcards" class="tab-content">
+      <div class="flashcard-container">
+        <div class="fc-sim-bar" style="flex-wrap:wrap; gap:8px; justify-content:center;">
+          <select id="fcSimModeSelect" style="padding:10px 12px; border-radius:10px; background:#0f172a; color:var(--text-main); border:1px solid #334155; font-size:13px; font-weight:700;">
+            <option value="practice">🎯 Modo Práctica (2 oportunidades)</option>
+            <option value="contest">🏆 Modo Concurso Real (Ronda 1 Práctica + Eliminación)</option>
+          </select>
+          <button class="btn-sim-start" id="btnStartFcSim" onclick="startFcSimulation()">🏆 Simular Concurso (Empezar)</button>
+        </div>
+
+        <div class="fc-sim-panel" id="fcSimPanel">
+          <div class="fc-sim-header">
+            <span class="fc-sim-attempt" id="fcSimAttemptBadge">Intento 1 de 2</span>
+            <div id="fcSimTimer" class="timer-badge">⏱️ 30s</div>
+          </div>
+          <div class="fc-sim-mic-status">
+            <span class="mic-dot" id="fcSimMicDot"></span>
+            <span id="fcSimStatusText">Preparando audio...</span>
+          </div>
+          <div style="font-size:11px; color:var(--text-muted);">
+            Formato SEP: <strong>Palabra → Deletreo letra por letra (cero "double") → Palabra</strong>
+          </div>
+          <div class="fc-sim-transcript" id="fcSimTranscript">Esperando tu voz...</div>
+          <div class="clue-box" id="fcSimClueBox" style="display:none; width:100%; text-align:left; font-size:12px;"></div>
+          <div class="fc-sim-feedback" id="fcSimFeedback"></div>
+          <div class="fc-sim-actions" id="fcSimActions" style="flex-wrap:wrap;">
+            <button class="btn-game-hint" id="fcSimRepeatBtn" onclick="repeatFcSimWord()">🔁 "Could you repeat the word, please?" (1/1)</button>
+            <button class="btn-game-hint" id="fcSimDefBtn" onclick="playFcSimHint('def')">💡 "Could you give me the definition, please?" (1/1)</button>
+            <button class="btn-game-hint" id="fcSimSenBtn" onclick="playFcSimHint('sentence')">📝 "Could you use the word in a sentence, please?" (1/1)</button>
+            <button class="btn-restart-phrase" id="fcSimRestartBtn" onclick="restartFcSimTurn()" style="display:none;">🗣️ "May I start again?" (1/1)</button>
+            <button class="btn-game-hint" id="fcSimEvalBtn" onclick="finishFcSimAttemptManually()" style="background:#2563eb; color:#fff;">⏹️ Evaluar ahora</button>
+            <button class="btn-game-hint" onclick="stopFcSimulation()" style="background:#475569; color:#fff;">✖️ Salir</button>
+          </div>
+          <div class="fc-sim-actions" id="fcSimFallbackActions" style="display:none;">
+            <button class="btn-game-hint" onclick="handleFcSimManualResult(true)" style="background:#059669; color:#fff;">✅ Lo dije bien</button>
+            <button class="btn-game-hint" onclick="handleFcSimManualResult(false)" style="background:#dc2626; color:#fff;">❌ Fallé</button>
+          </div>
+        </div>
+        <div class="scene" onclick="flipCard()">
+          <div class="flashcard" id="flashcardElement">
+            <!-- FRONT -->
+            <div class="card-face front">
+              <div class="card-top" style="width:100%;">
+                <span class="pos-badge" id="fcPos">noun</span>
+                <span id="fcLevelDot" class="level-dot dot-1"></span>
+              </div>
+              <div class="fc-word" id="fcWord">BOOK</div>
+              <div class="segey-alerts" id="fcRuleAlerts" style="justify-content:center;"></div>
+              <div class="audio-btns" style="width:100%;" onclick="event.stopPropagation()">
+                <button class="btn-audio" onclick="speakCurrentFcWord()">🔊 Escuchar</button>
+                <button class="btn-audio spell" onclick="spellCurrentFcWord()">🔤 Deletrear</button>
+              </div>
+              <div class="fc-hint-btn">🔄 Toca para ver definición u oración</div>
+            </div>
+            <!-- BACK -->
+            <div class="card-face back">
+              <div style="font-size:12px; color:var(--text-muted); width:100%; text-align:left;" id="fcSpellingBreakdown">B - O - O - K</div>
+              <div style="margin:auto 0; display:flex; flex-direction:column; gap:10px;">
+                <div style="font-size:14px; font-weight:700; color:#38bdf8;" id="fcDef">A written or printed work consisting of pages.</div>
+                <div style="font-size:13px; font-style:italic; color:#cbd5e1;" id="fcSentence">"I read a book."</div>
+              </div>
+              <button class="btn-audio" style="width:100%;" onclick="event.stopPropagation(); speakCurrentFcSentence();">🔊 Escuchar Oración</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTROLS -->
+        <div class="card-controls">
+          <button class="btn-ctrl" onclick="prevFlashcard()">⬅️</button>
+          <span style="font-size:13px; font-weight:700; color:var(--text-muted);" id="fcTracker">1 / 35</span>
+          <button class="btn-ctrl" onclick="randomFlashcard()">🎲</button>
+          <button class="btn-ctrl" onclick="nextFlashcard()">➡️</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: LISTENING CHALLENGE -->
+    <div id="tab-game" class="tab-content">
+      <div class="game-container">
+        <div class="official-mode-bar">
+          <label class="switch-label">
+            <input type="checkbox" id="officialModeToggle" class="switch-input" checked onchange="toggleOfficialMode()">
+            <span>🏆 Modo Concurso SEGEY (30s • 1 comodín • Sin correcciones)</span>
+          </label>
+        </div>
+
+        <div class="score-board">
+          <div class="score-item">
+            <span class="score-val" id="gameScore">0</span>
+            <span class="score-lbl">Puntos</span>
+          </div>
+          <div class="score-item">
+            <span class="score-val" id="gameStreak">0</span>
+            <span class="score-lbl">Racha 🎯</span>
+          </div>
+          <div class="score-item">
+            <span class="score-val" id="gameHighScore">0</span>
+            <span class="score-lbl">Récord 🏆</span>
+          </div>
+        </div>
+
+        <div class="audio-prompt-box">
+          <div id="gameTimer" class="timer-badge">⏱️ 30s</div>
+          <button class="btn-big-play" id="btnBigPlay" onclick="playGameTargetAudio()">🔊</button>
+          <div style="font-size:13px; font-weight:600; color:var(--text-muted); text-align:center;">
+            Escucha la palabra. Tienes máximo 30s antes de iniciar a deletrear.
+          </div>
+          <div class="game-hints">
+            <button class="btn-game-hint" id="btnRepeatAudio" onclick="useRepeatWildcard()">🔁 "Could you repeat the word, please?" (1/1)</button>
+            <button class="btn-game-hint" id="btnHintDef" onclick="toggleGameHint('def')">💡 "Could you give me the definition, please?" (1/1)</button>
+            <button class="btn-game-hint" id="btnHintSen" onclick="toggleGameHint('sentence')">📝 "Could you use the word in a sentence, please?" (1/1)</button>
+            <button class="btn-game-hint" id="btnHintSpell" onclick="toggleGameHint('spell')" style="display:none;">🔤 Deletreo</button>
+            <button class="btn-restart-phrase" id="btnStartAgain" onclick="practiceStartAgain()">🗣️ "May I start again?"</button>
+          </div>
+          <div class="clue-box" id="gameHintBox"></div>
+        </div>
+
+        <div class="options-grid" id="optionsGrid"></div>
+
+        <button class="btn-ctrl" style="width:100%; justify-content:center; background:var(--primary);" onclick="setupGameQuestion()">➡️ Siguiente Palabra</button>
+      </div>
+    </div>
+
+    <!-- TAB 4: URNA / SORTEO DE CLASE -->
+    <div id="tab-urn" class="tab-content">
+      <div class="game-container" style="max-width:720px; margin:0 auto;">
+        <div style="background:var(--card-bg); border:1px solid var(--card-border); border-radius:16px; padding:20px; margin-bottom:18px;">
+          <h3 style="font-size:17px; font-weight:800; color:#60a5fa; margin-bottom:6px;">🎲 Sorteo de Orden de Participación (20 Alumnos)</h3>
+          <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">Define el orden al azar para tu ensayo grupal conforme a las reglas oficiales SEGEY.</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+            <select id="urnGroupSelect" style="flex:1; min-width:160px; padding:10px 12px; background:#0f172a; border:1px solid #334155; border-radius:8px; color:var(--text-main); font-size:13px;">
+              <option value="ALL">Todos los inscritos (20 alumnos)</option>
+              <option value="1A">Solo Grupo 1° A (10 alumnos)</option>
+              <option value="1B">Solo Grupo 1° B (10 alumnos)</option>
+            </select>
+            <button class="btn-primary" onclick="drawTurnOrder()" style="padding:10px 16px; border-radius:8px; font-weight:700; font-size:13px;">🎲 Sortear Turnos</button>
+          </div>
+          <div id="urnOrderResult" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(170px, 1fr)); gap:8px; font-size:12px;"></div>
+        </div>
+
+        <div style="background:var(--card-bg); border:1px solid var(--card-border); border-radius:16px; padding:20px; text-align:center;">
+          <h3 style="font-size:17px; font-weight:800; color:#fbbf24; margin-bottom:6px;">🎱 Urna Oficial de Palabras (Demo: 15 palabras)</h3>
+          <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;" id="urnPoolStatus">Quedan 15 de 15 palabras disponibles en la urna (respeta el filtro de dificultad superior).</p>
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:16px;">
+            <button class="btn-sim-start" onclick="drawWordFromUrn()">🎱 Sacar Número de la Urna</button>
+            <button class="btn-ctrl" onclick="resetUrnPool()" style="padding:10px 14px;">🔄 Reiniciar Urna</button>
+          </div>
+
+          <div id="urnDrawnBox" style="display:none; background:#0f172a; border:1px solid #334155; border-radius:14px; padding:18px; text-align:center;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <span id="urnWordNumber" style="font-size:14px; font-weight:800; color:#fbbf24; background:rgba(251,191,36,0.15); padding:4px 10px; border-radius:20px;">#1</span>
+              <span id="urnWordLevel" style="font-size:12px; font-weight:700; color:var(--text-muted);">Nivel 1</span>
+            </div>
+            <div id="urnWordDisplay" style="font-size:28px; font-weight:900; letter-spacing:2px; color:#f8fafc; margin:10px 0;">••••••</div>
+            <div id="urnWordAlerts" class="segey-alerts" style="justify-content:center; margin-bottom:10px;"></div>
+            <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-bottom:12px;">
+              <button class="btn-audio" onclick="speakUrnWord()">🔊 Pronunciar Palabra</button>
+              <button class="btn-game-hint" onclick="showUrnHint('def')">💡 Definición</button>
+              <button class="btn-game-hint" onclick="showUrnHint('sentence')">📝 Oración</button>
+              <button class="btn-game-hint" id="btnToggleUrnWord" onclick="toggleUrnWordVisibility()">👁️ Ver Palabra</button>
+            </div>
+            <div class="clue-box" id="urnClueBox" style="display:none; text-align:left; font-size:13px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <!-- FOOTER CREDITOS & VERSION -->
+  <footer style="text-align: center; padding: 24px 20px; border-top: 1px solid var(--card-border); margin-top: 40px; font-size: 12px; color: var(--text-muted);">
+    <p style="margin-bottom: 6px;">
+      <strong>Spelling Bee Trainer 2027</strong> v2.0.0 • Diseñado por <strong>Lic. Jose Luis Sanchez</strong> © 2026-2027
+    </p>
+    <p style="font-size: 11px; opacity: 0.8;">
+      Chacsinkín, Yucatán • Todos los derechos reservados • 
+      <button style="background: none; border: none; color: #60a5fa; text-decoration: underline; cursor: pointer; font-size: 11px;" onclick="openModal('modalAbout')">Acerca de esta App</button>
+    </p>
+  </footer>
+
+
+  <!-- MODAL TUTOR -->
+  <div class="modal-overlay" id="modalTeacher">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('modalTeacher')">✕</button>
+      <div class="teacher-profile">
+        <div class="teacher-img-wrapper">
+          <img src="foto_teacher.jpg" alt="Lic. Jose Luis Sanchez" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 24 24' fill='%2394a3b8'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+        </div>
+        <h2 style="font-size:20px; font-weight:800; color:#60a5fa;">Lic. Jose Luis Sanchez</h2>
+        <div style="font-size:13px; font-weight:700; color:var(--accent-amber);">Docente de Inglés en Chacsinkín, Yucatán</div>
+        <div style="font-size:12px; color:var(--text-muted); background:#0f172a; padding:6px 12px; border-radius:8px;">Cédula Profesional No. 15885511</div>
+        <p style="font-size:13px; color:#cbd5e1; line-height:1.5; text-align:left; margin-top:8px;">
+          Esta aplicación interactiva ha sido concebida e implementada para impulsar la preparación de nuestros alumnos de nivel secundaria con miras al <strong>Concurso Estatal de Spelling Bee 2027 (fechas sujetas a convocatoria oficial)</strong>. A través del uso de inteligencia de audio y práctica adaptativa, buscamos fortalecer el dominio etimológico, ortográfico y auditivo de nuestros estudiantes.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PADRES -->
+  <div class="modal-overlay" id="modalParents">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('modalParents')">✕</button>
+      <h2 style="font-size:18px; font-weight:800; color:#34d399; display:flex; align-items:center; gap:8px;">
+        👨‍👩‍👧‍👦 Guía de Acompañamiento en Casa
+      </h2>
+      <div style="display:flex; flex-direction:column; gap:12px; font-size:13px; color:#cbd5e1; line-height:1.5;">
+        <div style="background:#0f172a; padding:10px; border-radius:10px; border-left:3px solid #34d399;">
+          <strong>1. Práctica Diaria Constante (10-15 min):</strong> Mantener encendida la racha diaria 🔥 practicando un nivel por día.
+        </div>
+        <div style="background:#0f172a; padding:10px; border-radius:10px; border-left:3px solid #38bdf8;">
+          <strong>2. La Técnica "Say - Spell - Say":</strong> Pida a su hijo(a) que pronuncie la palabra completa, la deletree pausadamente en inglés y la vuelva a repetir.
+        </div>
+        <div style="background:#0f172a; padding:10px; border-radius:10px; border-left:3px solid #fbbf24;">
+          <strong>3. Repaso con Flashcards:</strong> Utilicen la sección de Tarjetas Giratorias para poner a prueba la memoria y revisar las oraciones de ejemplo.
+        </div>
+        <div style="background:#0f172a; padding:10px; border-radius:10px; border-left:3px solid #f87171;">
+          <strong>4. Simulación del Concurso (Listening Challenge):</strong> Permita que resuelvan el minijuego de escucha para desarrollar rapidez y seguridad auditiva.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST VIRTUAL APPLAUSE -->
+  <div class="toast-applause" id="toastApplause">
+    👏 ¡Excelente! ¡Respuesta Correcta! 🌟
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // 250 WORDS DATASET (Lista Oficial SEGEY)
+    const WORDS = [
+  {
+    "num": 1,
+    "word": "ACT",
+    "level": 1,
+    "pos": "v.",
+    "def": "to perform actions, to do things.",
+    "sentence": "Let's act now, before it's too late."
+  },
+  {
+    "num": 9,
+    "word": "GYM",
+    "level": 1,
+    "pos": "n.",
+    "def": "a room or hall with equipment for doing physical exercise, for example in a school.",
+    "sentence": "I go to the gym three times a week."
+  },
+  {
+    "num": 34,
+    "word": "Cuba",
+    "level": 1,
+    "pos": "n.",
+    "def": "an island country in the Caribbean.",
+    "sentence": "I dream of visiting Havana, Cuba, someday.",
+    "capital": true
+  },
+  {
+    "num": 73,
+    "word": "GLASS",
+    "level": 1,
+    "pos": "n.",
+    "def": "a container made of glass, used for drinking out of.",
+    "sentence": "Be careful not to break the wine glass."
+  },
+  {
+    "num": 88,
+    "word": "SEEDS",
+    "level": 1,
+    "pos": "plural n.",
+    "def": "the small hard part produced by a plant, from which a new plant can grow.",
+    "sentence": "Plant the seeds about an inch deep in the soil."
+  },
+  {
+    "num": 97,
+    "word": "AUTHOR",
+    "level": 2,
+    "pos": "n.",
+    "def": "a person who writes books or the person who wrote a particular book.",
+    "sentence": "The author is signing books this evening."
+  },
+  {
+    "num": 103,
+    "word": "DEBATE",
+    "level": 2,
+    "pos": "n.",
+    "def": "a formal discussion of an issue at a public meeting or in a parliament. In a debate two or more speakers express opposite views and then there is often a vote on the issue.",
+    "sentence": "After a long debate, Congress approved the proposal."
+  },
+  {
+    "num": 113,
+    "word": "Hawaii",
+    "level": 2,
+    "pos": "n.",
+    "def": "the 50th and last state to join the US, in 1959, also known as the Aloha State.",
+    "sentence": "They spent their honeymoon on the island of Hawaii.",
+    "capital": true
+  },
+  {
+    "num": 149,
+    "word": "FREEDOM",
+    "level": 2,
+    "pos": "n.",
+    "def": "the power or right to do or say what you want without anyone stopping you.",
+    "sentence": "The country fought hard for its political freedom."
+  },
+  {
+    "num": 110,
+    "word": "GENOME",
+    "level": 2,
+    "pos": "n.",
+    "def": "the complete set of genes in a cell or living thing.",
+    "sentence": "Mapping the human genome was a major scientific breakthrough."
+  },
+  {
+    "num": 177,
+    "word": "ANCESTOR",
+    "level": 3,
+    "pos": "n.",
+    "def": "a person in your family who lived a long time ago.",
+    "sentence": "Her distant ancestor was a famous explorer."
+  },
+  {
+    "num": 182,
+    "word": "BUNGALOW",
+    "level": 3,
+    "pos": "n.",
+    "def": "a house built all on one level, without stairs.",
+    "sentence": "They rented a small seaside bungalow for the summer."
+  },
+  {
+    "num": 190,
+    "word": "DYNAMITE",
+    "level": 3,
+    "pos": "n.",
+    "def": "a powerful explosive.",
+    "sentence": "The workers used dynamite to clear the tunnel path."
+  },
+  {
+    "num": 194,
+    "word": "ENGINEER",
+    "level": 3,
+    "pos": "n.",
+    "def": "a person whose job involves designing and building engines, machines, roads, bridges, etc.",
+    "sentence": "The civil engineer designed the new bridge."
+  },
+  {
+    "num": 205,
+    "word": "Martians",
+    "level": 3,
+    "pos": "plural n.",
+    "def": "an imaginary creature from the planet Mars.",
+    "sentence": "Old science fiction often features little green Martians.",
+    "capital": true
+  }
+];
+
+    // STATE VARIABLES
+    let currentLevelFilter = 0; // 0: All, 1: Basic, 2: Inter, 3: Adv
+    let filteredWords = [...WORDS];
+    let fcDeck = [];
+    let currentFcIndex = 0;
+    let isFcFlipped = false;
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function advanceFcDeckIndex() {
+      if (fcDeck.length === 0) return;
+      const lastWord = fcDeck[currentFcIndex] ? fcDeck[currentFcIndex].word : null;
+      if (currentFcIndex + 1 >= fcDeck.length) {
+        fcDeck = shuffleArray(filteredWords);
+        if (fcDeck.length > 1 && lastWord && fcDeck[0].word === lastWord) {
+          [fcDeck[0], fcDeck[1]] = [fcDeck[1], fcDeck[0]];
+        }
+        currentFcIndex = 0;
+      } else {
+        currentFcIndex += 1;
+      }
+    }
+
+    fcDeck = shuffleArray(filteredWords);
+
+    // GAME STATE
+    let gameScore = 0;
+    let gameStreak = 0;
+    let gameHighScore = parseInt(localStorage.getItem('sb_high_score') || '0');
+    let currentGameTarget = null;
+
+    // SOUND SYNTHESIZER (Web Audio API for zero-file-dependency sounds)
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function runWithAudioCtx(fn) {
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().then(fn).catch(() => {});
+      } else {
+        fn();
+      }
+    }
+
+    function playCorrectSound() {
+      runWithAudioCtx(() => {
+        const now = audioCtx.currentTime;
+        [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.2, now + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.3);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.08);
+          osc.stop(now + idx * 0.08 + 0.3);
+        });
+      });
+    }
+
+    function playWrongSound() {
+      runWithAudioCtx(() => {
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.exponentialRampToValueAtTime(130, now + 0.3);
+        gain.gain.setValueAtTime(0.3, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.3);
+      });
+    }
+
+    // TTS SPEECH ENGINE (Optimized for iOS WebKit & Android Chrome)
+    let voicesLoaded = false;
+    let usVoiceSelected = null;
+
+    function scoreEnglishVoice(v) {
+      const lang = (v.lang || '').replace('_', '-').toLowerCase();
+      if (!lang.startsWith('en')) return -9999;
+
+      const name = (v.name || '').toLowerCase();
+      const roboticList = [
+        'fred', 'albert', 'bad news', 'bahh', 'bells', 'boing', 'bubbles',
+        'cellos', 'deranged', 'good news', 'hysterical', 'jester', 'junior',
+        'kathy', 'organ', 'princess', 'ralph', 'superstar', 'trinoids',
+        'whisper', 'wobble', 'zarvox', 'eloquence', 'espeak', 'festival'
+      ];
+      if (roboticList.some(r => name.includes(r))) return -500;
+
+      let score = 0;
+      // Prefer US English for SEGEY contest pronunciation
+      if (lang === 'en-us') score += 50;
+      else if (lang.startsWith('en-us')) score += 45;
+      else if (lang === 'en-gb' || lang === 'en-ca' || lang === 'en-au') score += 15;
+      else score += 5;
+
+      // Strongly prefer natural / neural / premium / enhanced voices
+      if (name.includes('natural') || name.includes('neural')) score += 120;
+      if (name.includes('premium')) score += 110;
+      if (name.includes('enhanced') || name.includes('mejorada')) score += 95;
+      if (name.includes('google us english')) score += 90;
+      else if (name.includes('google')) score += 75;
+      if (name.includes('siri')) score += 70;
+
+      // Known clear modern voices across iOS, macOS, Windows & Android
+      const preferredNames = [
+        'ava', 'zoe', 'allison', 'samantha', 'nicky', 'evan', 'aaron',
+        'aria', 'jenny', 'guy', 'andrew', 'emma', 'brian', 'steffan',
+        'michelle', 'ana', 'chris', 'eric', 'roger'
+      ];
+      if (preferredNames.some(p => name.includes(p))) score += 40;
+
+      // Penalize compact / low-quality legacy voices
+      if (name.includes('compact') || name.includes('legacy')) score -= 60;
+
+      // Cloud/online voices on desktop Chrome/Edge are usually neural
+      if (!v.localService) score += 10;
+      if (v.default) score += 3;
+
+      return score;
+    }
+
+    function loadVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      if (voices.length > 0) {
+        voicesLoaded = true;
+        let bestVoice = null;
+        let bestScore = -9999;
+        for (const v of voices) {
+          const s = scoreEnglishVoice(v);
+          if (s > bestScore) {
+            bestScore = s;
+            bestVoice = v;
+          }
+        }
+        usVoiceSelected = bestVoice || voices.find(v => (v.lang || '').toLowerCase().startsWith('en')) || null;
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      if (window.speechSynthesis.onvoiceschanged !== undefined) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+      }
+
+      // iOS Warmup / Unlock on first user gesture
+      const unlockAudio = () => {
+        loadVoices();
+        const dummy = new SpeechSynthesisUtterance('');
+        dummy.volume = 0;
+        window.speechSynthesis.speak(dummy);
+        document.removeEventListener('touchstart', unlockAudio);
+        document.removeEventListener('click', unlockAudio);
+      };
+      document.addEventListener('touchstart', unlockAudio, { once: true });
+      document.addEventListener('click', unlockAudio, { once: true });
+    }
+
+    // HUMAN AUDIO ENGINE (ElevenLabs MP3 in audio/001.mp3..250.mp3 & audio/letters/*.mp3 with TTS fallback)
+    let currentWordAudio = null;
+    let spellingSessionId = 0;
+    let spellingTimeout = null;
+    let sharedSpellingAudio = null;
+
+    function stopCurrentWordAudio() {
+      spellingSessionId++;
+      if (spellingTimeout) {
+        clearTimeout(spellingTimeout);
+        spellingTimeout = null;
+      }
+      if (currentWordAudio) {
+        try {
+          currentWordAudio.pause();
+          currentWordAudio.currentTime = 0;
+          currentWordAudio.onended = null;
+          currentWordAudio.onerror = null;
+        } catch (e) {}
+        currentWordAudio = null;
+      }
+      if (sharedSpellingAudio) {
+        try {
+          sharedSpellingAudio.pause();
+          sharedSpellingAudio.currentTime = 0;
+          sharedSpellingAudio.onended = null;
+          sharedSpellingAudio.onerror = null;
+        } catch (e) {}
+      }
+    }
+
+    function getWordAudioPath(word) {
+      if (typeof WORDS === 'undefined' || !word) return null;
+      const target = word.trim().toUpperCase();
+      const idx = WORDS.findIndex(x => x.word.toUpperCase() === target);
+      if (idx === -1) return null;
+      const num = WORDS[idx].num || (idx + 1);
+      return `audio/${String(num).padStart(3, '0')}.mp3`;
+    }
+
+    function speakText(text, rate = 0.9) {
+      stopCurrentWordAudio();
+      if (!('speechSynthesis' in window)) return;
+
+      // On iOS WebKit, calling cancel() when not speaking can break SpeechSynthesis
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+      }
+
+      loadVoices();
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      utterance.rate = rate;
+      utterance.pitch = 1.0;
+      utterance.volume = 1.0;
+
+      if (usVoiceSelected) {
+        utterance.voice = usVoiceSelected;
+      }
+
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+      }
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    const LETTER_NAMES = {
+      A: 'A', B: 'bee', C: 'see', D: 'dee', E: 'ee',
+      F: 'eff', G: 'jee', H: 'aitch', I: 'eye', J: 'jay',
+      K: 'kay', L: 'ell', M: 'em', N: 'en', O: 'oh',
+      P: 'pee', Q: 'cue', R: 'are', S: 'ess', T: 'tee',
+      U: 'you', V: 'vee', W: 'double u', X: 'ex', Y: 'why', Z: 'zee'
+    };
+
+    function speakWord(word) {
+      stopCurrentWordAudio();
+      if ('speechSynthesis' in window && window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+      }
+
+      const audioPath = getWordAudioPath(word);
+      if (audioPath) {
+        try {
+          const audio = new Audio(audioPath);
+          currentWordAudio = audio;
+          let fellBack = false;
+          const fallbackTts = () => {
+            if (fellBack) return;
+            fellBack = true;
+            if (currentWordAudio === audio) currentWordAudio = null;
+            speakText(word.toLowerCase(), 0.9);
+          };
+          audio.onerror = fallbackTts;
+          audio.onended = () => {
+            if (currentWordAudio === audio) currentWordAudio = null;
+          };
+          const playPromise = audio.play();
+          if (playPromise !== undefined) {
+            playPromise.catch(fallbackTts);
+          }
+          return;
+        } catch (e) {
+          // Fallback to TTS below
+        }
+      }
+
+      // Fallback: lowercase prevents TTS engines from reading short ALL-CAPS words as acronyms
+      speakText(word.toLowerCase(), 0.9);
+    }
+
+    function buildSpokenSpelling(word) {
+      // Strict SEGEY spelling: never say "double", pronounce exact English letter names (no "Capital A" on regular letters)
+      const wordObj = WORDS.find(x => x.word.toUpperCase() === word.toUpperCase());
+      const isCapitalWord = Boolean(wordObj && wordObj.capital);
+      const chars = word.toUpperCase().split('');
+      const spokenParts = chars.map((ch, idx) => {
+        if (ch === '-') return 'hyphen';
+        if (ch === "'") return 'apostrophe';
+        if (ch === ' ') return 'space';
+        const letterName = LETTER_NAMES[ch] || ch.toLowerCase();
+        if (idx === 0 && isCapitalWord) {
+          return 'Capital letter ' + letterName;
+        }
+        return letterName;
+      });
+      return spokenParts.join(', ');
+    }
+
+    function buildLetterAudioQueue(word) {
+      const wordObj = WORDS.find(x => x.word.toUpperCase() === word.toUpperCase());
+      const isCapitalWord = Boolean(wordObj && wordObj.capital);
+      const chars = word.toUpperCase().split('');
+      const queue = [];
+
+      chars.forEach((ch, idx) => {
+        if (idx === 0 && isCapitalWord) {
+          queue.push({ type: 'audio', src: 'audio/letters/capital.mp3' });
+        }
+        if (/^[A-Z]$/.test(ch)) {
+          queue.push({ type: 'audio', src: `audio/letters/${ch.toLowerCase()}.mp3` });
+        } else if (ch === '-') {
+          queue.push({ type: 'tts', text: 'hyphen' });
+        } else if (ch === "'") {
+          queue.push({ type: 'tts', text: 'apostrophe' });
+        } else if (ch === ' ') {
+          queue.push({ type: 'tts', text: 'space' });
+        }
+      });
+      return queue;
+    }
+
+    function spellWord(word) {
+      stopCurrentWordAudio();
+      if ('speechSynthesis' in window && window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+      }
+
+      const queue = buildLetterAudioQueue(word);
+      if (queue.length === 0) return;
+
+      const sessionId = spellingSessionId;
+      if (!sharedSpellingAudio) {
+        sharedSpellingAudio = new Audio();
+      }
+
+      let stepIndex = 0;
+
+      const fallbackFullTts = () => {
+        if (sessionId !== spellingSessionId) return;
+        stopCurrentWordAudio();
+        speakText(buildSpokenSpelling(word), 0.8);
+      };
+
+      const playNext = () => {
+        if (sessionId !== spellingSessionId) return;
+        if (stepIndex >= queue.length) {
+          currentWordAudio = null;
+          return;
+        }
+
+        const step = queue[stepIndex++];
+        if (step.type === 'tts') {
+          if ('speechSynthesis' in window) {
+            loadVoices();
+            const u = new SpeechSynthesisUtterance(step.text);
+            u.lang = 'en-US';
+            u.rate = 0.85;
+            if (usVoiceSelected) u.voice = usVoiceSelected;
+            u.onend = () => {
+              if (sessionId !== spellingSessionId) return;
+              spellingTimeout = setTimeout(playNext, 120);
+            };
+            u.onerror = () => {
+              if (sessionId !== spellingSessionId) return;
+              spellingTimeout = setTimeout(playNext, 120);
+            };
+            window.speechSynthesis.speak(u);
+          } else {
+            spellingTimeout = setTimeout(playNext, 150);
+          }
+          return;
+        }
+
+        const audio = sharedSpellingAudio;
+        currentWordAudio = audio;
+        audio.onended = () => {
+          if (sessionId !== spellingSessionId) return;
+          spellingTimeout = setTimeout(playNext, 110);
+        };
+        audio.onerror = () => {
+          if (stepIndex === 1) {
+            fallbackFullTts();
+          } else if (sessionId === spellingSessionId) {
+            spellingTimeout = setTimeout(playNext, 110);
+          }
+        };
+        audio.src = step.src;
+        const p = audio.play();
+        if (p !== undefined) {
+          p.catch(() => {
+            if (stepIndex === 1) fallbackFullTts();
+          });
+        }
+      };
+
+      playNext();
+    }
+
+    function getWordRuleAlertsHtml(wordObj) {
+      const w = typeof wordObj === 'string' ? wordObj : wordObj.word;
+      const alerts = [];
+      if (/(.)\1/i.test(w)) {
+        alerts.push('<span class="segey-alert-badge">⚠️ Cero "double": di cada letra dos veces</span>');
+      }
+      if (wordObj && wordObj.capital) {
+        alerts.push('<span class="segey-alert-badge sign-badge">🔠 Di "Capital Letter"</span>');
+      }
+      if (w.includes('-')) {
+        alerts.push('<span class="segey-alert-badge sign-badge">➖ Di "hyphen"</span>');
+      }
+      if (w.includes("'")) {
+        alerts.push('<span class="segey-alert-badge sign-badge">&#39; Di "apostrophe"</span>');
+      }
+      if (w.includes(' ')) {
+        alerts.push('<span class="segey-alert-badge sign-badge">␣ Di "space"</span>');
+      }
+      return alerts.join('');
+    }
+
+    // STREAK COUNTER (localStorage)
+    function initStreak() {
+      const today = new Date().toISOString().split('T')[0];
+      const lastDate = localStorage.getItem('sb_last_date');
+      let streak = parseInt(localStorage.getItem('sb_streak_count') || '1');
+
+      if (lastDate) {
+        const last = new Date(lastDate);
+        const curr = new Date(today);
+        const diffDays = Math.round((curr - last) / (1000 * 60 * 60 * 24));
+
+        if (diffDays === 1) {
+          streak += 1;
+          localStorage.setItem('sb_streak_count', streak);
+          localStorage.setItem('sb_last_date', today);
+        } else if (diffDays > 1) {
+          streak = 1;
+          localStorage.setItem('sb_streak_count', '1');
+          localStorage.setItem('sb_last_date', today);
+        }
+      } else {
+        localStorage.setItem('sb_last_date', today);
+        localStorage.setItem('sb_streak_count', '1');
+      }
+
+      document.getElementById('streakCount').textContent = streak;
+    }
+
+    // TAB NAVIGATION
+    function switchTab(tabId) {
+      stopCurrentWordAudio();
+      stopGameTimer();
+      if (tabId !== 'flashcards' && typeof fcSimActive !== 'undefined' && fcSimActive) {
+        stopFcSimulation();
+      }
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+      if (tabId === 'vocab') {
+        document.querySelectorAll('.tab-btn')[0].classList.add('active');
+        document.getElementById('tab-vocab').classList.add('active');
+      } else if (tabId === 'flashcards') {
+        document.querySelectorAll('.tab-btn')[1].classList.add('active');
+        document.getElementById('tab-flashcards').classList.add('active');
+        renderFlashcard();
+      } else if (tabId === 'game') {
+        document.querySelectorAll('.tab-btn')[2].classList.add('active');
+        document.getElementById('tab-game').classList.add('active');
+        setupGameQuestion();
+      } else if (tabId === 'urn') {
+        document.querySelectorAll('.tab-btn')[3].classList.add('active');
+        document.getElementById('tab-urn').classList.add('active');
+        updateUrnPoolStatus();
+      }
+    }
+
+    // FILTER LOGIC
+    function setLevelFilter(lvl, btnEl) {
+      currentLevelFilter = lvl;
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      btnEl.classList.add('active');
+      filterWords();
+    }
+
+    function filterWords() {
+      const query = document.getElementById('searchInput').value.trim().toUpperCase();
+      filteredWords = WORDS.filter(w => {
+        const matchesLvl = (currentLevelFilter === 0) || (w.level === currentLevelFilter);
+        const matchesSearch = w.word.toUpperCase().includes(query);
+        return matchesLvl && matchesSearch;
+      });
+
+      renderWordsGrid();
+      fcDeck = shuffleArray(filteredWords);
+      currentFcIndex = 0;
+      if (document.getElementById('tab-flashcards').classList.contains('active')) {
+        renderFlashcard();
+      }
+    }
+
+    // RENDER VOCABULARY GRID
+    function renderWordsGrid() {
+      const container = document.getElementById('wordsGrid');
+      if (filteredWords.length === 0) {
+        container.innerHTML = '<div style="grid-column: 1/-1; text-align:center; padding:40px; color:var(--text-muted);">No se encontraron palabras para este filtro.</div>';
+        return;
+      }
+
+      container.innerHTML = filteredWords.map((w, idx) => `
+        <div class="word-card">
+          <div class="card-top">
+            <div class="word-header-left">
+              <span class="word-title">${w.word}</span>
+              <span class="pos-badge">${w.pos}</span>
+            </div>
+            <span class="level-dot dot-${w.level}" title="Nivel ${w.level}"></span>
+          </div>
+          <div class="segey-alerts">${getWordRuleAlertsHtml(w)}</div>
+          <div class="audio-btns">
+            <button class="btn-audio" onclick="speakWord('${w.word}')">🔊 Escuchar</button>
+            <button class="btn-audio spell" onclick="spellWord('${w.word}')">🔤 Deletrear</button>
+          </div>
+          <div class="clues-section">
+            <button class="clue-toggle" onclick="toggleClue('def-${idx}')">💡 Definición ▾</button>
+            <div class="clue-box" id="def-${idx}">${w.def}</div>
+
+            <button class="clue-toggle" onclick="toggleClue('sen-${idx}')">📝 Oración de Ejemplo ▾</button>
+            <div class="clue-box" id="sen-${idx}">${w.sentence}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleClue(id) {
+      const box = document.getElementById(id);
+      box.classList.toggle('active');
+    }
+
+    // FLASHCARD RENDER & NAVIGATION (RANDOMIZED DECK)
+    function renderFlashcard() {
+      if (fcDeck.length === 0) return;
+      if (currentFcIndex >= fcDeck.length) currentFcIndex = 0;
+      
+      const w = fcDeck[currentFcIndex];
+      const fcEl = document.getElementById('flashcardElement');
+      fcEl.classList.remove('is-flipped');
+      isFcFlipped = false;
+
+      if (fcSimActive) {
+        document.getElementById('fcWord').textContent = '🎧 ESCUCHA Y DELETREA';
+        document.getElementById('fcWord').style.fontSize = '22px';
+        document.getElementById('fcRuleAlerts').innerHTML = '';
+      } else {
+        document.getElementById('fcWord').textContent = w.word;
+        document.getElementById('fcWord').style.fontSize = '';
+        document.getElementById('fcRuleAlerts').innerHTML = getWordRuleAlertsHtml(w);
+      }
+      document.getElementById('fcPos').textContent = w.pos;
+      document.getElementById('fcDef').textContent = w.def;
+      document.getElementById('fcSentence').textContent = `"${w.sentence}"`;
+      document.getElementById('fcSpellingBreakdown').textContent = w.word.split('').join(' - ');
+
+      const dot = document.getElementById('fcLevelDot');
+      dot.className = `level-dot dot-${w.level}`;
+
+      document.getElementById('fcTracker').textContent = `${currentFcIndex + 1} / ${fcDeck.length}`;
+    }
+
+    function flipCard() {
+      if (fcSimActive) return;
+      const fcEl = document.getElementById('flashcardElement');
+      fcEl.classList.toggle('is-flipped');
+      isFcFlipped = !isFcFlipped;
+    }
+
+    function prevFlashcard() {
+      if (fcDeck.length === 0) return;
+      currentFcIndex = (currentFcIndex - 1 + fcDeck.length) % fcDeck.length;
+      renderFlashcard();
+    }
+
+    function nextFlashcard() {
+      if (fcDeck.length === 0) return;
+      advanceFcDeckIndex();
+      renderFlashcard();
+    }
+
+    function randomFlashcard() {
+      if (fcDeck.length === 0) return;
+      if (fcDeck.length > 1) {
+        let nextIdx;
+        do {
+          nextIdx = Math.floor(Math.random() * fcDeck.length);
+        } while (nextIdx === currentFcIndex);
+        currentFcIndex = nextIdx;
+      }
+      renderFlashcard();
+    }
+
+    function speakCurrentFcWord() {
+      if (fcDeck[currentFcIndex]) speakWord(fcDeck[currentFcIndex].word);
+    }
+    function spellCurrentFcWord() {
+      if (fcDeck[currentFcIndex]) spellWord(fcDeck[currentFcIndex].word);
+    }
+    function speakCurrentFcSentence() {
+      if (fcDeck[currentFcIndex]) speakText(fcDeck[currentFcIndex].sentence, 0.9);
+    }
+
+    // =========================================================
+    // FLASHCARD ORAL SIMULATION (SEGEY SAY-SPELL-SAY + 30s + MIC)
+    // =========================================================
+    let fcSimActive = false;
+    let fcSimAttempt = 1;
+    let fcSimMode = 'practice'; // 'practice' | 'contest'
+    let fcSimRound = 1;
+    let fcSimDefUsed = false;
+    let fcSimSenUsed = false;
+    let fcSimRestartUsed = false;
+    let fcSimTimerInterval = null;
+    let fcSimTimeLeft = 30;
+    let fcSimRecognition = null;
+    let fcSimTranscriptText = '';
+    let fcSimAttemptResolved = false;
+    let fcSimRepeatUsed = false;
+    let fcSimStepTimeout = null;
+    let fcSimSpeechFallbackTimeout = null;
+
+    function speakWordWithCallback(word, onDone) {
+      clearTimeout(fcSimSpeechFallbackTimeout);
+      stopCurrentWordAudio();
+
+      let called = false;
+      const safeDone = () => {
+        if (!called) {
+          called = true;
+          clearTimeout(fcSimSpeechFallbackTimeout);
+          onDone();
+        }
+      };
+
+      const speakTtsFallback = () => {
+        if (called) return;
+        if (!('speechSynthesis' in window)) {
+          fcSimSpeechFallbackTimeout = setTimeout(safeDone, 600);
+          return;
+        }
+        if (window.speechSynthesis.speaking) {
+          window.speechSynthesis.cancel();
+        }
+        loadVoices();
+        // Lowercase prevents TTS engines from reading short ALL-CAPS words (e.g., ACT, AIM, AID) as acronyms
+        const utterance = new SpeechSynthesisUtterance(word.toLowerCase());
+        utterance.lang = 'en-US';
+        utterance.rate = 0.9;
+        utterance.pitch = 1.0;
+        utterance.volume = 1.0;
+        if (usVoiceSelected) utterance.voice = usVoiceSelected;
+
+        utterance.onend = safeDone;
+        utterance.onerror = safeDone;
+
+        if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+        }
+        window.speechSynthesis.speak(utterance);
+        // Fallback in case mobile WebKit doesn't fire onend
+        fcSimSpeechFallbackTimeout = setTimeout(safeDone, 3200);
+      };
+
+      const audioPath = getWordAudioPath(word);
+      if (audioPath) {
+        try {
+          if ('speechSynthesis' in window && window.speechSynthesis.speaking) {
+            window.speechSynthesis.cancel();
+          }
+          const audio = new Audio(audioPath);
+          currentWordAudio = audio;
+          let fellBack = false;
+          const fallbackToTts = () => {
+            if (fellBack || called) return;
+            fellBack = true;
+            if (currentWordAudio === audio) currentWordAudio = null;
+            speakTtsFallback();
+          };
+          audio.onended = () => {
+            if (currentWordAudio === audio) currentWordAudio = null;
+            safeDone();
+          };
+          audio.onerror = fallbackToTts;
+          fcSimSpeechFallbackTimeout = setTimeout(safeDone, 3500);
+          const playPromise = audio.play();
+          if (playPromise !== undefined) {
+            playPromise.catch(fallbackToTts);
+          }
+          return;
+        } catch (e) {
+          // Fall through to TTS
+        }
+      }
+
+      speakTtsFallback();
+    }
+
+    function startFcSimulation() {
+      if (fcDeck.length === 0) return;
+      fcDeck = shuffleArray(filteredWords);
+      currentFcIndex = 0;
+      const modeEl = document.getElementById('fcSimModeSelect');
+      fcSimMode = modeEl ? modeEl.value : 'practice';
+      fcSimActive = true;
+      fcSimAttempt = 1;
+      fcSimRound = 1;
+      if (modeEl) modeEl.disabled = true;
+      document.getElementById('btnStartFcSim').style.display = 'none';
+      document.getElementById('fcSimPanel').classList.add('active');
+      document.querySelector('.card-controls').style.opacity = '0.4';
+      document.querySelector('.card-controls').style.pointerEvents = 'none';
+      runFcSimAttempt();
+    }
+
+    function stopFcSimulation() {
+      fcSimActive = false;
+      stopCurrentWordAudio();
+      clearTimeout(fcSimStepTimeout);
+      clearTimeout(fcSimSpeechFallbackTimeout);
+      stopFcSimTimer();
+      stopFcSimMic();
+      const modeEl = document.getElementById('fcSimModeSelect');
+      if (modeEl) modeEl.disabled = false;
+      document.getElementById('btnStartFcSim').style.display = 'inline-flex';
+      document.getElementById('fcSimPanel').classList.remove('active');
+      document.querySelector('.card-controls').style.opacity = '1';
+      document.querySelector('.card-controls').style.pointerEvents = 'auto';
+      renderFlashcard();
+    }
+
+    function stopFcSimTimer() {
+      if (fcSimTimerInterval) {
+        clearInterval(fcSimTimerInterval);
+        fcSimTimerInterval = null;
+      }
+    }
+
+    function stopFcSimMic() {
+      const dot = document.getElementById('fcSimMicDot');
+      if (dot) dot.classList.remove('listening');
+      if (fcSimRecognition) {
+        try {
+          fcSimRecognition.onresult = null;
+          fcSimRecognition.onerror = null;
+          fcSimRecognition.onend = null;
+          fcSimRecognition.stop();
+        } catch (e) {}
+        fcSimRecognition = null;
+      }
+    }
+
+    function runFcSimAttempt() {
+      if (!fcSimActive || fcDeck.length === 0) return;
+      fcSimAttemptResolved = false;
+      fcSimRepeatUsed = false;
+      fcSimDefUsed = false;
+      fcSimSenUsed = false;
+      fcSimRestartUsed = false;
+      fcSimTranscriptText = '';
+      clearTimeout(fcSimStepTimeout);
+      clearTimeout(fcSimSpeechFallbackTimeout);
+      stopFcSimTimer();
+      stopFcSimMic();
+
+      renderFlashcard(); // hides word & alerts
+
+      const w = fcDeck[currentFcIndex];
+      const badge = document.getElementById('fcSimAttemptBadge');
+      if (fcSimMode === 'contest') {
+        badge.textContent = fcSimRound === 1
+          ? '🟢 Ronda 1: Práctica (Sin eliminación)'
+          : `🏆 Ronda ${fcSimRound}: Oficial (Al 1er error termina)`;
+      } else {
+        badge.textContent = fcSimAttempt === 1 ? '🎯 Práctica • Intento 1 de 2' : '🎯 Práctica • Intento 2 de 2';
+      }
+
+      const fb = document.getElementById('fcSimFeedback');
+      fb.className = 'fc-sim-feedback';
+      fb.textContent = '';
+
+      const clueBox = document.getElementById('fcSimClueBox');
+      if (clueBox) { clueBox.style.display = 'none'; clueBox.textContent = ''; }
+
+      const repBtn = document.getElementById('fcSimRepeatBtn');
+      if (repBtn) {
+        repBtn.disabled = false;
+        repBtn.textContent = '🔁 "Could you repeat the word, please?" (1/1)';
+      }
+      const defBtn = document.getElementById('fcSimDefBtn');
+      if (defBtn) {
+        defBtn.disabled = false;
+        defBtn.textContent = '💡 "Could you give me the definition, please?" (1/1)';
+      }
+      const senBtn = document.getElementById('fcSimSenBtn');
+      if (senBtn) {
+        senBtn.disabled = false;
+        senBtn.textContent = '📝 "Could you use the word in a sentence, please?" (1/1)';
+      }
+      const restBtn = document.getElementById('fcSimRestartBtn');
+      if (restBtn) {
+        restBtn.style.display = fcSimMode === 'contest' ? 'inline-flex' : 'none';
+        restBtn.disabled = false;
+        restBtn.textContent = '🗣️ "May I start again?" (1/1)';
+      }
+
+      document.getElementById('fcSimTranscript').textContent = 'Escucha la palabra...';
+      document.getElementById('fcSimStatusText').textContent = '🔊 Reproduciendo palabra...';
+
+      const timerEl = document.getElementById('fcSimTimer');
+      fcSimTimeLeft = 30;
+      timerEl.className = 'timer-badge';
+      timerEl.textContent = '⏱️ 30s';
+
+      // Brief 450ms settle pause so iOS releases prior audio/mic route cleanly before speaking
+      fcSimStepTimeout = setTimeout(() => {
+        if (!fcSimActive || fcSimAttemptResolved) return;
+        speakWordWithCallback(w.word, () => {
+          if (!fcSimActive || fcSimAttemptResolved) return;
+          startFcSimTimer();
+          startFcSimMic();
+        });
+      }, 450);
+    }
+
+    function repeatFcSimWord() {
+      if (!fcSimActive || fcSimRepeatUsed || fcSimAttemptResolved) return;
+      fcSimRepeatUsed = true;
+      const repBtn = document.getElementById('fcSimRepeatBtn');
+      if (repBtn) {
+        repBtn.disabled = true;
+        repBtn.textContent = '🔁 Repetir usado (0/1)';
+      }
+      const w = fcDeck[currentFcIndex];
+      speakWord(w.word);
+    }
+
+    function playFcSimHint(type) {
+      if (!fcSimActive || fcSimAttemptResolved) return;
+      const w = fcDeck[currentFcIndex];
+      const clueBox = document.getElementById('fcSimClueBox');
+      if (type === 'def') {
+        if (fcSimDefUsed) return;
+        fcSimDefUsed = true;
+        const btn = document.getElementById('fcSimDefBtn');
+        if (btn) { btn.disabled = true; btn.textContent = '💡 Definición usada (0/1)'; }
+        if (clueBox) { clueBox.textContent = `💡 Definition (${w.pos}): ${w.def}`; clueBox.style.display = 'block'; }
+        speakText(w.def, 0.9);
+      } else if (type === 'sentence') {
+        if (fcSimSenUsed) return;
+        fcSimSenUsed = true;
+        const btn = document.getElementById('fcSimSenBtn');
+        if (btn) { btn.disabled = true; btn.textContent = '📝 Oración usada (0/1)'; }
+        if (clueBox) { clueBox.textContent = `📝 Sentence: "${w.sentence}"`; clueBox.style.display = 'block'; }
+        speakText(w.sentence, 0.9);
+      }
+    }
+
+    function restartFcSimTurn() {
+      if (!fcSimActive || fcSimRestartUsed || fcSimAttemptResolved) return;
+      fcSimRestartUsed = true;
+      const btn = document.getElementById('fcSimRestartBtn');
+      if (btn) { btn.disabled = true; btn.textContent = '🗣️ Reinicio usado (0/1)'; }
+      fcSimTranscriptText = '';
+      document.getElementById('fcSimTranscript').textContent = '🔄 Reiniciando turno ("May I start again?")...';
+      stopFcSimTimer();
+      startFcSimTimer();
+    }
+
+    function startFcSimTimer() {
+      stopFcSimTimer();
+      fcSimTimeLeft = 30;
+      const timerEl = document.getElementById('fcSimTimer');
+      timerEl.className = 'timer-badge';
+      timerEl.textContent = `⏱️ ${fcSimTimeLeft}s`;
+
+      fcSimTimerInterval = setInterval(() => {
+        fcSimTimeLeft -= 1;
+        timerEl.textContent = `⏱️ ${fcSimTimeLeft}s`;
+        if (fcSimTimeLeft <= 5) timerEl.className = 'timer-badge timer-danger';
+        else if (fcSimTimeLeft <= 10) timerEl.className = 'timer-badge timer-warning';
+
+        if (fcSimTimeLeft <= 0) {
+          stopFcSimTimer();
+          if (!fcSimAttemptResolved) {
+            evaluateFcSimAttempt(true);
+          }
+        }
+      }, 1000);
+    }
+
+    function startFcSimMic() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const fallbackEl = document.getElementById('fcSimFallbackActions');
+      const evalBtn = document.getElementById('fcSimEvalBtn');
+
+      if (!SpeechRec) {
+        document.getElementById('fcSimStatusText').textContent = '⚠️ Reconocimiento de voz no disponible en este navegador';
+        document.getElementById('fcSimTranscript').textContent = 'Usa Chrome o Safari actualizado para grabar tu voz, o evalúate manualmente abajo:';
+        if (fallbackEl) fallbackEl.style.display = 'flex';
+        if (evalBtn) evalBtn.style.display = 'none';
+        return;
+      }
+
+      if (fallbackEl) fallbackEl.style.display = 'none';
+      if (evalBtn) evalBtn.style.display = 'inline-block';
+
+      try {
+        fcSimRecognition = new SpeechRec();
+        fcSimRecognition.lang = 'en-US';
+        fcSimRecognition.continuous = true;
+        fcSimRecognition.interimResults = true;
+
+        document.getElementById('fcSimMicDot').classList.add('listening');
+        document.getElementById('fcSimStatusText').textContent = '🎙️ Grabando... Di la palabra, deletrea y repítela';
+        document.getElementById('fcSimTranscript').textContent = 'Escuchando...';
+
+        fcSimRecognition.onresult = (event) => {
+          let combined = '';
+          for (let i = 0; i < event.results.length; i++) {
+            combined += event.results[i][0].transcript + ' ';
+          }
+          fcSimTranscriptText = combined.trim();
+          document.getElementById('fcSimTranscript').textContent = '🗣️ "' + fcSimTranscriptText + '"';
+
+          // Auto-validate early if final result already matches full Say-Spell-Say
+          const lastRes = event.results[event.results.length - 1];
+          if (lastRes && lastRes.isFinal) {
+            const w = fcDeck[currentFcIndex];
+            const check = validateSepSpelling(fcSimTranscriptText, w.word);
+            if (check.valid) {
+              evaluateFcSimAttempt(false);
+            }
+          }
+        };
+
+        fcSimRecognition.onerror = (ev) => {
+          if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
+            document.getElementById('fcSimStatusText').textContent = '⚠️ Permiso de micrófono denegado';
+            if (fallbackEl) fallbackEl.style.display = 'flex';
+          }
+        };
+
+        fcSimRecognition.onend = () => {
+          const dot = document.getElementById('fcSimMicDot');
+          if (dot) dot.classList.remove('listening');
+        };
+
+        fcSimRecognition.start();
+      } catch (e) {
+        document.getElementById('fcSimStatusText').textContent = '⚠️ No se pudo iniciar el micrófono';
+        if (fallbackEl) fallbackEl.style.display = 'flex';
+      }
+    }
+
+    function finishFcSimAttemptManually() {
+      if (!fcSimActive || fcSimAttemptResolved) return;
+      evaluateFcSimAttempt(false);
+    }
+
+    function handleFcSimManualResult(isCorrect) {
+      if (!fcSimActive || fcSimAttemptResolved) return;
+      fcSimAttemptResolved = true;
+      stopFcSimTimer();
+      stopFcSimMic();
+      processFcSimOutcome(isCorrect, isCorrect ? 'Validación manual' : 'Marcada incorrecta manualmente');
+    }
+
+    function validateSepSpelling(transcript, targetWord) {
+      if (!transcript || !transcript.trim()) {
+        return { valid: false, reason: 'No se detectó voz.' };
+      }
+
+      const raw = transcript.toLowerCase().replace(/[.,!?"]/g, ' ').replace(/\s+/g, ' ').trim();
+
+      // Reject forbidden "double" (except "double u" / "double you" for W)
+      const tokensRaw = raw.split(' ');
+      for (let i = 0; i < tokensRaw.length; i++) {
+        if (tokensRaw[i] === 'double') {
+          const next = tokensRaw[i + 1] || '';
+          if (next !== 'u' && next !== 'you') {
+            return { valid: false, reason: 'Dijiste "double". En formato SEP debes decir cada letra por separado.' };
+          }
+        }
+      }
+
+      const cleanTarget = targetWord.toLowerCase().trim();
+      const targetLettersOnly = cleanTarget.replace(/[^a-z]/g, '');
+
+      // Tokenize and merge "double u" / "double you" -> "w", "capital letter" -> ""
+      const normalizedStr = raw
+        .replace(/\bdouble\s+(u|you)\b/g, 'w')
+        .replace(/\bcapital\s+letter\b/g, '')
+        .replace(/\bhyphen\b/g, '')
+        .replace(/\bapostrophe\b/g, '')
+        .replace(/\bspace\b/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      const words = normalizedStr.split(' ').filter(Boolean);
+      if (words.length < 3) {
+        return { valid: false, reason: 'Formato incompleto. Di: Palabra → Letras → Palabra.' };
+      }
+
+      // Check start and end word (Say - Spell - Say)
+      const targetNoPunct = cleanTarget.replace(/[-']/g, '');
+      const firstWord = words[0].replace(/[-']/g, '');
+      const lastWord = words[words.length - 1].replace(/[-']/g, '');
+
+      if (firstWord !== targetNoPunct) {
+        return { valid: false, reason: `Faltó decir la palabra "${targetWord}" al inicio.` };
+      }
+      if (lastWord !== targetNoPunct) {
+        return { valid: false, reason: `Faltó repetir la palabra "${targetWord}" al final.` };
+      }
+
+      // Map middle tokens to letters (handling common en-US ASR letter homophones)
+      const letterMap = {
+        'a': 'a', 'eh': 'a', 'hey': 'a',
+        'b': 'b', 'be': 'b', 'bee': 'b',
+        'c': 'c', 'see': 'c', 'sea': 'c',
+        'd': 'd', 'dee': 'd',
+        'e': 'e',
+        'f': 'f', 'ef': 'f',
+        'g': 'g', 'gee': 'g',
+        'h': 'h', 'aitch': 'h',
+        'i': 'i', 'eye': 'i',
+        'j': 'j', 'jay': 'j',
+        'k': 'k', 'kay': 'k',
+        'l': 'l', 'el': 'l',
+        'm': 'm', 'em': 'm',
+        'n': 'n', 'en': 'n',
+        'o': 'o', 'oh': 'o',
+        'p': 'p', 'pee': 'p', 'pea': 'p',
+        'q': 'q', 'cue': 'q', 'queue': 'q',
+        'r': 'r', 'are': 'r',
+        's': 's', 'es': 's',
+        't': 't', 'tea': 't', 'tee': 't',
+        'u': 'u', 'you': 'u',
+        'v': 'v', 'vee': 'v',
+        'w': 'w',
+        'x': 'x', 'ex': 'x',
+        'y': 'y', 'why': 'y',
+        'z': 'z', 'zee': 'z', 'zed': 'z'
+      };
+
+      const middleTokens = words.slice(1, -1);
+      let spelled = '';
+      for (const tk of middleTokens) {
+        if (letterMap[tk]) {
+          spelled += letterMap[tk];
+        } else if (/^[a-z]+$/.test(tk) && tk.length <= 4) {
+          // Sometimes ASR joins 2-3 letters like "bo" or "ok"
+          spelled += tk;
+        }
+      }
+
+      if (spelled === targetLettersOnly) {
+        return { valid: true, reason: '¡Secuencia SEP perfecta!' };
+      }
+      return { valid: false, reason: `Deletreo reconocido: "${spelled.toUpperCase() || '?'}" (esperado: ${targetLettersOnly.toUpperCase()}).` };
+    }
+
+    function evaluateFcSimAttempt(isTimeout) {
+      if (!fcSimActive || fcSimAttemptResolved) return;
+      fcSimAttemptResolved = true;
+      stopFcSimTimer();
+      stopFcSimMic();
+
+      const w = fcDeck[currentFcIndex];
+      if (isTimeout && !fcSimTranscriptText) {
+        processFcSimOutcome(false, '⏰ Tiempo agotado (30s) sin respuesta.');
+        return;
+      }
+
+      const result = validateSepSpelling(fcSimTranscriptText, w.word);
+      processFcSimOutcome(result.valid, result.reason);
+    }
+
+    function processFcSimOutcome(isCorrect, detailMsg) {
+      const w = fcDeck[currentFcIndex];
+      const fb = document.getElementById('fcSimFeedback');
+
+      if (isCorrect) {
+        playCorrectSound();
+        showToastApplause();
+        fb.className = 'fc-sim-feedback ok';
+        fb.textContent = fcSimMode === 'contest'
+          ? `✅ ¡Ronda ${fcSimRound} superada! ${w.word} (${detailMsg})`
+          : `✅ ¡Validada! ${w.word} (${detailMsg})`;
+
+        // Reveal word briefly
+        document.getElementById('fcWord').textContent = w.word;
+        document.getElementById('fcWord').style.fontSize = '';
+
+        sendAnalytics({
+          evento: fcSimMode === 'contest' ? `Concurso Real (Ronda ${fcSimRound})` : "Simulación Oral Flashcard",
+          puntaje: fcSimMode === 'contest' ? `Ronda ${fcSimRound} Superada` : `Acierto (Intento ${fcSimAttempt})`,
+          detalles: w.word
+        });
+
+        fcSimStepTimeout = setTimeout(() => {
+          if (!fcSimActive) return;
+          advanceFcDeckIndex();
+          fcSimAttempt = 1;
+          if (fcSimMode === 'contest') fcSimRound += 1;
+          runFcSimAttempt();
+        }, 3000);
+      } else {
+        playWrongSound();
+        if (fcSimMode === 'contest') {
+          if (fcSimRound === 1) {
+            fb.className = 'fc-sim-feedback warn';
+            fb.textContent = `🟢 Ronda 1 de Práctica (Sin eliminación): ${detailMsg}. Correcta: ${w.word} (${w.word.split('').join(' - ')}). Pasas a Ronda 2...`;
+            document.getElementById('fcWord').textContent = w.word;
+            document.getElementById('fcWord').style.fontSize = '';
+            document.getElementById('fcRuleAlerts').innerHTML = getWordRuleAlertsHtml(w);
+            sendAnalytics({
+              evento: "Concurso Real (Ronda 1 Práctica)",
+              puntaje: "Práctica sin eliminación",
+              detalles: `${w.word} | ${detailMsg}`
+            });
+            fcSimStepTimeout = setTimeout(() => {
+              if (!fcSimActive) return;
+              advanceFcDeckIndex();
+              fcSimAttempt = 1;
+              fcSimRound = 2;
+              runFcSimAttempt();
+            }, 3800);
+          } else {
+            fb.className = 'fc-sim-feedback err';
+            fb.textContent = `❌ Eliminado en Ronda ${fcSimRound}: ${detailMsg}. Correcta: ${w.word} (${w.word.split('').join(' - ')})`;
+            document.getElementById('fcWord').textContent = w.word;
+            document.getElementById('fcWord').style.fontSize = '';
+            document.getElementById('fcRuleAlerts').innerHTML = getWordRuleAlertsHtml(w);
+            sendAnalytics({
+              evento: `Concurso Real (Ronda ${fcSimRound})`,
+              puntaje: `Eliminado en Ronda ${fcSimRound}`,
+              detalles: `${w.word} | ${detailMsg}`
+            });
+          }
+        } else if (fcSimAttempt === 1) {
+          fb.className = 'fc-sim-feedback warn';
+          fb.textContent = `⚠️ ${detailMsg} — Tienes una 2da oportunidad...`;
+          fcSimAttempt = 2;
+          fcSimStepTimeout = setTimeout(() => {
+            if (!fcSimActive) return;
+            runFcSimAttempt();
+          }, 3200);
+        } else {
+          fb.className = 'fc-sim-feedback err';
+          fb.textContent = `❌ No acertada. Correcta: ${w.word} (${w.word.split('').join(' - ')})`;
+          document.getElementById('fcWord').textContent = w.word;
+          document.getElementById('fcWord').style.fontSize = '';
+          document.getElementById('fcRuleAlerts').innerHTML = getWordRuleAlertsHtml(w);
+
+          sendAnalytics({
+            evento: "Simulación Oral Flashcard",
+            puntaje: "No acertada",
+            detalles: `${w.word} | ${detailMsg}`
+          });
+
+          fcSimStepTimeout = setTimeout(() => {
+            if (!fcSimActive) return;
+            advanceFcDeckIndex();
+            fcSimAttempt = 1;
+            runFcSimAttempt();
+          }, 3800);
+        }
+      }
+    }
+
+
+    // LISTENING CHALLENGE GAME LOGIC (SEGEY OFFICIAL RULES)
+    let gameTimerInterval = null;
+    let gameTimeLeft = 30;
+    let roundFinished = false;
+    let wildcardsUsed = { repeat: false, def: false, sentence: false };
+
+    function isOfficialMode() {
+      const el = document.getElementById('officialModeToggle');
+      return el ? el.checked : true;
+    }
+
+    function toggleOfficialMode() {
+      const official = isOfficialMode();
+      const spellBtn = document.getElementById('btnHintSpell');
+      if (spellBtn) spellBtn.style.display = official ? 'none' : 'inline-block';
+      const timerEl = document.getElementById('gameTimer');
+      if (timerEl) timerEl.style.display = official ? 'inline-flex' : 'none';
+      setupGameQuestion();
+    }
+
+    function stopGameTimer() {
+      if (gameTimerInterval) {
+        clearInterval(gameTimerInterval);
+        gameTimerInterval = null;
+      }
+    }
+
+    function startGameTimer() {
+      stopGameTimer();
+      const timerEl = document.getElementById('gameTimer');
+      if (!isOfficialMode()) {
+        if (timerEl) timerEl.style.display = 'none';
+        return;
+      }
+      gameTimeLeft = 30;
+      if (timerEl) {
+        timerEl.style.display = 'inline-flex';
+        timerEl.className = 'timer-badge';
+        timerEl.textContent = `⏱️ ${gameTimeLeft}s`;
+      }
+      gameTimerInterval = setInterval(() => {
+        gameTimeLeft -= 1;
+        if (timerEl) {
+          timerEl.textContent = `⏱️ ${gameTimeLeft}s`;
+          if (gameTimeLeft <= 5) timerEl.className = 'timer-badge timer-danger';
+          else if (gameTimeLeft <= 10) timerEl.className = 'timer-badge timer-warning';
+        }
+        if (gameTimeLeft <= 0) {
+          stopGameTimer();
+          handleTimeOut();
+        }
+      }, 1000);
+    }
+
+    function handleTimeOut() {
+      if (roundFinished) return;
+      roundFinished = true;
+      const allBtns = document.querySelectorAll('.btn-option');
+      allBtns.forEach(b => {
+        b.disabled = true;
+        if (b.textContent === currentGameTarget.word) b.classList.add('correct');
+      });
+      playWrongSound();
+      gameStreak = 0;
+      document.getElementById('gameStreak').textContent = gameStreak;
+
+      const hintBox = document.getElementById('gameHintBox');
+      hintBox.textContent = `⏰ ¡Tiempo agotado! El límite oficial es de 30 segundos. Palabra correcta: ${currentGameTarget.word}`;
+      hintBox.style.display = 'block';
+
+      sendAnalytics({
+        evento: "Listening Challenge",
+        puntaje: gameScore + " pts",
+        detalles: "Tiempo agotado (30s): " + currentGameTarget.word
+      });
+    }
+
+    function resetWildcardsUI() {
+      wildcardsUsed = { repeat: false, def: false, sentence: false };
+      const official = isOfficialMode();
+      const btnRep = document.getElementById('btnRepeatAudio');
+      const btnDef = document.getElementById('btnHintDef');
+      const btnSen = document.getElementById('btnHintSen');
+      const btnSpell = document.getElementById('btnHintSpell');
+
+      if (btnRep) {
+        btnRep.disabled = false;
+        btnRep.textContent = official ? '🔁 Repetir (1/1)' : '🔁 Repetir';
+      }
+      if (btnDef) {
+        btnDef.disabled = false;
+        btnDef.textContent = official ? '💡 Definición (1/1)' : '💡 Definición';
+      }
+      if (btnSen) {
+        btnSen.disabled = false;
+        btnSen.textContent = official ? '📝 Oración (1/1)' : '📝 Oración';
+      }
+      if (btnSpell) {
+        btnSpell.style.display = official ? 'none' : 'inline-block';
+      }
+    }
+
+    function setupGameQuestion() {
+      stopGameTimer();
+      roundFinished = false;
+      const pool = (currentLevelFilter === 0) ? WORDS : WORDS.filter(w => w.level === currentLevelFilter);
+      if (pool.length === 0) return;
+
+      currentGameTarget = pool[Math.floor(Math.random() * pool.length)];
+
+      // Pick 3 distractors
+      const distractors = pool.filter(w => w.word !== currentGameTarget.word);
+      distractors.sort(() => 0.5 - Math.random());
+      const options = [currentGameTarget, ...distractors.slice(0, 3)];
+      options.sort(() => 0.5 - Math.random());
+
+      // Reset hint box & wildcards
+      const hintBox = document.getElementById('gameHintBox');
+      hintBox.style.display = 'none';
+      hintBox.textContent = '';
+      resetWildcardsUI();
+
+      // Render option buttons
+      const grid = document.getElementById('optionsGrid');
+      grid.innerHTML = options.map(opt => `
+        <button class="btn-option" onclick="checkGameAnswer(this, '${opt.word}')">${opt.word}</button>
+      `).join('');
+
+      document.getElementById('gameHighScore').textContent = gameHighScore;
+
+      // Auto play audio and start 30s official timer (500ms settle pause for iOS audio)
+      setTimeout(() => {
+        speakWord(currentGameTarget.word);
+        startGameTimer();
+      }, 500);
+    }
+
+    function playGameTargetAudio() {
+      if (!currentGameTarget) return;
+      if (isOfficialMode() && !roundFinished) {
+        useRepeatWildcard();
+      } else {
+        speakWord(currentGameTarget.word);
+      }
+    }
+
+    function useRepeatWildcard() {
+      if (!currentGameTarget) return;
+      if (isOfficialMode() && !roundFinished) {
+        if (wildcardsUsed.repeat) return;
+        wildcardsUsed.repeat = true;
+        const btnRep = document.getElementById('btnRepeatAudio');
+        if (btnRep) {
+          btnRep.disabled = true;
+          btnRep.textContent = '🔁 Repetir usado (0/1)';
+        }
+      }
+      speakWord(currentGameTarget.word);
+    }
+
+    function practiceStartAgain() {
+      speakText("May I start again?", 0.85);
+      const hintBox = document.getElementById('gameHintBox');
+      hintBox.textContent = '🗣️ Frase oficial: "May I start again?" — Úsala solo si aún NO has dicho ninguna letra incorrecta.';
+      hintBox.style.display = 'block';
+    }
+
+    function toggleGameHint(type) {
+      if (!currentGameTarget) return;
+      const official = isOfficialMode();
+      const hintBox = document.getElementById('gameHintBox');
+
+      if (type === 'def') {
+        if (official && !roundFinished) {
+          if (wildcardsUsed.def) return;
+          wildcardsUsed.def = true;
+          const btnDef = document.getElementById('btnHintDef');
+          if (btnDef) { btnDef.disabled = true; btnDef.textContent = '💡 Definición usada (0/1)'; }
+        }
+        hintBox.textContent = `💡 Definición: ${currentGameTarget.def}`;
+      } else if (type === 'sentence') {
+        if (official && !roundFinished) {
+          if (wildcardsUsed.sentence) return;
+          wildcardsUsed.sentence = true;
+          const btnSen = document.getElementById('btnHintSen');
+          if (btnSen) { btnSen.disabled = true; btnSen.textContent = '📝 Oración usada (0/1)'; }
+        }
+        hintBox.textContent = `📝 Oración: ${currentGameTarget.sentence}`;
+      } else if (type === 'spell') {
+        if (official) return;
+        hintBox.textContent = `🔤 Deletreo: ${currentGameTarget.word.split('').join(' - ')}`;
+      }
+      hintBox.style.display = 'block';
+    }
+
+    function checkGameAnswer(btnEl, selectedWord) {
+      if (roundFinished) return;
+      roundFinished = true;
+      stopGameTimer();
+
+      const allBtns = document.querySelectorAll('.btn-option');
+      allBtns.forEach(b => b.disabled = true);
+
+      if (selectedWord === currentGameTarget.word) {
+        btnEl.classList.add('correct');
+        playCorrectSound();
+        gameScore += 10;
+        gameStreak += 1;
+
+        if (gameScore > gameHighScore) {
+          gameHighScore = gameScore;
+          localStorage.setItem('sb_high_score', gameHighScore);
+        }
+
+        showToastApplause();
+        sendAnalytics({
+          evento: "Listening Challenge",
+          puntaje: gameScore + " pts (Racha: " + gameStreak + ")",
+          detalles: "Acierto: " + currentGameTarget.word + (isOfficialMode() ? ` (${30 - gameTimeLeft}s)` : "")
+        });
+        setTimeout(setupGameQuestion, 2600);
+      } else {
+        btnEl.classList.add('wrong');
+        playWrongSound();
+        const wrongTarget = currentGameTarget.word;
+        gameStreak = 0;
+
+        // Highlight correct
+        allBtns.forEach(b => {
+          if (b.textContent === currentGameTarget.word) b.classList.add('correct');
+        });
+
+        if (isOfficialMode()) {
+          const hintBox = document.getElementById('gameHintBox');
+          hintBox.textContent = `❌ Sin correcciones: al primer error se detiene la participación. Correcta: ${wrongTarget}`;
+          hintBox.style.display = 'block';
+        }
+
+        sendAnalytics({
+          evento: "Listening Challenge",
+          puntaje: gameScore + " pts",
+          detalles: "Incorrecta: " + wrongTarget + " (Eligió: " + selectedWord + ")"
+        });
+      }
+
+      document.getElementById('gameScore').textContent = gameScore;
+      document.getElementById('gameStreak').textContent = gameStreak;
+      document.getElementById('gameHighScore').textContent = gameHighScore;
+    }
+
+    function showToastApplause() {
+      const toast = document.getElementById('toastApplause');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 1500);
+    }
+
+    // MODAL CONTROL
+    function openModal(id) {
+      document.getElementById(id).classList.add('active');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+
+    // INITIALIZATION
+    window.addEventListener('DOMContentLoaded', () => {
+      initStreak();
+      renderWordsGrid();
+    });
+  
+    // GOOGLE SHEETS INTEGRATION & STUDENT AUTH SYSTEM
+    const GOOGLE_SHEET_WEBHOOK_URL = ""; // Desconectado en Modo Demo // Pega aquí la URL de tu Google Apps Script desplegado
+
+    const STUDENT_PINS = {
+      "1°A - Alumno 01": "101",
+      "1°A - Alumno 02": "102",
+      "1°A - Alumno 03": "103",
+      "1°A - Alumno 04": "104",
+      "1°A - Alumno 05": "105",
+      "1°A - Alumno 06": "106",
+      "1°A - Alumno 07": "107",
+      "1°A - Alumno 08": "108",
+      "1°A - Alumno 09": "109",
+      "1°A - Alumno 10": "110",
+      "1°B - Alumno 01": "201",
+      "1°B - Alumno 02": "202",
+      "1°B - Alumno 03": "203",
+      "1°B - Alumno 04": "204",
+      "1°B - Alumno 05": "205",
+      "1°B - Alumno 06": "206",
+      "1°B - Alumno 07": "207",
+      "1°B - Alumno 08": "208",
+      "1°B - Alumno 09": "209",
+      "1°B - Alumno 10": "210"
+    };
+
+    // URNA & SORTEO DE CLASE
+    let urnRemainingIndices = [];
+    let currentUrnWord = null;
+    let urnWordVisible = false;
+
+    function getUrnBasePool() {
+      return (currentLevelFilter === 0) ? WORDS : WORDS.filter(w => w.level === currentLevelFilter);
+    }
+
+    function updateUrnPoolStatus() {
+      const base = getUrnBasePool();
+      if (urnRemainingIndices.length === 0) {
+        urnRemainingIndices = base.map(w => w.num);
+      }
+      const el = document.getElementById('urnPoolStatus');
+      if (el) {
+        el.textContent = `Quedan ${urnRemainingIndices.length} de ${base.length} palabras disponibles en la urna.`;
+      }
+    }
+
+    function resetUrnPool() {
+      const base = getUrnBasePool();
+      urnRemainingIndices = base.map(w => w.num);
+      currentUrnWord = null;
+      urnWordVisible = false;
+      const box = document.getElementById('urnDrawnBox');
+      if (box) box.style.display = 'none';
+      updateUrnPoolStatus();
+    }
+
+    function drawWordFromUrn() {
+      const base = getUrnBasePool();
+      if (base.length === 0) return;
+      const validSet = new Set(base.map(w => w.num));
+      urnRemainingIndices = urnRemainingIndices.filter(n => validSet.has(n));
+      if (urnRemainingIndices.length === 0) {
+        urnRemainingIndices = base.map(w => w.num);
+      }
+      const randIdx = Math.floor(Math.random() * urnRemainingIndices.length);
+      const drawnNum = urnRemainingIndices.splice(randIdx, 1)[0];
+      currentUrnWord = WORDS.find(w => w.num === drawnNum);
+      urnWordVisible = false;
+
+      document.getElementById('urnDrawnBox').style.display = 'block';
+      document.getElementById('urnWordNumber').textContent = `#${currentUrnWord.num}`;
+      const lvlNames = { 1: '🟢 Nivel 1: Básico', 2: '🟡 Nivel 2: Intermedio', 3: '🔴 Nivel 3: Avanzado' };
+      document.getElementById('urnWordLevel').textContent = lvlNames[currentUrnWord.level] || '';
+      document.getElementById('urnWordDisplay').textContent = '••••••';
+      document.getElementById('urnWordAlerts').innerHTML = '';
+      document.getElementById('btnToggleUrnWord').textContent = '👁️ Ver Palabra';
+      const clueBox = document.getElementById('urnClueBox');
+      clueBox.style.display = 'none';
+      clueBox.textContent = '';
+
+      updateUrnPoolStatus();
+      speakWord(currentUrnWord.word);
+    }
+
+    function speakUrnWord() {
+      if (currentUrnWord) speakWord(currentUrnWord.word);
+    }
+
+    function showUrnHint(type) {
+      if (!currentUrnWord) return;
+      const clueBox = document.getElementById('urnClueBox');
+      if (type === 'def') {
+        clueBox.textContent = `💡 Definition (${currentUrnWord.pos}): ${currentUrnWord.def}`;
+        speakText(currentUrnWord.def, 0.9);
+      } else {
+        clueBox.textContent = `📝 Sentence: "${currentUrnWord.sentence}"`;
+        speakText(currentUrnWord.sentence, 0.9);
+      }
+      clueBox.style.display = 'block';
+    }
+
+    function toggleUrnWordVisibility() {
+      if (!currentUrnWord) return;
+      urnWordVisible = !urnWordVisible;
+      document.getElementById('urnWordDisplay').textContent = urnWordVisible ? currentUrnWord.word : '••••••';
+      document.getElementById('urnWordAlerts').innerHTML = urnWordVisible ? getWordRuleAlertsHtml(currentUrnWord) : '';
+      document.getElementById('btnToggleUrnWord').textContent = urnWordVisible ? '🙈 Ocultar Palabra' : '👁️ Ver Palabra';
+    }
+
+    function drawTurnOrder() {
+      const grp = document.getElementById('urnGroupSelect').value;
+      let list = Object.keys(STUDENT_PINS);
+      if (grp === '1A') list = list.filter(n => n.startsWith('1°A'));
+      else if (grp === '1B') list = list.filter(n => n.startsWith('1°B'));
+      for (let i = list.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [list[i], list[j]] = [list[j], list[i]];
+      }
+      const container = document.getElementById('urnOrderResult');
+      container.innerHTML = list.map((name, idx) =>
+        `<div style="background:#0f172a; border:1px solid #334155; border-radius:8px; padding:8px 10px; display:flex; align-items:center; gap:8px;">
+          <span style="background:#2563eb; color:#fff; font-weight:800; padding:2px 7px; border-radius:6px;">${idx + 1}</span>
+          <span style="font-weight:600;">${name}</span>
+        </div>`
+      ).join('');
+    }
+
+    const ACCESS_GATE_HASH = "8c337a664cb6129c3d33ff67fbf6aa2476fcacc6ba5ba419f3723ac245d7db2c";
+    const ACCESS_GATE_STORAGE_KEY = "sb_access_gate_v19";
+
+    function sha256Fallback(ascii) {
+      function rightRotate(value, amount) { return (value >>> amount) | (value << (32 - amount)); }
+      const maxWord = Math.pow(2, 32);
+      const lengthProperty = "length";
+      let i, j, result = "";
+      const words = [], asciiBitLength = ascii[lengthProperty] * 8;
+      let hash = sha256Fallback.h = sha256Fallback.h || [];
+      let k = sha256Fallback.k = sha256Fallback.k || [];
+      let primeCounter = k[lengthProperty];
+      const isComposite = {};
+      for (let candidate = 2; primeCounter < 64; candidate++) {
+        if (!isComposite[candidate]) {
+          for (i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+          hash[primeCounter] = (Math.pow(candidate, 0.5) * maxWord) | 0;
+          k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+        }
+      }
+      ascii += "\x80";
+      while (ascii[lengthProperty] % 64 - 56) ascii += "\x00";
+      for (i = 0; i < ascii[lengthProperty]; i++) {
+        j = ascii.charCodeAt(i);
+        if (j >> 8) return "";
+        words[i >> 2] |= j << ((3 - i) % 4) * 8;
+      }
+      words[words[lengthProperty]] = (asciiBitLength / maxWord) | 0;
+      words[words[lengthProperty]] = asciiBitLength;
+      for (j = 0; j < words[lengthProperty];) {
+        const w = words.slice(j, j += 16);
+        const oldHash = hash;
+        hash = hash.slice(0, 8);
+        for (i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const a = hash[0], e = hash[4];
+          const temp1 = hash[7]
+            + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+            + ((e & hash[5]) ^ ((~e) & hash[6]))
+            + k[i]
+            + (w[i] = (i < 16) ? w[i] : (
+              w[i - 16]
+              + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+              + w[i - 7]
+              + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+            ) | 0);
+          const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+            + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+          hash = [(temp1 + temp2) | 0].concat(hash);
+          hash[4] = (hash[4] + temp1) | 0;
+        }
+        for (i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+      }
+      for (i = 0; i < 8; i++) {
+        for (j = 3; j + 1; j--) {
+          const b = (hash[i] >> (j * 8)) & 255;
+          result += ((b < 16) ? 0 : "") + b.toString(16);
+        }
+      }
+      return result;
+    }
+
+    async function computeSha256(text) {
+      if (window.crypto && window.crypto.subtle) {
+        try {
+          const data = new TextEncoder().encode(text);
+          const hashBuf = await window.crypto.subtle.digest("SHA-256", data);
+          return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, "0")).join("");
+        } catch (e) {}
+      }
+      return sha256Fallback(unescape(encodeURIComponent(text)));
+    }
+
+    function toggleGatePasswordVisibility() {
+      const input = document.getElementById("gatePasswordInput");
+      if (!input) return;
+      input.type = input.type === "password" ? "text" : "password";
+    }
+
+    const DEMO_GATE_KEY = "sb_demo_unlocked_2027";
+
+    function isAccessGateUnlocked() {
+      return localStorage.getItem(DEMO_GATE_KEY) === "1";
+    }
+
+    function unlockAccessGateUI() {
+      const gate = document.getElementById("appAccessGate");
+      if (gate) gate.style.display = "none";
+    }
+
+    function enterFreeDemo() {
+      localStorage.setItem(DEMO_GATE_KEY, "1");
+      unlockAccessGateUI();
+      const nameEl = document.getElementById("currentStudentName");
+      if (nameEl) nameEl.textContent = "Modo Demo";
+    }
+
+    function initStudentAuth() {
+      const nameEl = document.getElementById("currentStudentName");
+      if (nameEl) nameEl.textContent = "Modo Demo";
+      if (isAccessGateUnlocked()) {
+        unlockAccessGateUI();
+      }
+    }
+
+    function sendAnalytics(data) {
+      return; // Desconectado en Modo Demo
+      if (!GOOGLE_SHEET_WEBHOOK_URL || GOOGLE_SHEET_WEBHOOK_URL.trim() === "") return;
+      const studentName = localStorage.getItem('sb_student_name') || 'Desconocido';
+      const grupo = studentName.startsWith('1°A') ? '1°A' : (studentName.startsWith('1°B') ? '1°B' : 'Invitado');
+      const payload = {
+        fecha: new Date().toLocaleString('es-MX'),
+        grupo: grupo,
+        alumno: studentName,
+        nip: localStorage.getItem('sb_student_nip') || 'N/A',
+        evento: data.evento || 'Práctica',
+        puntaje: data.puntaje || 'N/A',
+        racha: localStorage.getItem('sb_streak_count') || '1',
+        detalles: data.detalles || ''
+      };
+
+      try {
+        fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          cache: 'no-cache',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) {
+        console.log('Analytics send error:', e);
+      }
+    }
+
+    // Call initStudentAuth on window load
+    window.addEventListener('DOMContentLoaded', () => {
+      initStudentAuth();
+    });
+
+</script>
+
+  <!-- MODAL IDENTIFICACIÓN DE ALUMNO -->
+  <div class="modal-overlay" id="modalStudentAuth">
+    <div class="modal-card" style="max-width: 420px; text-align: center;">
+      <button class="modal-close" id="studentAuthCloseBtn" onclick="closeModal('modalStudentAuth')" style="display:none;">✕</button>
+      <div style="font-size:40px; margin-bottom:8px;">🎓</div>
+      <h2 style="font-size:20px; font-weight:800; color:#60a5fa; margin-bottom:6px;">Ingreso de Alumnos</h2>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:16px;">Selecciona tu nombre e ingresa tu NIP de 3 dígitos para registrar tus avances y puntos de racha.</p>
+      
+      <div style="text-align:left; margin-bottom:12px;">
+        <label style="font-size:12px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">Nombre del Alumno:</label>
+        <select id="studentSelect" style="width:100%; padding:10px 12px; background:#0f172a; border:1px solid #334155; border-radius:8px; color:var(--text-main); font-size:14px;">
+          <option value="">-- Selecciona tu grupo y código --</option>
+          <optgroup label="Grupo 1° A (NIPs 101–110)">
+            <option value="1°A - Alumno 01">1°A - Alumno 01</option>
+            <option value="1°A - Alumno 02">1°A - Alumno 02</option>
+            <option value="1°A - Alumno 03">1°A - Alumno 03</option>
+            <option value="1°A - Alumno 04">1°A - Alumno 04</option>
+            <option value="1°A - Alumno 05">1°A - Alumno 05</option>
+            <option value="1°A - Alumno 06">1°A - Alumno 06</option>
+            <option value="1°A - Alumno 07">1°A - Alumno 07</option>
+            <option value="1°A - Alumno 08">1°A - Alumno 08</option>
+            <option value="1°A - Alumno 09">1°A - Alumno 09</option>
+            <option value="1°A - Alumno 10">1°A - Alumno 10</option>
+          </optgroup>
+          <optgroup label="Grupo 1° B (NIPs 201–210)">
+            <option value="1°B - Alumno 01">1°B - Alumno 01</option>
+            <option value="1°B - Alumno 02">1°B - Alumno 02</option>
+            <option value="1°B - Alumno 03">1°B - Alumno 03</option>
+            <option value="1°B - Alumno 04">1°B - Alumno 04</option>
+            <option value="1°B - Alumno 05">1°B - Alumno 05</option>
+            <option value="1°B - Alumno 06">1°B - Alumno 06</option>
+            <option value="1°B - Alumno 07">1°B - Alumno 07</option>
+            <option value="1°B - Alumno 08">1°B - Alumno 08</option>
+            <option value="1°B - Alumno 09">1°B - Alumno 09</option>
+            <option value="1°B - Alumno 10">1°B - Alumno 10</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <div style="text-align:left; margin-bottom:16px;">
+        <label style="font-size:12px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">NIP de Acceso (3 dígitos):</label>
+        <input type="password" id="studentPin" placeholder="Ej. 101" maxlength="4" style="width:100%; padding:10px 12px; background:#0f172a; border:1px solid #334155; border-radius:8px; color:var(--text-main); font-size:14px; text-align:center; letter-spacing:4px;">
+      </div>
+
+      <div id="authError" style="color:var(--accent-red); font-size:12px; margin-bottom:12px; display:none;">NIP incorrecto. Intenta de nuevo.</div>
+
+      <button class="btn-primary" onclick="loginStudent()" style="width:100%; padding:12px; font-size:14px; font-weight:700; border-radius:8px; margin-bottom:8px;">🚀 Iniciar Práctica</button>
+
+    </div>
+  </div>
+
+
+  <!-- MODAL ACERCA DE / CRÉDITOS -->
+  <div class="modal-overlay" id="modalAbout">
+    <div class="modal-card" style="max-width: 480px; text-align: center;">
+      <button class="modal-close" onclick="closeModal('modalAbout')">✕</button>
+      <div style="font-size: 40px; margin-bottom: 8px;">🐝</div>
+      <h2 style="font-size: 20px; font-weight: 800; color: #60a5fa; margin-bottom: 4px;">Spelling Bee Trainer 2027</h2>
+      <div style="font-size: 12px; font-weight: 700; color: var(--accent-amber); margin-bottom: 12px;">Versión v2.0.0 (Edición Reglas Oficiales SEGEY)</div>
+      
+      <div style="background: #0f172a; padding: 14px; border-radius: 10px; border: 1px solid var(--card-border); text-align: left; margin-bottom: 14px; font-size: 12px; line-height: 1.6; color: #cbd5e1;">
+        <p style="margin-bottom: 8px;"><strong>👨‍🏫 Diseñador & Arquitecto:</strong> Lic. Jose Luis Sanchez</p>
+        <p style="margin-bottom: 8px;"><strong>📍 Ubicación:</strong> Chacsinkín, Yucatán, México</p>
+        <p style="margin-bottom: 8px;"><strong>🎓 Cédula Profesional:</strong> No. 15885511</p>
+        <p style="margin-bottom: 8px;"><strong>🎯 Propósito Pedagógico:</strong> Herramienta interactiva adaptativa para la preparación intensiva de alumnos de 1.° de secundaria rumbo al Concurso Estatal de Spelling Bee 2027.</p>
+        <p style="margin-bottom: 0;"><strong>⚖️ Derechos de Autor:</strong> © 2026-2027 Lic. Jose Luis Sanchez. Todos los derechos reservados. Queda prohibida la reproducción no autorizada de la arquitectura de este software.</p>
+      </div>
+
+      <button class="btn-primary" onclick="closeModal('modalAbout')" style="width: 100%; padding: 10px; font-size: 13px; border-radius: 8px;">Entendido</button>
+    </div>
+  </div>
+</body>
+</html>
