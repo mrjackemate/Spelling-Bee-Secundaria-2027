@@ -717,6 +717,32 @@
       width: 100%;
     }
 
+
+    .fc-sim-steps {
+      display: flex;
+      gap: 6px;
+      width: 100%;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .fc-step-pill {
+      flex: 1;
+      min-width: 95px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #14162B;
+      border: 1px solid #323763;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+    .fc-step-pill.done {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: #34D399;
+      color: #34D399;
+    }
+
     .timer-badge {
       display: inline-flex;
       align-items: center;
@@ -1090,6 +1116,11 @@
           <div style="font-size:11px; color:var(--text-muted);">
             Formato SEP: <strong>Palabra → Deletreo letra por letra (cero "double") → Palabra</strong>
           </div>
+          <div class="fc-sim-steps" id="fcSimSteps">
+            <div class="fc-step-pill" id="fcStep1">1. Di la palabra</div>
+            <div class="fc-step-pill" id="fcStep2">2. Deletrea</div>
+            <div class="fc-step-pill" id="fcStep3">3. Repite la palabra</div>
+          </div>
           <div class="fc-sim-transcript" id="fcSimTranscript">Esperando tu voz...</div>
           <div class="clue-box" id="fcSimClueBox" style="display:none; width:100%; text-align:left; font-size:12px;"></div>
           <div class="fc-sim-feedback" id="fcSimFeedback"></div>
@@ -1101,7 +1132,8 @@
             <button class="btn-game-hint" id="fcSimEvalBtn" onclick="finishFcSimAttemptManually()" style="background:#2563eb; color:#fff;">⏹️ Evaluar ahora</button>
             <button class="btn-game-hint" onclick="stopFcSimulation()" style="background:#475569; color:#fff;">✖️ Salir</button>
           </div>
-          <div class="fc-sim-actions" id="fcSimFallbackActions" style="display:none;">
+          <div class="fc-sim-actions" id="fcSimFallbackActions" style="display:flex; align-items:center; opacity:0.85;">
+            <span style="font-size:11px; color:var(--text-muted);">¿Ruido ambiental?</span>
             <button class="btn-game-hint" onclick="handleFcSimManualResult(true)" style="background:#059669; color:#fff;">✅ Lo dije bien</button>
             <button class="btn-game-hint" onclick="handleFcSimManualResult(false)" style="background:#dc2626; color:#fff;">❌ Fallé</button>
           </div>
@@ -2052,6 +2084,42 @@
     let fcSimRepeatUsed = false;
     let fcSimStepTimeout = null;
     let fcSimSpeechFallbackTimeout = null;
+    let fcSimCommittedText = '';
+    let fcSimMicShouldRun = false;
+    let fcSimMicPausedByAudio = false;
+    let fcSimMicRestartTimeout = null;
+
+    function speakTextWithCallback(text, rate, onDone) {
+      let called = false;
+      const safeDone = () => {
+        if (!called) {
+          called = true;
+          clearTimeout(fcSimSpeechFallbackTimeout);
+          if (onDone) onDone();
+        }
+      };
+      if (!('speechSynthesis' in window)) {
+        fcSimSpeechFallbackTimeout = setTimeout(safeDone, 600);
+        return;
+      }
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+      }
+      loadVoices();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      utterance.rate = rate || 0.9;
+      utterance.pitch = 1.0;
+      utterance.volume = 1.0;
+      if (usVoiceSelected) utterance.voice = usVoiceSelected;
+      utterance.onend = safeDone;
+      utterance.onerror = safeDone;
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+      }
+      window.speechSynthesis.speak(utterance);
+      fcSimSpeechFallbackTimeout = setTimeout(safeDone, 6500);
+    }
 
     function speakWordWithCallback(word, onDone) {
       clearTimeout(fcSimSpeechFallbackTimeout);
@@ -2138,27 +2206,28 @@
       fcSimActive = true;
       fcSimAttempt = 1;
       fcSimRound = 1;
-      if (modeEl) modeEl.disabled = true;
-      document.getElementById('btnStartFcSim').style.display = 'none';
+      document.getElementById('btnStartFcSim').textContent = '⏹️ Detener Simulador';
+      document.getElementById('btnStartFcSim').onclick = stopFcSimulation;
       document.getElementById('fcSimPanel').classList.add('active');
-      document.querySelector('.card-controls').style.opacity = '0.4';
-      document.querySelector('.card-controls').style.pointerEvents = 'none';
+      if (modeEl) modeEl.disabled = true;
       runFcSimAttempt();
     }
 
     function stopFcSimulation() {
       fcSimActive = false;
-      stopCurrentWordAudio();
+      fcSimMicShouldRun = false;
+      fcSimMicPausedByAudio = false;
       clearTimeout(fcSimStepTimeout);
       clearTimeout(fcSimSpeechFallbackTimeout);
+      clearTimeout(fcSimMicRestartTimeout);
       stopFcSimTimer();
       stopFcSimMic();
+      stopCurrentWordAudio();
       const modeEl = document.getElementById('fcSimModeSelect');
       if (modeEl) modeEl.disabled = false;
-      document.getElementById('btnStartFcSim').style.display = 'inline-flex';
+      document.getElementById('btnStartFcSim').textContent = '🏆 Simular Concurso (Empezar)';
+      document.getElementById('btnStartFcSim').onclick = startFcSimulation;
       document.getElementById('fcSimPanel').classList.remove('active');
-      document.querySelector('.card-controls').style.opacity = '1';
-      document.querySelector('.card-controls').style.pointerEvents = 'auto';
       renderFlashcard();
     }
 
@@ -2170,6 +2239,7 @@
     }
 
     function stopFcSimMic() {
+      clearTimeout(fcSimMicRestartTimeout);
       const dot = document.getElementById('fcSimMicDot');
       if (dot) dot.classList.remove('listening');
       if (fcSimRecognition) {
@@ -2183,6 +2253,15 @@
       }
     }
 
+    function updateFcSimStepsUI(step1Done, step2Done, step3Done) {
+      const s1 = document.getElementById('fcStep1');
+      const s2 = document.getElementById('fcStep2');
+      const s3 = document.getElementById('fcStep3');
+      if (s1) s1.classList.toggle('done', !!step1Done);
+      if (s2) s2.classList.toggle('done', !!step2Done);
+      if (s3) s3.classList.toggle('done', !!step3Done);
+    }
+
     function runFcSimAttempt() {
       if (!fcSimActive || fcDeck.length === 0) return;
       fcSimAttemptResolved = false;
@@ -2190,13 +2269,18 @@
       fcSimDefUsed = false;
       fcSimSenUsed = false;
       fcSimRestartUsed = false;
+      fcSimCommittedText = '';
       fcSimTranscriptText = '';
+      fcSimMicShouldRun = false;
+      fcSimMicPausedByAudio = false;
       clearTimeout(fcSimStepTimeout);
       clearTimeout(fcSimSpeechFallbackTimeout);
+      clearTimeout(fcSimMicRestartTimeout);
       stopFcSimTimer();
       stopFcSimMic();
 
       renderFlashcard(); // hides word & alerts
+      updateFcSimStepsUI(false, false, false);
 
       const w = fcDeck[currentFcIndex];
       const badge = document.getElementById('fcSimAttemptBadge');
@@ -2251,9 +2335,25 @@
         speakWordWithCallback(w.word, () => {
           if (!fcSimActive || fcSimAttemptResolved) return;
           startFcSimTimer();
+          fcSimMicShouldRun = true;
           startFcSimMic();
         });
       }, 450);
+    }
+
+    function pauseMicDuringAudio(audioStarterFn) {
+      fcSimMicPausedByAudio = true;
+      stopFcSimMic();
+      document.getElementById('fcSimStatusText').textContent = '🔊 Reproduciendo audio... (micrófono en pausa)';
+      audioStarterFn(() => {
+        fcSimMicPausedByAudio = false;
+        if (!fcSimActive || fcSimAttemptResolved) return;
+        fcSimStepTimeout = setTimeout(() => {
+          if (fcSimActive && !fcSimAttemptResolved && fcSimMicShouldRun && !fcSimMicPausedByAudio) {
+            startFcSimMic();
+          }
+        }, 350);
+      });
     }
 
     function repeatFcSimWord() {
@@ -2265,7 +2365,7 @@
         repBtn.textContent = '🔁 Repetir usado (0/1)';
       }
       const w = fcDeck[currentFcIndex];
-      speakWord(w.word);
+      pauseMicDuringAudio((done) => speakWordWithCallback(w.word, done));
     }
 
     function playFcSimHint(type) {
@@ -2278,14 +2378,14 @@
         const btn = document.getElementById('fcSimDefBtn');
         if (btn) { btn.disabled = true; btn.textContent = '💡 Definición usada (0/1)'; }
         if (clueBox) { clueBox.textContent = `💡 Definition (${w.pos}): ${w.def}`; clueBox.style.display = 'block'; }
-        speakText(w.def, 0.9);
+        pauseMicDuringAudio((done) => speakTextWithCallback(w.def, 0.9, done));
       } else if (type === 'sentence') {
         if (fcSimSenUsed) return;
         fcSimSenUsed = true;
         const btn = document.getElementById('fcSimSenBtn');
         if (btn) { btn.disabled = true; btn.textContent = '📝 Oración usada (0/1)'; }
         if (clueBox) { clueBox.textContent = `📝 Sentence: "${w.sentence}"`; clueBox.style.display = 'block'; }
-        speakText(w.sentence, 0.9);
+        pauseMicDuringAudio((done) => speakTextWithCallback(w.sentence, 0.9, done));
       }
     }
 
@@ -2294,10 +2394,18 @@
       fcSimRestartUsed = true;
       const btn = document.getElementById('fcSimRestartBtn');
       if (btn) { btn.disabled = true; btn.textContent = '🗣️ Reinicio usado (0/1)'; }
+      fcSimCommittedText = '';
       fcSimTranscriptText = '';
+      updateFcSimStepsUI(false, false, false);
       document.getElementById('fcSimTranscript').textContent = '🔄 Reiniciando turno ("May I start again?")...';
+      stopFcSimMic();
       stopFcSimTimer();
       startFcSimTimer();
+      fcSimMicRestartTimeout = setTimeout(() => {
+        if (fcSimActive && !fcSimAttemptResolved && fcSimMicShouldRun && !fcSimMicPausedByAudio) {
+          startFcSimMic();
+        }
+      }, 250);
     }
 
     function startFcSimTimer() {
@@ -2335,40 +2443,47 @@
         return;
       }
 
-      if (fallbackEl) fallbackEl.style.display = 'none';
+      if (fallbackEl) fallbackEl.style.display = 'flex';
       if (evalBtn) evalBtn.style.display = 'inline-block';
 
       try {
+        stopFcSimMic();
         fcSimRecognition = new SpeechRec();
         fcSimRecognition.lang = 'en-US';
         fcSimRecognition.continuous = true;
         fcSimRecognition.interimResults = true;
 
+        let currentSessionText = '';
+
         document.getElementById('fcSimMicDot').classList.add('listening');
         document.getElementById('fcSimStatusText').textContent = '🎙️ Grabando... Di la palabra, deletrea y repítela';
-        document.getElementById('fcSimTranscript').textContent = 'Escuchando...';
+        if (!fcSimTranscriptText) {
+          document.getElementById('fcSimTranscript').textContent = 'Escuchando...';
+        }
 
         fcSimRecognition.onresult = (event) => {
           let combined = '';
           for (let i = 0; i < event.results.length; i++) {
             combined += event.results[i][0].transcript + ' ';
           }
-          fcSimTranscriptText = combined.trim();
+          currentSessionText = combined.trim();
+          fcSimTranscriptText = [fcSimCommittedText, currentSessionText].filter(Boolean).join(' ').trim();
           document.getElementById('fcSimTranscript').textContent = '🗣️ "' + fcSimTranscriptText + '"';
+
+          const w = fcDeck[currentFcIndex];
+          const progress = analyzeSepProgress(fcSimTranscriptText, w.word);
+          updateFcSimStepsUI(progress.step1, progress.step2, progress.step3);
 
           // Auto-validate early if final result already matches full Say-Spell-Say
           const lastRes = event.results[event.results.length - 1];
-          if (lastRes && lastRes.isFinal) {
-            const w = fcDeck[currentFcIndex];
-            const check = validateSepSpelling(fcSimTranscriptText, w.word);
-            if (check.valid) {
-              evaluateFcSimAttempt(false);
-            }
+          if (lastRes && lastRes.isFinal && progress.valid) {
+            evaluateFcSimAttempt(false);
           }
         };
 
         fcSimRecognition.onerror = (ev) => {
           if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
+            fcSimMicShouldRun = false;
             document.getElementById('fcSimStatusText').textContent = '⚠️ Permiso de micrófono denegado';
             if (fallbackEl) fallbackEl.style.display = 'flex';
           }
@@ -2377,6 +2492,18 @@
         fcSimRecognition.onend = () => {
           const dot = document.getElementById('fcSimMicDot');
           if (dot) dot.classList.remove('listening');
+          if (currentSessionText) {
+            fcSimCommittedText = [fcSimCommittedText, currentSessionText].filter(Boolean).join(' ').trim();
+            fcSimTranscriptText = fcSimCommittedText;
+          }
+          if (fcSimActive && !fcSimAttemptResolved && fcSimMicShouldRun && !fcSimMicPausedByAudio) {
+            clearTimeout(fcSimMicRestartTimeout);
+            fcSimMicRestartTimeout = setTimeout(() => {
+              if (fcSimActive && !fcSimAttemptResolved && fcSimMicShouldRun && !fcSimMicPausedByAudio) {
+                startFcSimMic();
+              }
+            }, 180);
+          }
         };
 
         fcSimRecognition.start();
@@ -2394,14 +2521,38 @@
     function handleFcSimManualResult(isCorrect) {
       if (!fcSimActive || fcSimAttemptResolved) return;
       fcSimAttemptResolved = true;
+      fcSimMicShouldRun = false;
       stopFcSimTimer();
       stopFcSimMic();
       processFcSimOutcome(isCorrect, isCorrect ? 'Validación manual' : 'Marcada incorrecta manualmente');
     }
 
-    function validateSepSpelling(transcript, targetWord) {
+    function levenshteinDist(a, b) {
+      const m = a.length, n = b.length;
+      if (m === 0) return n;
+      if (n === 0) return m;
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+        }
+      }
+      return dp[m][n];
+    }
+
+    function isWordCloseEnough(spoken, targetNoPunct, strict) {
+      if (spoken === targetNoPunct) return true;
+      if (strict) return false;
+      const maxDist = targetNoPunct.length >= 6 ? 2 : 1;
+      return levenshteinDist(spoken, targetNoPunct) <= maxDist;
+    }
+
+    function analyzeSepProgress(transcript, targetWord) {
       if (!transcript || !transcript.trim()) {
-        return { valid: false, reason: 'No se detectó voz.' };
+        return { valid: false, step1: false, step2: false, step3: false, reason: 'No se detectó voz.' };
       }
 
       const raw = transcript.toLowerCase().replace(/[.,!?"]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -2412,15 +2563,15 @@
         if (tokensRaw[i] === 'double') {
           const next = tokensRaw[i + 1] || '';
           if (next !== 'u' && next !== 'you') {
-            return { valid: false, reason: 'Dijiste "double". En formato SEP debes decir cada letra por separado.' };
+            return { valid: false, step1: true, step2: false, step3: false, reason: 'Dijiste "double". En formato SEP debes decir cada letra por separado.' };
           }
         }
       }
 
       const cleanTarget = targetWord.toLowerCase().trim();
       const targetLettersOnly = cleanTarget.replace(/[^a-z]/g, '');
+      const targetNoPunct = cleanTarget.replace(/[-']/g, '');
 
-      // Tokenize and merge "double u" / "double you" -> "w", "capital letter" -> ""
       const normalizedStr = raw
         .replace(/\bdouble\s+(u|you)\b/g, 'w')
         .replace(/\bcapital\s+letter\b/g, '')
@@ -2431,45 +2582,31 @@
         .trim();
 
       const words = normalizedStr.split(' ').filter(Boolean);
-      if (words.length < 3) {
-        return { valid: false, reason: 'Formato incompleto. Di: Palabra → Letras → Palabra.' };
-      }
+      const firstWord = (words[0] || '').replace(/[-']/g, '');
+      const lastWord = (words[words.length - 1] || '').replace(/[-']/g, '');
 
-      // Check start and end word (Say - Spell - Say)
-      const targetNoPunct = cleanTarget.replace(/[-']/g, '');
-      const firstWord = words[0].replace(/[-']/g, '');
-      const lastWord = words[words.length - 1].replace(/[-']/g, '');
-
-      if (firstWord !== targetNoPunct) {
-        return { valid: false, reason: `Faltó decir la palabra "${targetWord}" al inicio.` };
-      }
-      if (lastWord !== targetNoPunct) {
-        return { valid: false, reason: `Faltó repetir la palabra "${targetWord}" al final.` };
-      }
-
-      // Map middle tokens to letters (handling common en-US ASR letter homophones)
       const letterMap = {
         'a': 'a', 'eh': 'a', 'hey': 'a',
         'b': 'b', 'be': 'b', 'bee': 'b',
         'c': 'c', 'see': 'c', 'sea': 'c',
         'd': 'd', 'dee': 'd',
-        'e': 'e',
+        'e': 'e', 'ee': 'e',
         'f': 'f', 'ef': 'f',
         'g': 'g', 'gee': 'g',
         'h': 'h', 'aitch': 'h',
-        'i': 'i', 'eye': 'i',
+        'i': 'i', 'eye': 'i', 'aye': 'i',
         'j': 'j', 'jay': 'j',
         'k': 'k', 'kay': 'k',
         'l': 'l', 'el': 'l',
         'm': 'm', 'em': 'm',
         'n': 'n', 'en': 'n',
-        'o': 'o', 'oh': 'o',
+        'o': 'o', 'oh': 'o', 'owe': 'o',
         'p': 'p', 'pee': 'p', 'pea': 'p',
         'q': 'q', 'cue': 'q', 'queue': 'q',
         'r': 'r', 'are': 'r',
         's': 's', 'es': 's',
         't': 't', 'tea': 't', 'tee': 't',
-        'u': 'u', 'you': 'u',
+        'u': 'u', 'you': 'u', 'ewe': 'u',
         'v': 'v', 'vee': 'v',
         'w': 'w',
         'x': 'x', 'ex': 'x',
@@ -2477,26 +2614,46 @@
         'z': 'z', 'zee': 'z', 'zed': 'z'
       };
 
+      const step1Exact = isWordCloseEnough(firstWord, targetNoPunct, false);
+      if (words.length < 3) {
+        return { valid: false, step1: step1Exact, step2: false, step3: false, reason: 'Formato incompleto. Di: Palabra → Letras → Palabra.' };
+      }
+
       const middleTokens = words.slice(1, -1);
       let spelled = '';
       for (const tk of middleTokens) {
         if (letterMap[tk]) {
           spelled += letterMap[tk];
-        } else if (/^[a-z]+$/.test(tk) && tk.length <= 4) {
-          // Sometimes ASR joins 2-3 letters like "bo" or "ok"
+        } else if (/^[a-z]+$/.test(tk)) {
           spelled += tk;
         }
       }
 
-      if (spelled === targetLettersOnly) {
-        return { valid: true, reason: '¡Secuencia SEP perfecta!' };
+      const spellingExact = spelled === targetLettersOnly;
+      const step2Done = spellingExact || (spelled.length >= Math.min(2, targetLettersOnly.length) && targetLettersOnly.startsWith(spelled));
+      const step3Done = words.length >= 3 && isWordCloseEnough(lastWord, targetNoPunct, !spellingExact);
+
+      if (!step1Exact) {
+        return { valid: false, step1: false, step2: step2Done, step3: step3Done, reason: `Faltó decir la palabra "${targetWord}" al inicio.` };
       }
-      return { valid: false, reason: `Deletreo reconocido: "${spelled.toUpperCase() || '?'}" (esperado: ${targetLettersOnly.toUpperCase()}).` };
+      if (!spellingExact) {
+        return { valid: false, step1: true, step2: false, step3: step3Done, reason: `Deletreo reconocido: "${spelled.toUpperCase() || '?'}" (esperado: ${targetLettersOnly.toUpperCase()}).` };
+      }
+      if (!step3Done) {
+        return { valid: false, step1: true, step2: true, step3: false, reason: `Faltó repetir la palabra "${targetWord}" al final.` };
+      }
+
+      return { valid: true, step1: true, step2: true, step3: true, reason: '¡Secuencia SEP perfecta!' };
+    }
+
+    function validateSepSpelling(transcript, targetWord) {
+      return analyzeSepProgress(transcript, targetWord);
     }
 
     function evaluateFcSimAttempt(isTimeout) {
       if (!fcSimActive || fcSimAttemptResolved) return;
       fcSimAttemptResolved = true;
+      fcSimMicShouldRun = false;
       stopFcSimTimer();
       stopFcSimMic();
 
