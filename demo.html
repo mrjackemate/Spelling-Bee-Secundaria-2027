@@ -1033,8 +1033,9 @@
 
   <!-- MAIN -->
   <main>
-    <div style="background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.4); border-radius: 10px; padding: 9px 14px; margin-bottom: 14px; font-size: 12.5px; color: #fde68a; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+    <div style="background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.4); border-radius: 10px; padding: 9px 14px; margin-bottom: 14px; font-size: 12.5px; color: #fde68a; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
       <span>🔒 <strong>Modo Demo:</strong> 15 de 250 palabras oficiales desbloqueadas • Activa el acceso completo con el <strong>Lic. José Luis Sánchez</strong>.</span>
+      <button onclick="openModal('modalPackages')" style="background: linear-gradient(135deg, #f59e0b, #d97706); color: #0f172a; border: none; padding: 7px 14px; border-radius: 8px; font-weight: 800; font-size: 12px; cursor: pointer; white-space: nowrap; box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);">⭐ Ver Paquetes y Activar</button>
     </div>
     <!-- NAV TABS -->
     <div class="tabs-nav">
@@ -3209,5 +3210,77 @@
       <button class="btn-primary" onclick="closeModal('modalAbout')" style="width: 100%; padding: 10px; font-size: 13px; border-radius: 8px;">Entendido</button>
     </div>
   </div>
+
+  <!-- MODAL PAQUETES Y WHATSAPP -->
+  <div class="modal-overlay" id="modalPackages">
+    <div class="modal-card" style="max-width: 560px; text-align: left; max-height: 90vh; overflow-y: auto;">
+      <button class="modal-close" onclick="closeModal('modalPackages')">✕</button>
+      <div style="text-align: center; margin-bottom: 12px;">
+        <div style="font-size: 34px; margin-bottom: 4px;">🐝⭐</div>
+        <h2 style="font-size: 20px; font-weight: 800; color: #fbbf24; margin: 0 0 4px;">Activa el Acceso Completo (250 Palabras)</h2>
+        <p style="font-size: 12.5px; color: var(--text-muted); margin: 0;">Pago único por toda la temporada del concurso 2027 • Sin mensualidades</p>
+      </div>
+
+      <!-- Aviso de ahorro para padres / escuelas -->
+      <div style="background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.35); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: 11.5px; line-height: 1.45; color: #dbeafe;">
+        💡 <strong>¿Quieres ahorrar?</strong> Comparte esta demo con tu maestro o Sociedad de Padres: con la <strong>Licencia Escolar ($1,000 / 20 alumnos)</strong> el acceso baja a $50–$100 por alumno. ¿No quieres esperar? Activa tu <strong>Plan Campeón hoy en $150</strong> y empieza a entrenar de inmediato.
+      </div>
+
+      <div style="display: grid; gap: 10px; margin-bottom: 14px;">
+        <!-- Paquete 1 -->
+        <div style="background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 8px;">
+            <strong style="color: #93c5fd; font-size: 14px;">🎧 Pase Individual — Audio-Guía</strong>
+            <span style="background: rgba(59, 130, 246, 0.15); color: #60a5fa; font-weight: 800; font-size: 13px; padding: 3px 9px; border-radius: 20px; white-space: nowrap;">$100 MXN</span>
+          </div>
+          <p style="font-size: 12px; color: #cbd5e1; margin: 0 0 8px; line-height: 1.45;">Acceso para 1 alumno a las <strong>250 palabras oficiales</strong> con pronunciación en voz humana, deletreo letra por letra y alertas de reglas SEGEY.</p>
+          <button onclick="openWhatsAppPackage('Pase Individual Audio-Guía ($100 MXN)')" style="width: 100%; background: #16a34a; color: #ffffff; border: none; padding: 8px 12px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer;">💬 Solicitar Audio-Guía por WhatsApp</button>
+        </div>
+
+        <!-- Paquete 2 (Recomendado) -->
+        <div style="background: rgba(245, 158, 11, 0.08); border: 1.5px solid #f59e0b; border-radius: 10px; padding: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 8px;">
+            <strong style="color: #fbbf24; font-size: 14px;">🏆 Pase Individual — Plan Campeón (Recomendado)</strong>
+            <span style="background: #f59e0b; color: #0f172a; font-weight: 800; font-size: 13px; padding: 3px 9px; border-radius: 20px; white-space: nowrap;">$150 MXN</span>
+          </div>
+          <p style="font-size: 12px; color: #fef3c7; margin: 0 0 8px; line-height: 1.45;"><strong>Todo incluido para 1 alumno:</strong> 250 audios oficiales + Flashcards + Simulador Oral con cronómetro + <em>Listening Challenge</em> + registro de rachas.</p>
+          <button onclick="openWhatsAppPackage('Pase Individual Plan Campeón ($150 MXN)')" style="width: 100%; background: #22c55e; color: #052e16; border: none; padding: 9px 12px; border-radius: 8px; font-weight: 800; font-size: 12.5px; cursor: pointer;">💬 Activar Plan Campeón por WhatsApp</button>
+        </div>
+
+        <!-- Paquete 3 -->
+        <div style="background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 8px;">
+            <strong style="color: #93c5fd; font-size: 14px;">🏫 Paquete Docente (Por Salón)</strong>
+            <span style="background: rgba(59, 130, 246, 0.15); color: #60a5fa; font-weight: 800; font-size: 12.5px; padding: 3px 9px; border-radius: 20px; white-space: nowrap;">$400 / $700 MXN</span>
+          </div>
+          <p style="font-size: 12px; color: #cbd5e1; margin: 0 0 8px; line-height: 1.45;"><strong>1 salón (5 alumnos + 1 docente): $400</strong> • <strong>2 salones (10 alumnos + docentes): $700.</strong> Incluye todas las herramientas, proyección de Urna en clase y códigos con NIP individual.</p>
+          <button onclick="openWhatsAppPackage('Paquete Docente por Salón ($400 / $700 MXN)')" style="width: 100%; background: #16a34a; color: #ffffff; border: none; padding: 8px 12px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer;">💬 Consultar Paquete Docente por WhatsApp</button>
+        </div>
+
+        <!-- Paquete 4 -->
+        <div style="background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 8px;">
+            <strong style="color: #93c5fd; font-size: 14px;">🎓 Licencia Escolar (Hasta 20 Alumnos + Docentes)</strong>
+            <span style="background: rgba(59, 130, 246, 0.15); color: #60a5fa; font-weight: 800; font-size: 13px; padding: 3px 9px; border-radius: 20px; white-space: nowrap;">$1,000 MXN</span>
+          </div>
+          <p style="font-size: 12px; color: #cbd5e1; margin: 0 0 8px; line-height: 1.45;">Enlace dedicado para todo el plantel con <strong>20 códigos anónimos + acceso docente</strong> ($50/alumno) y tablero privado. Ideal para autofinanciar traslados o material del certamen.</p>
+          <button onclick="openWhatsAppPackage('Licencia Escolar ($1,000 MXN - 20 alumnos)')" style="width: 100%; background: #16a34a; color: #ffffff; border: none; padding: 8px 12px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer;">💬 Solicitar Licencia Escolar por WhatsApp</button>
+        </div>
+      </div>
+
+      <button class="btn-ctrl" onclick="closeModal('modalPackages')" style="width: 100%; padding: 9px; font-size: 12.5px; border-radius: 8px;">Seguir probando la Demo</button>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "5219971270514";
+
+    function openWhatsAppPackage(packageName) {
+      const text = `Hola Prof. José Luis, probé la demo de Spelling Bee Trainer 2027 y me interesa activar el *${packageName}*. ¿Me podría indicar los pasos para obtener mi acceso?`;
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+  </script>
 </body>
+
 </html>
