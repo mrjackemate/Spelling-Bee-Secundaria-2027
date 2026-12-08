@@ -31,21 +31,22 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #0f172a;
-      --card-bg: #1e293b;
-      --card-border: #334155;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --primary: #3b82f6;
-      --primary-hover: #2563eb;
-      --accent-green: #10b981;
-      --accent-amber: #f59e0b;
-      --accent-red: #ef4444;
-      --accent-purple: #8b5cf6;
-      --font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --bg-dark: #14162B;
+      --card-bg: #1D203E;
+      --card-elevated: #262A4F;
+      --card-border: #323763;
+      --text-main: #E2E8F0;
+      --text-muted: #A0A8C8;
+      --primary: #6C7BFF;
+      --primary-hover: #5665EB;
+      --accent-green: #34D399;
+      --accent-amber: #FBBF24;
+      --accent-red: #CF6679;
+      --accent-purple: #A78BFA;
+      --font-family: 'Sora', system-ui, -apple-system, sans-serif;
     }
 
     * {
@@ -63,11 +64,13 @@
       display: flex;
       flex-direction: column;
       padding-bottom: 30px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
 
     /* HEADER */
     header {
-      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      background: linear-gradient(135deg, #1D203E 0%, #14162B 100%);
       border-bottom: 1px solid var(--card-border);
       padding: 16px 20px;
       position: sticky;
@@ -106,7 +109,7 @@
     h1 {
       font-size: 20px;
       font-weight: 800;
-      background: linear-gradient(90deg, #60a5fa, #f59e0b);
+      background: linear-gradient(90deg, #A5B4FC, #FBBF24);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       line-height: 1.2;
@@ -139,7 +142,7 @@
     }
 
     .btn-header {
-      background: #334155;
+      background: #323763;
       color: var(--text-main);
       border: 1px solid #475569;
       padding: 6px 12px;
@@ -259,7 +262,7 @@
     }
 
     .pill.active {
-      background: #334155;
+      background: #323763;
       color: var(--text-main);
       border-color: #64748b;
     }
@@ -344,7 +347,7 @@
 
     .btn-audio {
       flex: 1;
-      background: #334155;
+      background: #323763;
       border: none;
       color: var(--text-main);
       padding: 8px;
@@ -386,7 +389,7 @@
 
     .clue-box {
       display: none;
-      background: #0f172a;
+      background: #14162B;
       padding: 8px 10px;
       border-radius: 8px;
       font-size: 12px;
@@ -440,13 +443,13 @@
       align-items: center;
       text-align: center;
       border: 2px solid var(--card-border);
-      background: linear-gradient(145deg, #1e293b, #0f172a);
+      background: linear-gradient(145deg, #1D203E, #14162B);
       box-shadow: 0 10px 30px rgba(0,0,0,0.5);
     }
 
     .card-face.back {
       transform: rotateY(180deg);
-      background: linear-gradient(145deg, #0f172a, #1e293b);
+      background: linear-gradient(145deg, #14162B, #1D203E);
       border-color: var(--primary);
     }
 
@@ -454,7 +457,7 @@
       font-size: 36px;
       font-weight: 800;
       letter-spacing: 2px;
-      color: #60a5fa;
+      color: #8E9BFF;
       margin-top: auto;
       margin-bottom: auto;
     }
@@ -507,7 +510,7 @@
     .score-board {
       display: flex;
       justify-content: space-around;
-      background: #0f172a;
+      background: #14162B;
       padding: 12px;
       border-radius: 12px;
       border: 1px solid var(--card-border);
@@ -647,7 +650,7 @@
       padding: 4px 10px;
       border-radius: 999px;
       background: rgba(59, 130, 246, 0.2);
-      color: #60a5fa;
+      color: #8E9BFF;
       border: 1px solid rgba(59, 130, 246, 0.4);
     }
     .fc-sim-mic-status {
@@ -665,14 +668,14 @@
       background: #64748b;
     }
     .mic-dot.listening {
-      background: #ef4444;
+      background: #CF6679;
       box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.3);
       animation: pulseTimer 0.8s infinite alternate;
     }
     .fc-sim-transcript {
       width: 100%;
       min-height: 44px;
-      background: #0f172a;
+      background: #14162B;
       border: 1px solid var(--card-border);
       border-radius: 10px;
       padding: 10px 12px;
@@ -703,7 +706,7 @@
     .fc-sim-feedback.err {
       display: block;
       background: rgba(239, 68, 68, 0.2);
-      border: 1px solid #ef4444;
+      border: 1px solid #CF6679;
       color: #f87171;
     }
     .fc-sim-actions {
@@ -794,7 +797,7 @@
     }
 
     .btn-game-hint {
-      background: #334155;
+      background: #323763;
       border: none;
       color: var(--text-muted);
       padding: 6px 10px;
@@ -811,7 +814,7 @@
     }
 
     .btn-option {
-      background: #0f172a;
+      background: #14162B;
       border: 2px solid var(--card-border);
       color: var(--text-main);
       padding: 16px;
@@ -859,7 +862,7 @@
     .modal-close {
       position: absolute;
       top: 16px; right: 16px;
-      background: #334155;
+      background: #323763;
       border: none;
       color: var(--text-main);
       width: 32px; height: 32px;
@@ -883,7 +886,7 @@
       overflow: hidden;
       border: 3px solid var(--primary);
       box-shadow: 0 4px 14px rgba(59,130,246,0.4);
-      background: #334155;
+      background: #323763;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -924,7 +927,7 @@
       position: fixed;
       inset: 0;
       z-index: 99999;
-      background: radial-gradient(circle at top, #1e293b 0%, #0b1120 70%);
+      background: radial-gradient(circle at top, #1D203E 0%, #0b1120 70%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -957,10 +960,10 @@
     .gate-input-wrap input {
       width: 100%;
       padding: 12px 42px 12px 14px;
-      background: #0f172a;
-      border: 1px solid #334155;
+      background: #14162B;
+      border: 1px solid #323763;
       border-radius: 10px;
-      color: #f8fafc;
+      color: #E2E8F0;
       font-size: 15px;
       text-align: center;
       letter-spacing: 2px;
@@ -968,7 +971,7 @@
     }
     .gate-input-wrap input:focus {
       outline: none;
-      border-color: #60a5fa;
+      border-color: #8E9BFF;
     }
     .gate-toggle-pw {
       position: absolute;
@@ -991,7 +994,7 @@
   <div id="appAccessGate">
     <div class="gate-card">
       <div style="font-size:44px; margin-bottom:6px;">🔒🐝</div>
-      <h2 style="font-size:20px; font-weight:800; color:#60a5fa; margin:0 0 4px;">¡Bienvenido a Spelling Bee Trainer 2027!</h2>
+      <h2 style="font-size:20px; font-weight:800; color:#8E9BFF; margin:0 0 4px;">¡Bienvenido a Spelling Bee Trainer 2027!</h2>
       <div style="font-size:12px; font-weight:700; color:#fbbf24; margin-bottom:4px;">Nivel Secundaria • Chacsinkín, Yucatán</div>
       <div class="gate-notice" style="text-align:left;">
         <p style="margin:0 0 8px;">
@@ -1023,7 +1026,7 @@
           </div>
         </div>
         <div class="header-widgets">
-          <div class="user-badge" id="userWidget" onclick="openModal('modalStudentAuth')" title="Haz clic para cambiar de alumno" style="background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.4); color: #60a5fa; padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; cursor: pointer;">
+          <div class="user-badge" id="userWidget" onclick="openModal('modalStudentAuth')" title="Haz clic para cambiar de alumno" style="background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.4); color: #8E9BFF; padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; cursor: pointer;">
             👤 <span id="currentStudentName">Seleccionar Alumno</span>
           </div>
           <div class="streak-badge" id="streakWidget" title="Días consecutivos practicando">
@@ -1069,7 +1072,7 @@
     <div id="tab-flashcards" class="tab-content">
       <div class="flashcard-container">
         <div class="fc-sim-bar" style="flex-wrap:wrap; gap:8px; justify-content:center;">
-          <select id="fcSimModeSelect" style="padding:10px 12px; border-radius:10px; background:#0f172a; color:var(--text-main); border:1px solid #334155; font-size:13px; font-weight:700;">
+          <select id="fcSimModeSelect" style="padding:10px 12px; border-radius:10px; background:#14162B; color:var(--text-main); border:1px solid #323763; font-size:13px; font-weight:700;">
             <option value="practice">🎯 Modo Práctica (2 oportunidades)</option>
             <option value="contest">🏆 Modo Concurso Real (Ronda 1 Práctica + Eliminación)</option>
           </select>
@@ -1193,10 +1196,10 @@
     <div id="tab-urn" class="tab-content">
       <div class="game-container" style="max-width:720px; margin:0 auto;">
         <div style="background:var(--card-bg); border:1px solid var(--card-border); border-radius:16px; padding:20px; margin-bottom:18px;">
-          <h3 style="font-size:17px; font-weight:800; color:#60a5fa; margin-bottom:6px;">🎲 Sorteo de Orden de Participación (20 Alumnos)</h3>
+          <h3 style="font-size:17px; font-weight:800; color:#8E9BFF; margin-bottom:6px;">🎲 Sorteo de Orden de Participación (20 Alumnos)</h3>
           <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">Define el orden al azar para tu ensayo grupal conforme a las reglas oficiales SEGEY.</p>
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-            <select id="urnGroupSelect" style="flex:1; min-width:160px; padding:10px 12px; background:#0f172a; border:1px solid #334155; border-radius:8px; color:var(--text-main); font-size:13px;">
+            <select id="urnGroupSelect" style="flex:1; min-width:160px; padding:10px 12px; background:#14162B; border:1px solid #323763; border-radius:8px; color:var(--text-main); font-size:13px;">
               <option value="ALL">Todos los inscritos (20 alumnos)</option>
               <option value="1A">Solo Grupo 1° A (10 alumnos)</option>
               <option value="1B">Solo Grupo 1° B (10 alumnos)</option>
@@ -1214,12 +1217,12 @@
             <button class="btn-ctrl" onclick="resetUrnPool()" style="padding:10px 14px;">🔄 Reiniciar Urna</button>
           </div>
 
-          <div id="urnDrawnBox" style="display:none; background:#0f172a; border:1px solid #334155; border-radius:14px; padding:18px; text-align:center;">
+          <div id="urnDrawnBox" style="display:none; background:#14162B; border:1px solid #323763; border-radius:14px; padding:18px; text-align:center;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
               <span id="urnWordNumber" style="font-size:14px; font-weight:800; color:#fbbf24; background:rgba(251,191,36,0.15); padding:4px 10px; border-radius:20px;">#1</span>
               <span id="urnWordLevel" style="font-size:12px; font-weight:700; color:var(--text-muted);">Nivel 1</span>
             </div>
-            <div id="urnWordDisplay" style="font-size:28px; font-weight:900; letter-spacing:2px; color:#f8fafc; margin:10px 0;">••••••</div>
+            <div id="urnWordDisplay" style="font-size:28px; font-weight:900; letter-spacing:2px; color:#E2E8F0; margin:10px 0;">••••••</div>
             <div id="urnWordAlerts" class="segey-alerts" style="justify-content:center; margin-bottom:10px;"></div>
             <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-bottom:12px;">
               <button class="btn-audio" onclick="speakUrnWord()">🔊 Pronunciar Palabra</button>
@@ -1240,7 +1243,7 @@
     </p>
     <p style="font-size: 11px; opacity: 0.8;">
       Chacsinkín, Yucatán • Todos los derechos reservados • 
-      <button style="background: none; border: none; color: #60a5fa; text-decoration: underline; cursor: pointer; font-size: 11px;" onclick="openModal('modalAbout')">Acerca de esta App</button>
+      <button style="background: none; border: none; color: #8E9BFF; text-decoration: underline; cursor: pointer; font-size: 11px;" onclick="openModal('modalAbout')">Acerca de esta App</button>
     </p>
   </footer>
 
@@ -1253,9 +1256,9 @@
         <div class="teacher-img-wrapper">
           <img src="foto_teacher.jpg" alt="Lic. Jose Luis Sanchez" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 24 24' fill='%2394a3b8'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
         </div>
-        <h2 style="font-size:20px; font-weight:800; color:#60a5fa;">Lic. Jose Luis Sanchez</h2>
+        <h2 style="font-size:20px; font-weight:800; color:#8E9BFF;">Lic. Jose Luis Sanchez</h2>
         <div style="font-size:13px; font-weight:700; color:var(--accent-amber);">Docente de Inglés en Chacsinkín, Yucatán</div>
-        <div style="font-size:12px; color:var(--text-muted); background:#0f172a; padding:6px 12px; border-radius:8px;">Cédula Profesional No. 15885511</div>
+        <div style="font-size:12px; color:var(--text-muted); background:#14162B; padding:6px 12px; border-radius:8px;">Cédula Profesional No. 15885511</div>
         <p style="font-size:13px; color:#cbd5e1; line-height:1.5; text-align:left; margin-top:8px;">
           Esta aplicación interactiva ha sido concebida e implementada para impulsar la preparación de nuestros alumnos de nivel secundaria con miras al <strong>Concurso Estatal de Spelling Bee 2027 (fechas sujetas a convocatoria oficial)</strong>. A través del uso de inteligencia de audio y práctica adaptativa, buscamos fortalecer el dominio etimológico, ortográfico y auditivo de nuestros estudiantes.
         </p>
@@ -1271,16 +1274,16 @@
         👨‍👩‍👧‍👦 Guía de Acompañamiento en Casa
       </h2>
       <div style="display:flex; flex-direction:column; gap:12px; font-size:13px; color:#cbd5e1; line-height:1.5;">
-        <div style="background:#0f172a; padding:10px; border-radius:10px; border-left:3px solid #34d399;">
+        <div style="background:#14162B; padding:10px; border-radius:10px; border-left:3px solid #34d399;">
           <strong>1. Práctica Diaria Constante (10-15 min):</strong> Mantener encendida la racha diaria 🔥 practicando un nivel por día.
         </div>
-        <div style="background:#0f172a; padding:10px; border-radius:10px; border-left:3px solid #38bdf8;">
+        <div style="background:#14162B; padding:10px; border-radius:10px; border-left:3px solid #38bdf8;">
           <strong>2. La Técnica "Say - Spell - Say":</strong> Pida a su hijo(a) que pronuncie la palabra completa, la deletree pausadamente en inglés y la vuelva a repetir.
         </div>
-        <div style="background:#0f172a; padding:10px; border-radius:10px; border-left:3px solid #fbbf24;">
+        <div style="background:#14162B; padding:10px; border-radius:10px; border-left:3px solid #fbbf24;">
           <strong>3. Repaso con Flashcards:</strong> Utilicen la sección de Tarjetas Giratorias para poner a prueba la memoria y revisar las oraciones de ejemplo.
         </div>
-        <div style="background:#0f172a; padding:10px; border-radius:10px; border-left:3px solid #f87171;">
+        <div style="background:#14162B; padding:10px; border-radius:10px; border-left:3px solid #f87171;">
           <strong>4. Simulación del Concurso (Listening Challenge):</strong> Permita que resuelvan el minijuego de escucha para desarrollar rapidez y seguridad auditiva.
         </div>
       </div>
@@ -4878,7 +4881,7 @@
       }
       const container = document.getElementById('urnOrderResult');
       container.innerHTML = list.map((name, idx) =>
-        `<div style="background:#0f172a; border:1px solid #334155; border-radius:8px; padding:8px 10px; display:flex; align-items:center; gap:8px;">
+        `<div style="background:#14162B; border:1px solid #323763; border-radius:8px; padding:8px 10px; display:flex; align-items:center; gap:8px;">
           <span style="background:#2563eb; color:#fff; font-weight:800; padding:2px 7px; border-radius:6px;">${idx + 1}</span>
           <span style="font-weight:600;">${name}</span>
         </div>`
@@ -5088,12 +5091,12 @@
     <div class="modal-card" style="max-width: 420px; text-align: center;">
       <button class="modal-close" id="studentAuthCloseBtn" onclick="closeModal('modalStudentAuth')" style="display:none;">✕</button>
       <div style="font-size:40px; margin-bottom:8px;">🎓</div>
-      <h2 style="font-size:20px; font-weight:800; color:#60a5fa; margin-bottom:6px;">Ingreso de Alumnos</h2>
+      <h2 style="font-size:20px; font-weight:800; color:#8E9BFF; margin-bottom:6px;">Ingreso de Alumnos</h2>
       <p style="font-size:13px; color:var(--text-muted); margin-bottom:16px;">Selecciona tu nombre e ingresa tu NIP de 3 dígitos para registrar tus avances y puntos de racha.</p>
       
       <div style="text-align:left; margin-bottom:12px;">
         <label style="font-size:12px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">Nombre del Alumno:</label>
-        <select id="studentSelect" style="width:100%; padding:10px 12px; background:#0f172a; border:1px solid #334155; border-radius:8px; color:var(--text-main); font-size:14px;">
+        <select id="studentSelect" style="width:100%; padding:10px 12px; background:#14162B; border:1px solid #323763; border-radius:8px; color:var(--text-main); font-size:14px;">
           <option value="">-- Selecciona tu grupo y código --</option>
           <optgroup label="Grupo 1° A (NIPs 101–110)">
             <option value="1°A - Alumno 01">1°A - Alumno 01</option>
@@ -5124,7 +5127,7 @@
 
       <div style="text-align:left; margin-bottom:16px;">
         <label style="font-size:12px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">NIP de Acceso (3 dígitos):</label>
-        <input type="password" id="studentPin" placeholder="Ej. 101" maxlength="4" style="width:100%; padding:10px 12px; background:#0f172a; border:1px solid #334155; border-radius:8px; color:var(--text-main); font-size:14px; text-align:center; letter-spacing:4px;">
+        <input type="password" id="studentPin" placeholder="Ej. 101" maxlength="4" style="width:100%; padding:10px 12px; background:#14162B; border:1px solid #323763; border-radius:8px; color:var(--text-main); font-size:14px; text-align:center; letter-spacing:4px;">
       </div>
 
       <div id="authError" style="color:var(--accent-red); font-size:12px; margin-bottom:12px; display:none;">NIP incorrecto. Intenta de nuevo.</div>
@@ -5140,10 +5143,10 @@
     <div class="modal-card" style="max-width: 480px; text-align: center;">
       <button class="modal-close" onclick="closeModal('modalAbout')">✕</button>
       <div style="font-size: 40px; margin-bottom: 8px;">🐝</div>
-      <h2 style="font-size: 20px; font-weight: 800; color: #60a5fa; margin-bottom: 4px;">Spelling Bee Trainer 2027</h2>
+      <h2 style="font-size: 20px; font-weight: 800; color: #8E9BFF; margin-bottom: 4px;">Spelling Bee Trainer 2027</h2>
       <div style="font-size: 12px; font-weight: 700; color: var(--accent-amber); margin-bottom: 12px;">Versión v2.0.0 (Edición Reglas Oficiales SEGEY)</div>
       
-      <div style="background: #0f172a; padding: 14px; border-radius: 10px; border: 1px solid var(--card-border); text-align: left; margin-bottom: 14px; font-size: 12px; line-height: 1.6; color: #cbd5e1;">
+      <div style="background: #14162B; padding: 14px; border-radius: 10px; border: 1px solid var(--card-border); text-align: left; margin-bottom: 14px; font-size: 12px; line-height: 1.6; color: #cbd5e1;">
         <p style="margin-bottom: 8px;"><strong>👨‍🏫 Diseñador & Arquitecto:</strong> Lic. Jose Luis Sanchez</p>
         <p style="margin-bottom: 8px;"><strong>📍 Ubicación:</strong> Chacsinkín, Yucatán, México</p>
         <p style="margin-bottom: 8px;"><strong>🎓 Cédula Profesional:</strong> No. 15885511</p>
