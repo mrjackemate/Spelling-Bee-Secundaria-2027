@@ -31,7 +31,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-dark: #14162B;
@@ -46,7 +46,7 @@
       --accent-amber: #FBBF24;
       --accent-red: #CF6679;
       --accent-purple: #A78BFA;
-      --font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+      --font-family: 'Sora', system-ui, -apple-system, sans-serif;
     }
 
     * {
@@ -1027,13 +1027,6 @@
           <div class="streak-badge" id="streakWidget" title="Días consecutivos practicando">
             🔥 <span id="streakCount">1</span> Días
           </div>
-          <select id="fontPreviewSelect" onchange="changePreviewFont(this.value)" title="Probar tipografía" style="background: rgba(108, 123, 255, 0.14); border: 1px solid rgba(108, 123, 255, 0.35); color: #E2E8F0; padding: 6px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; outline: none;">
-            <option value="'Outfit', system-ui, sans-serif" selected>Aa: Outfit</option>
-            <option value="'Sora', system-ui, sans-serif">Aa: Sora</option>
-            <option value="'Space Grotesk', system-ui, sans-serif">Aa: Space Grotesk</option>
-            <option value="'Lexend', system-ui, sans-serif">Aa: Lexend</option>
-            <option value="'Plus Jakarta Sans', system-ui, sans-serif">Aa: Plus Jakarta</option>
-          </select>
           <button class="btn-header" onclick="openModal('modalParents')">👨‍👩‍👧‍👦 Padres</button>
           <button class="btn-header" onclick="openModal('modalTeacher')">👨‍🏫 Jose Luis Sanchez</button>
         </div>
@@ -3290,11 +3283,7 @@
       const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
       window.open(url, '_blank', 'noopener,noreferrer');
     }
-  
-    function changePreviewFont(fontValue) {
-      document.documentElement.style.setProperty('--font-family', fontValue);
-    }
-</script>
+  </script>
 </body>
 
 </html>
