@@ -4,89 +4,82 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="narrative">
-  <meta name="design-style" content="neon_noir">
-  <title>Spelling Bee Trainer 2027 · Nivel Secundaria · Chacsinkín, Yucatán</title>
+  <meta name="design-style" content="aurora">
+  <title>Spelling Bee Trainer 2027 · Nivel Secundaria</title>
+  <link rel="icon" type="image/png" href="icon_bee.png">
+  <link rel="apple-touch-icon" href="icon_bee.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: dark;
 
-      /* Paleta Índigo Juvenil — Modo Oscuro Estricto */
-      --background: #080a16;
-      --surface-container-low: #0e1124;
-      --surface-container: #141833;
-      --surface-container-high: #1c2247;
+      /* Paleta Índigo Juvenil (Modo Oscuro ergonómico sin negro ni blanco puros) */
+      --background: #0b0f1d;
+      --surface-container-low: #11172b;
+      --surface-container: #161e38;
+      --surface-container-high: #1f294a;
+      --surface-well: #080c18;
 
-      /* Texto */
-      --on-surface: #eef0ff;
-      --on-surface-variant: #a6aed0;
+      /* Texto de alta legibilidad sin efecto de halación */
+      --on-surface: #e6eaf8;
+      --on-surface-variant: #a6b2d6;
 
       /* Líneas y bordes */
-      --outline: #4a5382;
-      --outline-variant: #252b4d;
+      --outline: #3d4b78;
+      --outline-variant: #232d4f;
 
-      /* Acentos Índigo Juvenil */
+      /* Acentos Índigo Juvenil + Señales educativas */
       --primary: #818cf8;
-      --primary-vivid: #6366f1;
-      --primary-deep: #4f46e5;
-      --on-primary: #ffffff;
-      --primary-container: #2e2a72;
+      --on-primary: #0b0f1d;
+      --primary-container: #283069;
       --on-primary-container: #e0e7ff;
       --secondary: #38bdf8;
-      --on-secondary: #061826;
-      --tertiary: #fbbf24;
-      --on-tertiary: #1f1400;
+      --on-secondary: #071420;
+      --tertiary: #f5c451;
+      --on-tertiary: #1c1302;
 
       /* Semánticos */
       --positive: #34d399;
-      --on-positive: #042116;
-      --warning: #fbbf24;
+      --on-positive: #051c14;
+      --warning: #f5c451;
       --error: #f87171;
-      --on-error: #260606;
-      --focus: #818cf8;
+      --on-error: #1d0707;
 
-      /* Series de datos / visuales */
+      /* Degradado del título principal y acentos suaves */
+      --grad-start: #e0e7ff;
+      --grad-mid: #818cf8;
+      --grad-end: #38bdf8;
+      --hero-glow-indigo: color-mix(in srgb, var(--primary) 14%, transparent);
+      --hero-glow-cyan: color-mix(in srgb, var(--secondary) 10%, transparent);
+      --panel-gradient: linear-gradient(180deg, #192240 0%, #121930 100%);
+      --featured-gradient: linear-gradient(180deg, #212a57 0%, #151c38 100%);
+      --primary-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --secondary-tint: color-mix(in srgb, var(--secondary) 13%, transparent);
+      --tertiary-tint: color-mix(in srgb, var(--tertiary) 14%, transparent);
+      --positive-tint: color-mix(in srgb, var(--positive) 13%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+      --backdrop-scrim: color-mix(in srgb, var(--background) 82%, transparent);
+
+      /* Datos / series */
       --data-1: #818cf8;
       --data-2: #38bdf8;
-      --data-3: #fbbf24;
+      --data-3: #f5c451;
       --data-4: #34d399;
-      --data-context: #4a5382;
+      --data-context: #475580;
 
-      /* Tipografía */
+      /* Tipografía Sora + soporte tabular Space Mono */
       --font-headline: 'Sora', sans-serif;
-      --font-body: 'Inter', sans-serif;
+      --font-body: 'Sora', sans-serif;
       --font-label: 'Space Mono', monospace;
 
-      --display-size: clamp(2.15rem, 1.35rem + 3.4vw, 3.85rem);
-      --headline-size: clamp(1.55rem, 1.15rem + 1.6vw, 2.35rem);
-      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
-      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.08rem);
-      --label-size: 0.78rem;
-
-      /* Radios y efectos */
-      --rounded-sm: 0.375rem;
-      --rounded: 0.625rem;
-      --rounded-lg: 1rem;
-      --rounded-full: 9999px;
-
-      --hairline: 1px solid var(--outline-variant);
-      --border-indigo: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
-      --border-indigo-lit: 1px solid color-mix(in srgb, var(--primary) 70%, transparent);
-      --border-cyan: 1px solid color-mix(in srgb, var(--secondary) 38%, transparent);
-      --border-gold: 1px solid color-mix(in srgb, var(--tertiary) 55%, transparent);
-      --border-positive: 1px solid color-mix(in srgb, var(--positive) 45%, transparent);
-
-      --glow-primary: 0 0 24px color-mix(in srgb, var(--primary-vivid) 35%, transparent);
-      --glow-cyan: 0 0 20px color-mix(in srgb, var(--secondary) 28%, transparent);
-      --glow-gold: 0 0 28px color-mix(in srgb, var(--tertiary) 22%, transparent);
-      --inset-indigo: inset 0 0 18px color-mix(in srgb, var(--primary-vivid) 10%, transparent);
-
-      --title-gradient: linear-gradient(125deg, var(--on-primary-container) 0%, var(--primary) 48%, var(--secondary) 100%);
-      --cta-gradient: linear-gradient(135deg, var(--primary-vivid) 0%, var(--primary-deep) 55%, var(--secondary) 130%);
-      --hero-ambient: radial-gradient(ellipse 70% 55% at 20% 0%, color-mix(in srgb, var(--primary-vivid) 18%, transparent), transparent 70%),
-                      radial-gradient(ellipse 55% 45% at 85% 15%, color-mix(in srgb, var(--secondary) 12%, transparent), transparent 70%);
+      /* Escala tipográfica (Narrative) */
+      --display-size: clamp(2.35rem, 1.45rem + 3.8vw, 4.1rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.45rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
 
       /* Espaciado (base 4pt) */
       --space-xs: 0.25rem;
@@ -96,6 +89,19 @@
       --space-xl: 2.5rem;
       --space-2xl: 4rem;
       --space-3xl: 5.5rem;
+
+      /* Forma */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-xl: 1.375rem;
+      --rounded-full: 9999px;
+
+      /* Efectos */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --focus: var(--primary);
+      --shadow-elevated: 0 20px 50px color-mix(in srgb, var(--surface-well) 70%, transparent);
+      --glow-primary: 0 0 28px color-mix(in srgb, var(--primary) 26%, transparent);
 
       /* Movimiento */
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -117,30 +123,18 @@
       font-size: var(--body-size);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
     }
-    html { scroll-behavior: smooth; }
     header { position: static !important; }
-
-    button, input, select, textarea {
+    img { max-width: 100%; display: block; }
+    button, input, textarea, select {
       font-family: inherit;
-      color: inherit;
-    }
-
-    a {
-      color: var(--secondary);
-      text-decoration: none;
+      font-size: inherit;
     }
 
     :focus-visible {
-      outline: 2px solid var(--focus);
+      outline: 2.5px solid var(--focus);
       outline-offset: 2px;
-    }
-
-    /* Fondo ambiental sutil */
-    .page-shell {
-      background-image: var(--hero-ambient);
-      background-repeat: no-repeat;
-      min-height: 100vh;
     }
 
     .container {
@@ -150,96 +144,96 @@
       padding: 0 var(--space-lg);
     }
 
-    /* Encabezado */
+    /* Header estático */
     .site-header {
       border-bottom: var(--hairline);
-      background-color: color-mix(in srgb, var(--surface-container-low) 85%, transparent);
+      background: color-mix(in srgb, var(--surface-container-low) 75%, var(--background));
     }
     .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: var(--space-md);
-      padding: var(--space-md) 0;
-      flex-wrap: wrap;
+      padding: var(--space-md) var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
     }
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: var(--space-md);
+      gap: var(--space-sm);
+      text-decoration: none;
       color: var(--on-surface);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      min-height: 44px;
     }
-    .brand-icon-wrap {
-      width: 48px;
-      height: 48px;
+    .brand-logo-wrap {
+      width: 38px;
+      height: 38px;
       border-radius: var(--rounded);
-      background: var(--surface-container);
-      border: var(--border-indigo);
+      background: var(--primary-tint);
+      border: var(--hairline-strong);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
       overflow: hidden;
-      box-shadow: var(--inset-indigo);
+      flex-shrink: 0;
     }
-    .brand-icon-img {
-      width: 36px;
-      height: 36px;
-      object-fit: contain;
-      display: block;
-    }
-    .brand-icon-fallback {
-      display: none;
+    .brand-logo-img {
       width: 30px;
       height: 30px;
+      object-fit: contain;
+    }
+    .brand-logo-fallback {
+      display: none;
+      align-items: center;
+      justify-content: center;
       color: var(--tertiary);
     }
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-    }
-    .brand-title {
-      font-family: var(--font-headline);
-      font-weight: 700;
-      font-size: 1.05rem;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-    }
-    .brand-sub {
-      font-family: var(--font-label);
-      font-size: 0.72rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--on-surface-variant);
-    }
 
-    .header-nav {
-      display: flex;
-      align-items: center;
-      gap: var(--space-lg);
-      flex-wrap: wrap;
-    }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: var(--space-md);
-      flex-wrap: wrap;
+      gap: var(--space-xs);
+      list-style: none;
+      margin: 0;
+      padding: 0;
     }
-    .nav-link {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--on-surface-variant);
-      padding: var(--space-sm) var(--space-xs);
-      transition: color var(--dur-short) var(--ease-out);
-      min-height: 44px;
+    .nav-links a {
       display: inline-flex;
       align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      border-radius: var(--rounded);
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
     }
-    .nav-link:hover {
+    .nav-links a:hover {
       color: var(--on-surface);
+      background-color: var(--surface-container);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .menu-toggle {
+      display: none;
+      min-width: 44px;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      cursor: pointer;
     }
 
     /* Botones */
@@ -249,727 +243,709 @@
       justify-content: center;
       gap: var(--space-sm);
       min-height: 44px;
-      padding: var(--space-sm) var(--space-lg);
+      padding: 0.65rem 1.25rem;
       border-radius: var(--rounded);
-      font-family: var(--font-headline);
       font-weight: 600;
       font-size: 0.95rem;
+      text-decoration: none;
       cursor: pointer;
       border: 1px solid transparent;
       transition: transform var(--dur-micro) var(--ease-out),
-                  box-shadow var(--dur-short) var(--ease-out),
                   background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
                   border-color var(--dur-short) var(--ease-out);
     }
     .btn:active { transform: translateY(1px); }
 
     .btn-primary {
-      background-image: var(--cta-gradient);
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
       color: var(--on-primary);
-      border-color: color-mix(in srgb, var(--primary) 60%, transparent);
       box-shadow: var(--glow-primary);
     }
     .btn-primary:hover {
-      box-shadow: 0 0 32px color-mix(in srgb, var(--primary-vivid) 55%, transparent);
-      border-color: var(--primary);
+      filter: brightness(1.06);
+      box-shadow: 0 0 32px color-mix(in srgb, var(--primary) 42%, transparent);
     }
 
     .btn-secondary {
-      background-color: var(--surface-container);
+      background: var(--surface-container);
       color: var(--on-surface);
-      border: var(--border-indigo);
+      border: var(--hairline-strong);
     }
     .btn-secondary:hover {
-      background-color: var(--surface-container-high);
+      background: var(--surface-container-high);
       border-color: var(--primary);
     }
 
-    .btn-wa {
-      background-color: var(--surface-container-high);
-      color: var(--positive);
-      border: var(--border-positive);
-      width: 100%;
+    .btn-tertiary {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
     }
-    .btn-wa:hover {
-      background-color: color-mix(in srgb, var(--positive) 14%, var(--surface-container-high));
-      border-color: var(--positive);
-      box-shadow: 0 0 20px color-mix(in srgb, var(--positive) 22%, transparent);
+    .btn-tertiary:hover {
+      filter: brightness(1.06);
     }
 
-    .btn-wa-featured {
-      background-color: var(--positive);
-      color: var(--on-positive);
-      border-color: var(--positive);
+    .btn-whatsapp {
       width: 100%;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      border: 1px solid color-mix(in srgb, var(--positive) 45%, transparent);
+    }
+    .btn-whatsapp:hover {
+      background: color-mix(in srgb, var(--positive) 18%, var(--surface-container-high));
+      border-color: var(--positive);
+    }
+    .btn-whatsapp-featured {
+      width: 100%;
+      background: var(--positive);
+      color: var(--on-positive);
       font-weight: 700;
     }
-    .btn-wa-featured:hover {
-      background-color: color-mix(in srgb, var(--positive) 88%, var(--on-primary));
-      box-shadow: 0 0 24px color-mix(in srgb, var(--positive) 38%, transparent);
+    .btn-whatsapp-featured:hover {
+      filter: brightness(1.08);
     }
 
-    .btn-sm {
+    .btn-ghost-sm {
+      background: transparent;
+      color: var(--on-surface-variant);
+      border: var(--hairline-strong);
       min-height: 44px;
       padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
       font-size: 0.875rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      cursor: pointer;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-ghost-sm:hover {
+      color: var(--on-surface);
+      border-color: var(--primary);
+      background: var(--primary-tint);
     }
 
-    /* Secciones */
+    /* Secciones y ritmo vertical */
     .section {
       padding: var(--space-2xl) 0;
+    }
+    .section-band {
+      background: var(--surface-container-low);
+      border-top: var(--hairline);
       border-bottom: var(--hairline);
     }
-    .section-tight {
-      padding: var(--space-xl) 0;
-    }
-
-    .kicker {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--secondary);
-      display: inline-block;
-      margin-bottom: var(--space-sm);
-    }
-
-    .section-head {
+    .section-header {
       max-width: 72ch;
       margin-bottom: var(--space-xl);
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin: 0 0 var(--space-sm) 0;
     }
     .section-title {
       font-family: var(--font-headline);
       font-size: var(--headline-size);
       font-weight: 700;
-      line-height: 1.14;
+      line-height: 1.15;
       letter-spacing: -0.025em;
-      margin: 0 0 var(--space-md) 0;
+      margin: 0 0 var(--space-sm) 0;
       color: var(--on-surface);
     }
-    .section-lede {
+    .section-lead {
       margin: 0;
       color: var(--on-surface-variant);
-      max-width: 65ch;
+      max-width: 64ch;
     }
 
     /* Hero */
     .hero {
-      padding: var(--space-2xl) 0 var(--space-xl);
-      border-bottom: var(--hairline);
+      position: relative;
+      padding: var(--space-2xl) 0 var(--space-2xl);
+      background:
+        radial-gradient(620px 360px at 14% 12%, var(--hero-glow-indigo), transparent 70%),
+        radial-gradient(520px 320px at 88% 18%, var(--hero-glow-cyan), transparent 72%);
     }
     .hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
       gap: var(--space-xl);
-      align-items: start;
+      align-items: center;
     }
+    .hero-grid * { min-width: 0; }
+
     .hero-title {
       font-family: var(--font-headline);
       font-size: var(--display-size);
       font-weight: 800;
-      line-height: 1.07;
+      line-height: 1.06;
       letter-spacing: -0.03em;
-      margin: 0 0 var(--space-lg) 0;
-      color: var(--primary);
-      background: var(--title-gradient);
+      margin: 0 0 var(--space-sm) 0;
+      background: linear-gradient(135deg, var(--grad-start) 0%, var(--grad-mid) 52%, var(--grad-end) 100%);
       -webkit-background-clip: text;
       background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+    .hero-subtitle {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-lg) 0;
+      letter-spacing: -0.01em;
     }
     .hero-copy {
-      font-size: var(--subhead-size);
-      line-height: 1.55;
       color: var(--on-surface-variant);
       max-width: 60ch;
       margin: 0 0 var(--space-xl) 0;
     }
-    .hero-actions {
+    .hero-cta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: var(--space-md);
       align-items: center;
-      margin-bottom: var(--space-xl);
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .hero-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .hero-fact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .hero-fact-item svg {
+      color: var(--positive);
+      flex-shrink: 0;
     }
 
-    .hero-trust-panel {
-      background: var(--surface-container);
-      border: var(--border-indigo);
-      box-shadow: var(--inset-indigo);
-      border-radius: var(--rounded-lg);
+    /* Panel visual del Hero */
+    .hero-panel {
+      background: var(--panel-gradient);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-xl);
       padding: var(--space-lg);
+      box-shadow: var(--shadow-elevated);
       display: grid;
       gap: var(--space-md);
     }
-    .trust-header {
+    .panel-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
       border-bottom: var(--hairline);
-      padding-bottom: var(--space-md);
     }
-    .trust-label {
+    .panel-tag {
       font-family: var(--font-label);
       font-size: var(--label-size);
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       color: var(--primary);
-      display: block;
-      margin-bottom: var(--space-xs);
+      background: var(--primary-tint);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
     }
-    .trust-author {
-      font-family: var(--font-headline);
-      font-weight: 700;
-      font-size: 1.1rem;
-      margin: 0;
+    .phase-track {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .phase-step {
+      background: var(--surface-well);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      text-align: center;
+    }
+    .phase-step-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      display: block;
+    }
+    .phase-step-name {
+      font-size: 0.8125rem;
+      font-weight: 600;
       color: var(--on-surface);
     }
-    .trust-meta {
-      font-family: var(--font-label);
-      font-size: 0.8rem;
-      color: var(--on-surface-variant);
-      margin: var(--space-xs) 0 0 0;
-    }
-    .trust-metrics {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-md);
-    }
-    .metric-cell {
-      background: var(--surface-container-low);
+    .protocol-box {
+      background: var(--surface-well);
       border: var(--hairline);
       border-radius: var(--rounded);
       padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
     }
-    .metric-val {
-      font-family: var(--font-headline);
-      font-weight: 700;
-      font-size: 1.25rem;
-      color: var(--on-surface);
-      display: block;
-      font-variant-numeric: tabular-nums;
-    }
-    .metric-val-accent { color: var(--secondary); }
-    .metric-cap {
-      font-size: 0.82rem;
-      color: var(--on-surface-variant);
-      display: block;
+    .protocol-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
       margin-top: var(--space-xs);
+    }
+    .protocol-pill {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      text-align: center;
+    }
+    .protocol-pill strong {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+    .protocol-pill span {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
     }
 
     /* Muestra interactiva de 5 palabras */
-    .sampler-shell {
-      background: var(--surface-container);
-      border: var(--border-indigo);
-      box-shadow: var(--inset-indigo);
-      border-radius: var(--rounded-lg);
+    .sample-shell {
+      background: var(--panel-gradient);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-xl);
       padding: var(--space-xl);
-      container-type: inline-size;
-    }
-    .word-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-      margin-bottom: var(--space-lg);
-      padding-bottom: var(--space-md);
-      border-bottom: var(--hairline);
-    }
-    .word-tab {
-      min-height: 44px;
-      padding: var(--space-sm) var(--space-md);
-      border-radius: var(--rounded);
-      background: var(--surface-container-low);
-      border: var(--hairline);
-      color: var(--on-surface-variant);
-      font-family: var(--font-label);
-      font-size: 0.85rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-sm);
-      transition: background-color var(--dur-short) var(--ease-out),
-                  border-color var(--dur-short) var(--ease-out),
-                  color var(--dur-short) var(--ease-out);
-    }
-    .word-tab:hover {
-      background: var(--surface-container-high);
-      color: var(--on-surface);
-      border-color: var(--outline);
-    }
-    .word-tab.is-active {
-      background: var(--primary-container);
-      border-color: var(--primary);
-      color: var(--on-primary-container);
-      box-shadow: var(--glow-primary);
-    }
-    .word-tab-done {
-      width: 8px;
-      height: 8px;
-      border-radius: var(--rounded-full);
-      background: var(--outline);
-      display: inline-block;
-    }
-    .word-tab.is-solved .word-tab-done {
-      background: var(--positive);
-    }
-
-    .sampler-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
       gap: var(--space-xl);
       align-items: start;
     }
-    .stage-card {
-      background: var(--surface-container-low);
+    .sample-shell * { min-width: 0; }
+
+    .word-list-menu {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .word-btn {
+      width: 100%;
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-well);
+      color: var(--on-surface);
       border: var(--hairline);
       border-radius: var(--rounded);
-      padding: var(--space-lg);
-    }
-    .stage-top {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: var(--space-md);
-      flex-wrap: wrap;
-      margin-bottom: var(--space-md);
+      justify-content: space-between;
+      gap: var(--space-sm);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
     }
-    .word-code {
+    .word-btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .word-btn.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .word-btn-main {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .word-btn-index {
       font-family: var(--font-label);
       font-size: var(--label-size);
       color: var(--secondary);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
     }
-    .toggle-hide-btn {
-      min-height: 44px;
-      padding: var(--space-xs) var(--space-md);
-      background: var(--surface-container);
-      border: var(--hairline);
-      border-radius: var(--rounded);
-      color: var(--on-surface-variant);
+    .word-btn-meta {
       font-family: var(--font-label);
-      font-size: 0.78rem;
-      cursor: pointer;
-    }
-    .toggle-hide-btn:hover {
-      border-color: var(--primary);
-      color: var(--on-surface);
-    }
-
-    .word-display {
-      font-family: var(--font-headline);
-      font-size: clamp(2rem, 1.5rem + 2vw, 2.85rem);
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      color: var(--on-surface);
-      margin: var(--space-sm) 0;
-      min-height: 3.4rem;
-    }
-    .word-display.is-masked {
-      letter-spacing: 0.18em;
-      color: var(--primary);
-    }
-    .word-meaning {
-      margin: 0 0 var(--space-sm) 0;
-      color: var(--on-surface);
-      font-weight: 500;
-    }
-    .word-example {
-      margin: 0 0 var(--space-lg) 0;
+      font-size: var(--label-size);
       color: var(--on-surface-variant);
-      font-size: 0.95rem;
-      font-style: italic;
+    }
+    .word-btn.is-active .word-btn-meta {
+      color: var(--on-primary-container);
     }
 
-    .letter-tiles {
+    .word-stage {
+      background: var(--surface-well);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .stage-top {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
       gap: var(--space-sm);
-      margin-bottom: var(--space-lg);
+    }
+    .stage-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .tag-chip {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      border: var(--hairline);
+    }
+    .tag-chip.is-capital {
+      background: var(--tertiary-tint);
+      color: var(--tertiary);
+      border-color: color-mix(in srgb, var(--tertiary) 40%, transparent);
+    }
+
+    .active-word-display {
+      text-align: center;
+      padding: var(--space-md) 0;
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+    }
+    .active-word-text {
+      font-family: var(--font-headline);
+      font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+      transition: filter var(--dur-short) var(--ease-out);
+    }
+    .active-word-text.is-hidden-word {
+      filter: blur(11px);
+      user-select: none;
+    }
+    .active-word-meaning {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    .letters-rack {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 46px;
     }
     .letter-tile {
-      min-width: 40px;
+      min-width: 38px;
       height: 44px;
       padding: 0 var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border: var(--hairline);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      border-radius: var(--rounded-sm);
-      background: var(--surface-container);
-      border: var(--hairline);
       font-family: var(--font-label);
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 1rem;
       color: var(--on-surface);
-      transition: transform var(--dur-micro) var(--ease-out),
-                  background-color var(--dur-micro) var(--ease-out),
-                  border-color var(--dur-micro) var(--ease-out);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .letter-tile.is-capital-cue {
+      font-size: 0.75rem;
+      color: var(--tertiary);
+      border-color: color-mix(in srgb, var(--tertiary) 40%, transparent);
+      background: var(--tertiary-tint);
     }
     .letter-tile.is-speaking {
-      background: var(--primary-container);
+      background: var(--primary);
+      color: var(--on-primary);
       border-color: var(--secondary);
-      color: var(--secondary);
       transform: translateY(-2px);
-      box-shadow: var(--glow-cyan);
-    }
-    .letter-tile.is-cap-tag {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--tertiary);
-      border-color: color-mix(in srgb, var(--tertiary) 45%, transparent);
     }
 
     .audio-controls {
       display: flex;
       flex-wrap: wrap;
       gap: var(--space-sm);
-      align-items: center;
     }
-    .audio-status {
-      margin: var(--space-md) 0 0 0;
+    .audio-status-bar {
       font-family: var(--font-label);
-      font-size: 0.78rem;
-      color: var(--on-surface-variant);
-      min-height: 1.3em;
-    }
-    .audio-status.is-active {
+      font-size: var(--label-size);
       color: var(--secondary);
-    }
-
-    /* Panel derecho de práctica */
-    .practice-panel {
-      display: grid;
-      gap: var(--space-md);
-    }
-    .rule-callout {
-      background: color-mix(in srgb, var(--tertiary) 8%, var(--surface-container-low));
-      border: var(--border-gold);
+      background: var(--secondary-tint);
+      border: 1px solid color-mix(in srgb, var(--secondary) 30%, transparent);
       border-radius: var(--rounded);
-      padding: var(--space-md);
-    }
-    .rule-callout-title {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--tertiary);
-      margin: 0 0 var(--space-xs) 0;
-    }
-    .rule-callout p {
-      margin: 0;
-      font-size: 0.92rem;
-      color: var(--on-surface);
-    }
-
-    .spell-form {
-      background: var(--surface-container-low);
-      border: var(--hairline);
-      border-radius: var(--rounded);
-      padding: var(--space-lg);
-    }
-    .field-label {
-      display: block;
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--on-surface-variant);
-      margin-bottom: var(--space-sm);
-    }
-    .input-row {
-      display: flex;
-      gap: var(--space-sm);
-      align-items: end;
-      flex-wrap: wrap;
-    }
-    .spell-input {
-      flex: 1 1 180px;
-      min-height: 44px;
       padding: var(--space-sm) var(--space-md);
-      background: var(--background);
-      border: 1px solid var(--outline);
-      border-radius: var(--rounded);
-      color: var(--on-surface);
-      font-family: var(--font-label);
-      font-size: 1rem;
-      letter-spacing: 0.06em;
-    }
-    .spell-input:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: var(--glow-primary);
-    }
-    .feedback-box {
-      margin-top: var(--space-md);
-      padding: var(--space-sm) var(--space-md);
-      border-radius: var(--rounded-sm);
-      font-size: 0.92rem;
-      display: none;
-    }
-    .feedback-box.is-ok {
-      display: block;
-      background: color-mix(in srgb, var(--positive) 12%, var(--surface-container));
-      border: var(--border-positive);
-      color: var(--positive);
-    }
-    .feedback-box.is-err {
-      display: block;
-      background: color-mix(in srgb, var(--error) 12%, var(--surface-container));
-      border: 1px solid color-mix(in srgb, var(--error) 45%, transparent);
-      color: var(--error);
-    }
-
-    .progress-bar-wrap {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: var(--space-md);
-      font-family: var(--font-label);
-      font-size: 0.8rem;
-      color: var(--on-surface-variant);
-    }
-    .progress-track {
-      flex: 1;
-      height: 8px;
-      background: var(--background);
-      border-radius: var(--rounded-full);
-      border: var(--hairline);
-      overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--cta-gradient);
-      transition: width var(--dur-short) var(--ease-out);
+      gap: var(--space-sm);
     }
 
-    /* Herramientas */
+    /* Práctica rápida dentro de la muestra */
+    .practice-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: end;
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .text-input:focus {
+      border-color: var(--primary);
+    }
+    .practice-feedback {
+      font-size: 0.875rem;
+      min-height: 1.4em;
+      margin: 0;
+    }
+    .practice-feedback.is-ok { color: var(--positive); }
+    .practice-feedback.is-err { color: var(--error); }
+
+    /* Grid de 5 herramientas */
     .tools-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
       gap: var(--space-lg);
     }
     .tool-card {
-      background: var(--surface-container);
+      background: var(--panel-gradient);
       border: var(--hairline);
       border-radius: var(--rounded-lg);
       padding: var(--space-lg);
-      display: flex;
-      flex-direction: column;
+      display: grid;
       gap: var(--space-sm);
-      transition: border-color var(--dur-short) var(--ease-out),
-                  transform var(--dur-short) var(--ease-out);
+      align-content: start;
     }
-    .tool-card:hover {
-      border-color: var(--primary);
-      transform: translateY(-2px);
-    }
-    .tool-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: var(--rounded);
-      background: var(--primary-container);
+    .tool-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
       color: var(--primary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: var(--space-xs);
+      background: var(--primary-tint);
+      width: fit-content;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--rounded);
     }
-    .tool-card-title {
-      font-family: var(--font-headline);
-      font-size: 1.12rem;
-      font-weight: 700;
+    .tool-card h3 {
       margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
       color: var(--on-surface);
     }
     .tool-card p {
       margin: 0;
+      font-size: 0.9375rem;
       color: var(--on-surface-variant);
-      font-size: 0.95rem;
     }
 
-    /* Paquetes 2027 */
+    /* Paquetes comerciales (5 planes, Plan Campeón destacado) */
     .pricing-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
       gap: var(--space-lg);
       align-items: stretch;
     }
-    .price-card {
-      background: var(--surface-container);
-      border: var(--hairline);
-      border-radius: var(--rounded-lg);
+    .plan-card {
+      background: var(--panel-gradient);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-xl);
       padding: var(--space-lg);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: var(--space-lg);
+      position: relative;
     }
-    .price-card.is-featured {
-      background: linear-gradient(180deg, var(--surface-container-high) 0%, var(--surface-container) 100%);
-      border: var(--border-gold);
-      box-shadow: var(--glow-gold);
+    .plan-card.is-featured {
+      background: var(--featured-gradient);
+      border: 1.5px solid var(--primary);
+      box-shadow: var(--glow-primary);
     }
-    .price-badge {
-      display: inline-block;
+    .plan-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      width: fit-content;
       font-family: var(--font-label);
-      font-size: 0.72rem;
+      font-size: var(--label-size);
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: var(--space-xs) var(--space-sm);
-      border-radius: var(--rounded-sm);
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary);
+      color: var(--on-tertiary);
       margin-bottom: var(--space-sm);
-      background: var(--surface-container-low);
-      color: var(--on-surface-variant);
-      border: var(--hairline);
     }
-    .price-card.is-featured .price-badge {
-      background: color-mix(in srgb, var(--tertiary) 18%, var(--surface-container));
-      color: var(--tertiary);
-      border: var(--border-gold);
-    }
-    .price-name {
-      font-family: var(--font-headline);
-      font-size: 1.25rem;
-      font-weight: 700;
+    .plan-name {
       margin: 0 0 var(--space-xs) 0;
-      color: var(--on-surface);
-    }
-    .price-amount {
-      font-family: var(--font-headline);
-      font-size: 2.1rem;
-      font-weight: 800;
-      color: var(--on-surface);
-      line-height: 1.1;
-      font-variant-numeric: tabular-nums;
-      margin: var(--space-sm) 0 var(--space-xs) 0;
-    }
-    .price-currency {
-      font-family: var(--font-label);
-      font-size: 0.85rem;
-      color: var(--secondary);
+      font-size: 1.2rem;
       font-weight: 700;
+      color: var(--on-surface);
     }
-    .price-term {
-      font-family: var(--font-label);
-      font-size: 0.78rem;
+    .plan-desc {
+      margin: 0 0 var(--space-md) 0;
+      font-size: 0.9rem;
       color: var(--on-surface-variant);
+    }
+    .plan-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+    .plan-price {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .plan-currency {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .plan-term {
+      font-size: 0.8125rem;
+      color: var(--secondary);
       margin: 0 0 var(--space-md) 0;
     }
-    .price-features {
+    .plan-features {
       list-style: none;
       margin: 0;
-      padding: 0;
+      padding: var(--space-md) 0 0 0;
+      border-top: var(--hairline);
       display: grid;
-      gap: var(--space-sm);
+      gap: var(--space-xs);
+      font-size: 0.875rem;
       color: var(--on-surface-variant);
-      font-size: 0.92rem;
     }
-    .price-features li {
+    .plan-features li {
       display: flex;
       align-items: flex-start;
-      gap: var(--space-sm);
+      gap: var(--space-xs);
     }
-    .check-icon {
+    .plan-features li svg {
       color: var(--positive);
       flex-shrink: 0;
       margin-top: 3px;
     }
-
-    /* Panel auxiliar de WhatsApp */
-    .wa-helper {
-      margin-top: var(--space-xl);
-      background: var(--surface-container-low);
-      border: var(--border-positive);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-lg);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-md);
+    .plan-footer {
+      display: grid;
+      gap: var(--space-xs);
     }
-    .wa-helper-copy {
-      max-width: 64ch;
-    }
-    .wa-helper-title {
-      font-family: var(--font-headline);
-      font-weight: 700;
-      font-size: 1.05rem;
-      margin: 0 0 var(--space-xs) 0;
-      color: var(--on-surface);
-    }
-    .wa-helper-desc {
-      margin: 0;
-      font-size: 0.92rem;
-      color: var(--on-surface-variant);
-    }
-    .wa-helper-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-      align-items: center;
-    }
-    .copy-feedback {
+    .plan-wa-note {
+      text-align: center;
       font-family: var(--font-label);
-      font-size: 0.78rem;
-      color: var(--positive);
-      min-height: 1.2em;
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
     }
 
-    /* Banda intermedia Demo */
-    .demo-banner {
-      margin-top: var(--space-xl);
-      background: linear-gradient(135deg, var(--primary-container) 0%, var(--surface-container) 100%);
-      border: var(--border-indigo-lit);
-      border-radius: var(--rounded-lg);
+    /* Sección del Autor */
+    .author-card {
+      background: var(--panel-gradient);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-xl);
       padding: var(--space-xl);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
       gap: var(--space-lg);
+      align-items: center;
     }
-    .demo-banner h3 {
-      font-family: var(--font-headline);
-      font-size: 1.35rem;
+    .author-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: var(--rounded-lg);
+      background: var(--primary-container);
+      border: 1px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: var(--on-primary-container);
+      letter-spacing: -0.02em;
+    }
+    .author-info h3 {
       margin: 0 0 var(--space-xs) 0;
+      font-size: 1.25rem;
+      font-weight: 700;
     }
-    .demo-banner p {
+    .author-role {
+      margin: 0 0 var(--space-sm) 0;
+      font-size: 0.9rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+    .author-bio {
       margin: 0;
       color: var(--on-surface-variant);
-      max-width: 58ch;
+      max-width: 62ch;
+      font-size: 0.95rem;
     }
 
-    /* FAQs y Políticas PROFECO desplegables */
+    /* Preguntas Frecuentes y PROFECO */
+    .faq-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .faq-layout * { min-width: 0; }
     .faq-list {
       display: grid;
-      gap: var(--space-md);
-      max-width: 880px;
+      gap: var(--space-sm);
     }
     .faq-item {
       background: var(--surface-container);
-      border: var(--hairline);
-      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-lg);
       overflow: hidden;
-      transition: border-color var(--dur-short) var(--ease-out);
-    }
-    .faq-item.is-open {
-      border-color: var(--primary);
     }
     .faq-trigger {
       width: 100%;
-      min-height: 52px;
-      background: transparent;
-      border: 0;
+      min-height: 56px;
       padding: var(--space-md) var(--space-lg);
+      background: transparent;
+      color: var(--on-surface);
+      border: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: var(--space-md);
       text-align: left;
-      cursor: pointer;
-      color: var(--on-surface);
-      font-family: var(--font-headline);
       font-weight: 600;
-      font-size: 1.02rem;
+      cursor: pointer;
     }
     .faq-trigger:hover {
       background: var(--surface-container-high);
@@ -986,90 +962,195 @@
       display: none;
       padding: 0 var(--space-lg) var(--space-lg);
       color: var(--on-surface-variant);
+      font-size: 0.9375rem;
       border-top: var(--hairline);
     }
     .faq-item.is-open .faq-panel {
       display: block;
-    }
-    .faq-panel p {
-      margin: var(--space-md) 0 0 0;
-      max-width: 68ch;
-    }
-    .profeco-pill {
-      display: inline-block;
-      font-family: var(--font-label);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--positive);
-      margin-top: var(--space-sm);
+      padding-top: var(--space-md);
     }
 
-    /* Pie de página */
-    .site-footer {
-      padding: var(--space-2xl) 0;
-      background: var(--surface-container-low);
-    }
-    .footer-grid {
+    .profeco-box {
+      background: var(--panel-gradient);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-lg);
       display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-      gap: var(--space-xl);
-      align-items: start;
+      gap: var(--space-md);
     }
-    .footer-title {
-      font-family: var(--font-headline);
-      font-weight: 700;
+    .profeco-box h3 {
+      margin: 0;
       font-size: 1.1rem;
-      margin: 0 0 var(--space-sm) 0;
       color: var(--on-surface);
     }
-    .footer-text {
-      margin: 0 0 var(--space-sm) 0;
+    .profeco-list {
+      margin: 0;
+      padding-left: 1.15rem;
       color: var(--on-surface-variant);
-      font-size: 0.92rem;
-      max-width: 60ch;
-    }
-    .footer-meta-box {
-      background: var(--surface-container);
-      border: var(--hairline);
-      border-radius: var(--rounded);
-      padding: var(--space-lg);
+      font-size: 0.9rem;
       display: grid;
       gap: var(--space-sm);
     }
-    .footer-meta-line {
-      font-family: var(--font-label);
-      font-size: 0.82rem;
-      color: var(--on-surface);
-      margin: 0;
-    }
-    .footer-sources {
-      margin-top: var(--space-xl);
-      padding-top: var(--space-md);
+
+    /* Footer ejecutivo minimalista */
+    .site-footer {
       border-top: var(--hairline);
-      font-size: 0.82rem;
+      background: var(--surface-well);
+      padding: var(--space-xl) 0;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .footer-copy {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+      max-width: 78ch;
+    }
+    .footer-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
       color: var(--on-surface-variant);
     }
 
-    /* Adaptación responsiva */
-    @container (max-width: 720px) {
-      .sampler-grid {
-        grid-template-columns: 1fr;
-      }
+    /* Modales (Credenciales & Asistente WhatsApp) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop-scrim);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-lg);
+      z-index: 1000;
+    }
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 540px;
+      background: var(--surface-container);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-elevated);
+      display: grid;
+      gap: var(--space-md);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+    }
+    .modal-top h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .modal-close {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      background: var(--surface-well);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close:hover {
+      border-color: var(--primary);
+    }
+    .cred-badge {
+      background: var(--primary-tint);
+      border: 1px solid color-mix(in srgb, var(--primary) 45%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .cred-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+    .cred-value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .wa-summary {
+      background: var(--surface-well);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .wa-copy-status {
+      font-size: 0.85rem;
+      color: var(--positive);
+      min-height: 1.2em;
+      margin: 0;
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 900px) {
       .hero-grid,
-      .footer-grid {
+      .sample-shell,
+      .faq-layout {
+        grid-template-columns: 1fr;
+      }
+      .author-card {
         grid-template-columns: 1fr;
       }
     }
 
     @media (max-width: 640px) {
-      .container { padding: 0 var(--space-md); }
-      .sampler-shell { padding: var(--space-md); }
-      .trust-metrics { grid-template-columns: 1fr; }
-      .header-nav { width: 100%; justify-content: space-between; }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        position: absolute;
+        left: var(--space-md);
+        right: var(--space-md);
+        top: 74px;
+        background: var(--surface-container);
+        border: var(--hairline-strong);
+        border-radius: var(--rounded-lg);
+        padding: var(--space-sm);
+        z-index: 50;
+      }
+      .nav-links.is-mobile-open {
+        display: flex;
+      }
+      .menu-toggle {
+        display: inline-flex;
+      }
+      .header-actions .btn-primary {
+        display: none;
+      }
+      .practice-row {
+        grid-template-columns: 1fr;
+      }
+      .phase-track {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .protocol-steps {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1082,593 +1163,700 @@
   </style>
 </head>
 <body>
-  <div class="page-shell">
-    <!-- Encabezado principal -->
-    <header class="site-header">
-      <div class="container header-inner">
-        <div class="brand">
-          <span class="brand-icon-wrap">
-            <img src="icon_bee.png" alt="Ícono de Spelling Bee Trainer 2027" class="brand-icon-img" onerror="handleBeeFallback(this)">
-            <svg class="brand-icon-fallback" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3l6 3.5v7L12 17l-6-3.5v-7L12 3z"/>
-              <path d="M8.5 9.5h7"/>
-              <path d="M8.5 13h7"/>
-              <path d="M12 17v4"/>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#inicio" class="brand">
+        <span class="brand-logo-wrap">
+          <img
+            src="icon_bee.png"
+            alt="Logotipo Spelling Bee Trainer 2027"
+            class="brand-logo-img"
+            onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='inline-flex';"
+          >
+          <span class="brand-logo-fallback" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2l3 4-3 3-3-3 3-4z"></path>
+              <ellipse cx="12" cy="14" rx="5" ry="6"></ellipse>
+              <path d="M7.5 12h9M7.5 16h9"></path>
             </svg>
           </span>
-          <div class="brand-text">
-            <span class="brand-title">Spelling Bee Trainer 2027</span>
-            <span class="brand-sub">Secundaria · Chacsinkín, Yucatán</span>
-          </div>
-        </div>
+        </span>
+        <span>Spelling Bee Trainer</span>
+      </a>
 
-        <nav class="header-nav" aria-label="Navegación principal">
-          <div class="nav-links">
-            <a class="nav-link" href="#muestra">Muestra</a>
-            <a class="nav-link" href="#herramientas">Herramientas</a>
-            <a class="nav-link" href="#paquetes">Paquetes</a>
-            <a class="nav-link" href="#faqs">FAQs y Reembolsos</a>
-          </div>
-          <a class="btn btn-primary" href="demo.html">Probar Demo Gratuita</a>
-        </nav>
+      <nav aria-label="Navegación principal">
+        <ul id="main-nav-links" class="nav-links">
+          <li><a href="#muestra" onclick="closeMobileMenu()">Muestra</a></li>
+          <li><a href="#herramientas" onclick="closeMobileMenu()">Herramientas</a></li>
+          <li><a href="#paquetes" onclick="closeMobileMenu()">Paquetes</a></li>
+          <li><a href="#autor" onclick="closeMobileMenu()">Autor</a></li>
+          <li><a href="#preguntas" onclick="closeMobileMenu()">Preguntas</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="demo.html" class="btn btn-primary">Probar Demo Gratuita</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle-btn"
+          aria-label="Abrir menú de navegación"
+          aria-expanded="false"
+          onclick="toggleMobileMenu()"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <main>
-      <!-- Hero -->
-      <section class="hero">
-        <div class="container hero-grid">
-          <div>
-            <span class="kicker">Temporada 2027 · Nivel Secundaria · Yucatán</span>
-            <h1 class="hero-title">Entrena el oído, domina cada letra y sube al escenario sin miedo</h1>
-            <p class="hero-copy">
-              Plataforma de preparación diseñada para estudiantes y docentes de secundaria rumbo al concurso oficial de Spelling Bee en sus fases Escuela, Zona, Modalidad y Estatal. Practica pronunciación real, deletreo letra por letra y simulacros con cronómetro desde cualquier dispositivo.
-            </p>
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="demo.html">Probar Demo Gratuita</a>
-              <a class="btn btn-secondary" href="#muestra">Escuchar 5 palabras oficiales</a>
-            </div>
+  <main id="inicio">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1 class="hero-title">Spelling Bee Trainer 2027</h1>
+          <p class="hero-subtitle">Nivel Secundaria · Preparación Oficial</p>
+          <p class="hero-copy">
+            Plataforma especializada para que estudiantes de secundaria dominen la pronunciación, el deletreo letra por letra y el protocolo reglamentario de escenario rumbo al certamen oficial, sin exponer datos personales de menores y con lectura cómoda en modo oscuro.
+          </p>
+          <div class="hero-cta-row">
+            <a href="demo.html" class="btn btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+              Probar Demo Gratuita
+            </a>
+            <a href="#muestra" class="btn btn-secondary">Escuchar muestra de 5 palabras</a>
           </div>
-
-          <aside class="hero-trust-panel" aria-label="Respaldo académico y características clave">
-            <div class="trust-header">
-              <span class="trust-label">Autoría y respaldo profesional</span>
-              <p class="trust-author">Lic. José Luis Sánchez</p>
-              <p class="trust-meta">Cédula Profesional 15885511 · Chacsinkín, Yucatán</p>
-            </div>
-            <div class="trust-metrics">
-              <div class="metric-cell">
-                <span class="metric-val metric-val-accent">250+</span>
-                <span class="metric-cap">Palabras base desde Fase Escuela hasta Estatal</span>
-              </div>
-              <div class="metric-cell">
-                <span class="metric-val">$100 MXN</span>
-                <span class="metric-cap">Pago único por toda la temporada 2027</span>
-              </div>
-              <div class="metric-cell">
-                <span class="metric-val">NIP anónimo</span>
-                <span class="metric-cap">Cero datos personales de menores</span>
-              </div>
-              <div class="metric-cell">
-                <span class="metric-val">5 días hábiles</span>
-                <span class="metric-cap">Garantía PROFECO antes de activar código</span>
-              </div>
-            </div>
-          </aside>
-        </div>
-      </section>
-
-      <!-- Muestra Interactiva de 5 Palabras Oficiales -->
-      <section class="section" id="muestra">
-        <div class="container">
-          <div class="section-head">
-            <span class="kicker">Prueba el entrenamiento real ahora</span>
-            <h2 class="section-title">Muestra interactiva de 5 palabras oficiales</h2>
-            <p class="section-lede">
-              Selecciona una palabra, reproduce el audio completo o escucha el deletreo letra por letra y comprueba tu escritura. Nota cómo en nombres propios como <strong>Cuba</strong> el reglamento exige indicar la mayúscula inicial.
-            </p>
-          </div>
-
-          <div class="sampler-shell">
-            <div class="word-tabs" role="tablist" aria-label="Selector de palabras oficiales">
-              <button type="button" class="word-tab is-active" id="tab-0" role="tab" aria-selected="true" onclick="selectWord(0)">
-                <span class="word-tab-done" aria-hidden="true"></span>
-                <span>034 · Cuba</span>
-              </button>
-              <button type="button" class="word-tab" id="tab-1" role="tab" aria-selected="false" onclick="selectWord(1)">
-                <span class="word-tab-done" aria-hidden="true"></span>
-                <span>097 · AUTHOR</span>
-              </button>
-              <button type="button" class="word-tab" id="tab-2" role="tab" aria-selected="false" onclick="selectWord(2)">
-                <span class="word-tab-done" aria-hidden="true"></span>
-                <span>110 · GENOME</span>
-              </button>
-              <button type="button" class="word-tab" id="tab-3" role="tab" aria-selected="false" onclick="selectWord(3)">
-                <span class="word-tab-done" aria-hidden="true"></span>
-                <span>149 · FREEDOM</span>
-              </button>
-              <button type="button" class="word-tab" id="tab-4" role="tab" aria-selected="false" onclick="selectWord(4)">
-                <span class="word-tab-done" aria-hidden="true"></span>
-                <span>194 · ENGINEER</span>
-              </button>
-            </div>
-
-            <div class="sampler-grid">
-              <!-- Panel izquierdo: Audio y tarjetas de letras -->
-              <div class="stage-card">
-                <div class="stage-top">
-                  <span class="word-code" id="word-code">Palabra #034 · Sustantivo propio</span>
-                  <button type="button" class="toggle-hide-btn" id="toggle-mask-btn" onclick="toggleWordVisibility()">
-                    Ocultar letras (Modo dictado)
-                  </button>
-                </div>
-
-                <div class="word-display" id="word-display">Cuba</div>
-                <p class="word-meaning" id="word-meaning">País insular del Caribe. (Nombre propio)</p>
-                <p class="word-example" id="word-example">“Cuba is famous for its music, history, and vibrant culture.”</p>
-
-                <div class="letter-tiles" id="letter-tiles" aria-label="Desglose letra por letra"></div>
-
-                <div class="audio-controls">
-                  <button type="button" class="btn btn-primary btn-sm" id="btn-play-word" onclick="playCurrentWord()">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-                      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
-                      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
-                    </svg>
-                    <span>Escuchar palabra</span>
-                  </button>
-
-                  <button type="button" class="btn btn-secondary btn-sm" id="btn-spell-word" onclick="spellCurrentWord()">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M5 12h14"/>
-                      <path d="M12 5l7 7-7 7"/>
-                    </svg>
-                    <span>Deletrear letra por letra</span>
-                  </button>
-
-                  <button type="button" class="toggle-hide-btn" id="btn-speed" onclick="toggleSpeed()">
-                    Ritmo: Normal
-                  </button>
-                </div>
-
-                <p class="audio-status" id="audio-status">Pulsa un botón para escuchar la pronunciación oficial de práctica.</p>
-              </div>
-
-              <!-- Panel derecho: Regla y comprobación escrita -->
-              <div class="practice-panel">
-                <div class="rule-callout" id="rule-callout">
-                  <p class="rule-callout-title" id="rule-title">Regla oficial de certamen</p>
-                  <p id="rule-text">
-                    En palabras que inician con mayúscula como <strong>Cuba</strong>, el concursante debe anunciar <em>“Capital Letter”</em> antes de pronunciar la primera letra.
-                  </p>
-                </div>
-
-                <div class="spell-form">
-                  <label class="field-label" for="spell-input">Escribe la palabra para comprobar tu práctica</label>
-                  <div class="input-row">
-                    <input
-                      type="text"
-                      id="spell-input"
-                      class="spell-input"
-                      autocomplete="off"
-                      autocorrect="off"
-                      autocapitalize="off"
-                      spellcheck="false"
-                      placeholder="Ejemplo: Cuba"
-                      onkeydown="handleSpellKey(event)"
-                    >
-                    <button type="button" class="btn btn-primary btn-sm" onclick="checkSpelling()">Comprobar</button>
-                  </div>
-                  <div class="feedback-box" id="spell-feedback" role="status" aria-live="polite"></div>
-                </div>
-
-                <div class="progress-bar-wrap">
-                  <span id="progress-label">Muestra completada: 0 de 5 palabras</span>
-                  <div class="progress-track" aria-hidden="true">
-                    <div class="progress-fill" id="progress-fill"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <div class="hero-facts">
+            <span class="hero-fact-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Pago único vigente hasta el 30 de junio de 2027
+            </span>
+            <span class="hero-fact-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Privacidad con códigos anónimos para alumnos
+            </span>
+            <span class="hero-fact-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Transparencia ante PROFECO (Art. 76 bis LFPC)
+            </span>
           </div>
         </div>
-      </section>
 
-      <!-- Herramientas de la Plataforma -->
-      <section class="section" id="herramientas">
-        <div class="container">
-          <div class="section-head">
-            <span class="kicker">Diseñado para cada ronda del certamen</span>
-            <h2 class="section-title">Herramientas que preparan al alumno desde la fase Escuela hasta la Estatal</h2>
-            <p class="section-lede">
-              Las plataformas educativas fallan cuando obligan a llenar formularios largos en la primera semana. Aquí el estudiante ingresa con un código y comienza a entrenar en segundos.
-            </p>
+        <aside class="hero-panel" aria-label="Ruta de preparación del certamen">
+          <div class="panel-header-row">
+            <span class="panel-tag">Temporada 2027</span>
+            <span style="font-size: 0.85rem; color: var(--on-surface-variant);">Cobertura de 4 etapas oficiales</span>
           </div>
 
-          <div class="tools-grid">
-            <article class="tool-card">
-              <div class="tool-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 20h9"/>
-                  <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
-                </svg>
-              </div>
-              <h3 class="tool-card-title">Listas oficiales organizadas por fase</h3>
-              <p>Palabras estructuradas por dificultad progresiva —desde Fase Escuela hasta Zona, Modalidad y Estatal— con significado en español y oración de contexto.</p>
-            </article>
-
-            <article class="tool-card">
-              <div class="tool-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
-                </svg>
-              </div>
-              <h3 class="tool-card-title">Audio de palabra y letra por letra</h3>
-              <p>Escucha la palabra completa y su deletreo pausado letra por letra para memorizar secuencias difíciles y recordar cuándo anunciar “Capital Letter”.</p>
-            </article>
-
-            <article class="tool-card">
-              <div class="tool-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10"/>
-                  <polyline points="12 6 12 12 16 14"/>
-                </svg>
-              </div>
-              <h3 class="tool-card-title">Simulador cronometrado de concurso</h3>
-              <p>Entrena bajo presión controlada con límite de tiempo para vencer el miedo escénico y ganar soltura al responder frente al jurado.</p>
-            </article>
-
-            <article class="tool-card">
-              <div class="tool-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
-                </svg>
-              </div>
-              <h3 class="tool-card-title">Repaso inteligente de errores</h3>
-              <p>Identifica automáticamente las palabras que presentan mayor tropiezo y genera rondas cortas de refuerzo antes de cada eliminatoria.</p>
-            </article>
-
-            <article class="tool-card">
-              <div class="tool-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-                  <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                </svg>
-              </div>
-              <h3 class="tool-card-title">Privacidad con NIPs anónimos</h3>
-              <p>Sin cuentas con correo ni datos personales de menores. Cada alumno entra con un código NIP anónimo desde celular, tableta o computadora.</p>
-            </article>
-
-            <article class="tool-card">
-              <div class="tool-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                  <circle cx="9" cy="7" r="4"/>
-                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-                </svg>
-              </div>
-              <h3 class="tool-card-title">Pensado para alumnos, padres y docentes</h3>
-              <p>Guía rápida de inicio incluida desde el primer día y paquetes diseñados tanto para estudio individual en casa como para grupos completos de secundaria.</p>
-            </article>
+          <div class="phase-track">
+            <div class="phase-step">
+              <span class="phase-step-num">01</span>
+              <span class="phase-step-name">Escuela</span>
+            </div>
+            <div class="phase-step">
+              <span class="phase-step-num">02</span>
+              <span class="phase-step-name">Zona</span>
+            </div>
+            <div class="phase-step">
+              <span class="phase-step-num">03</span>
+              <span class="phase-step-name">Modalidad</span>
+            </div>
+            <div class="phase-step">
+              <span class="phase-step-num">04</span>
+              <span class="phase-step-name">Estatal</span>
+            </div>
           </div>
+
+          <div class="protocol-box">
+            <span style="font-family: var(--font-label); font-size: var(--label-size); color: var(--secondary); text-transform: uppercase;">Protocolo obligatorio en escenario</span>
+            <strong style="font-size: 0.98rem;">Regla de apertura, deletreo y cierre + "Capital Letter"</strong>
+            <div class="protocol-steps">
+              <div class="protocol-pill">
+                <strong>1. Say</strong>
+                <span>Pronuncia la palabra</span>
+              </div>
+              <div class="protocol-pill">
+                <strong>2. Spell</strong>
+                <span>Deletrea cada letra</span>
+              </div>
+              <div class="protocol-pill">
+                <strong>3. Say</strong>
+                <span>Repite para cerrar</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); font-size:0.875rem; color:var(--on-surface-variant);">
+            <span>Acceso directo desde celular, tableta o computadora</span>
+            <strong style="color:var(--tertiary);">Desde $100 MXN</strong>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Muestra interactiva de 5 palabras -->
+    <section id="muestra" class="section section-band">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Muestra interactiva de estudio</p>
+          <h2 class="section-title">Escucha y practica 5 palabras reales del certamen</h2>
+          <p class="section-lead">
+            Selecciona cualquiera de las cinco palabras para reproducir su pronunciación y escuchar el deletreo letra por letra con seguimiento visual, incluyendo la indicación de mayúscula inicial.
+          </p>
         </div>
-      </section>
 
-      <!-- 5 Paquetes de Pago Único 2027 -->
-      <section class="section" id="paquetes">
-        <div class="container">
-          <div class="section-head">
-            <span class="kicker">Precios transparentes · Moneda nacional (MXN)</span>
-            <h2 class="section-title">5 paquetes de pago único para toda la temporada 2027</h2>
-            <p class="section-lede">
-              Un solo pago cubre toda la temporada escolar 2027, sin mensualidades ni cargos ocultos. Elige tu paquete y solicítalo directamente por WhatsApp al <strong>997-127-0514</strong>.
-            </p>
+        <div class="sample-shell">
+          <div class="word-list-menu" role="tablist" aria-label="Lista de palabras de muestra">
+            <button type="button" class="word-btn is-active" id="word-tab-0" onclick="selectSampleWord(0)">
+              <span class="word-btn-main">
+                <span class="word-btn-index">034</span>
+                <span>Cuba</span>
+              </span>
+              <span class="word-btn-meta">4 letras · Mayúscula</span>
+            </button>
+            <button type="button" class="word-btn" id="word-tab-1" onclick="selectSampleWord(1)">
+              <span class="word-btn-main">
+                <span class="word-btn-index">097</span>
+                <span>AUTHOR</span>
+              </span>
+              <span class="word-btn-meta">6 letras</span>
+            </button>
+            <button type="button" class="word-btn" id="word-tab-2" onclick="selectSampleWord(2)">
+              <span class="word-btn-main">
+                <span class="word-btn-index">110</span>
+                <span>GENOME</span>
+              </span>
+              <span class="word-btn-meta">6 letras</span>
+            </button>
+            <button type="button" class="word-btn" id="word-tab-3" onclick="selectSampleWord(3)">
+              <span class="word-btn-main">
+                <span class="word-btn-index">149</span>
+                <span>FREEDOM</span>
+              </span>
+              <span class="word-btn-meta">7 letras</span>
+            </button>
+            <button type="button" class="word-btn" id="word-tab-4" onclick="selectSampleWord(4)">
+              <span class="word-btn-main">
+                <span class="word-btn-index">194</span>
+                <span>ENGINEER</span>
+              </span>
+              <span class="word-btn-meta">8 letras</span>
+            </button>
           </div>
 
-          <div class="pricing-grid">
-            <!-- 1. Audio-Guía -->
-            <article class="price-card">
-              <div>
-                <span class="price-badge">Individual · Base auditiva</span>
-                <h3 class="price-name">Audio-Guía</h3>
-                <div class="price-amount">$100 <span class="price-currency">MXN</span></div>
-                <p class="price-term">Pago único · Temporada 2027</p>
-                <ul class="price-features">
-                  <li>
-                    <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span>1 código NIP anónimo personal</span>
-                  </li>
-                  <li>
-                    <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span>Pronunciación de palabras oficiales</span>
-                  </li>
-                  <li>
-                    <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span>Audio de deletreo letra por letra</span>
-                  </li>
-                </ul>
+          <div class="word-stage">
+            <div class="stage-top">
+              <div class="stage-badges">
+                <span class="tag-chip" id="stage-track-tag">Pista #034</span>
+                <span class="tag-chip is-capital" id="stage-capital-tag">Regla: "Capital Letter"</span>
               </div>
-              <a
-                class="btn btn-wa"
-                href="whatsapp://send?phone=5219971270514&text=Hola%20Lic.%20Jos%C3%A9%20Luis%20S%C3%A1nchez%2C%20me%20interesa%20el%20paquete%20Audio-Gu%C3%ADa%20(%24100%20MXN)%20de%20Spelling%20Bee%20Trainer%202027."
-                onclick="selectWhatsappPackage(0)"
-              >
-                Solicitar por WhatsApp
-              </a>
-            </article>
+              <button type="button" class="btn-ghost-sm" id="toggle-hide-word-btn" onclick="toggleHideSampleWord()">
+                Ocultar palabra (modo dictado)
+              </button>
+            </div>
 
-            <!-- 2. Plan Campeón (Recomendado) -->
-            <article class="price-card is-featured">
-              <div>
-                <span class="price-badge">Recomendado · Más completo</span>
-                <h3 class="price-name">Plan Campeón</h3>
-                <div class="price-amount">$150 <span class="price-currency">MXN</span></div>
-                <p class="price-term">Pago único · Temporada 2027</p>
-                <ul class="price-features">
-                  <li>
-                    <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span>Todo lo incluido en Audio-Guía</span>
-                  </li>
-                  <li>
-                    <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span>Simulador cronometrado tipo certamen</span>
-                  </li>
-                  <li>
-                    <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span>Repaso inteligente de errores frecuentes</span>
-                  </li>
-                  <li>
-                    <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span>Regla de mayúsculas y guía rápida inicial</span>
-                  </li>
-                </ul>
-              </div>
-              <a
-                class="btn btn-wa-featured"
-                href="whatsapp://send?phone=5219971270514&text=Hola%20Lic.%20Jos%C3%A9%20Luis%20S%C3%A1nchez%2C%20quiero%20contratar%20el%20Plan%20Campe%C3%B3n%20(%24150%20MXN)%20de%20Spelling%20Bee%20Trainer%202027."
-                onclick="selectWhatsappPackage(1)"
-              >
-                Elegir Plan Campeón
-              </a>
-            </article>
-
-            <!-- 3. Paquete Docente 1 salón -->
-            <article class="price-card">
-              <div>
-                <span class="price-badge">Docentes · Aula</span>
-                <h3 class="price-name">Paquete Docente 1 salón</h3>
-                <div class="price-amount">$400 <span class="price-currency">MXN</span></div>
-                <p class="price-term">Pago único · Temporada 2027</p>
-                <ul class="price-features">
-                  <li>
-                    <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span>Cobertura completa para 1 salón</span>
-                  </li>
-                  <li>
-                    <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span>Códigos NIP anónimos para el grupo</span>
-                  </li>
-                  <li>
-                    <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span>Práctica guiada rumbo a fase Escuela</span>
-                  </li>
-                </ul>
-              </div>
-              <a
-                class="btn btn-wa"
-                href="whatsapp://send?phone=5219971270514&text=Hola%20Lic.%20Jos%C3%A9%20Luis%20S%C3%A1nchez%2C%20me%20interesa%20el%20Paquete%20Docente%201%20sal%C3%B3n%20(%24400%20MXN)%20de%20Spelling%20Bee%20Trainer%202027."
-                onclick="selectWhatsappPackage(2)"
-              >
-                Solicitar 1 salón
-              </a>
-            </article>
-
-            <!-- 4. Paquete Docente 2 salones -->
-            <article class="price-card">
-              <div>
-                <span class="price-badge">Docentes · Multigrupo</span>
-                <h3 class="price-name">Paquete Docente 2 salones</h3>
-                <div class="price-amount">$700 <span class="price-currency">MXN</span></div>
-                <p class="price-term">Pago único · Temporada 2027</p>
-                <ul class="price-features">
-                  <li>
-                    <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span>Cobertura para 2 salones completos</span>
-                  </li>
-                  <li>
-                    <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span>Ahorro de $100 MXN sobre tarifa individual</span>
-                  </li>
-                  <li>
-                    <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span>Códigos NIP organizados por grupo</span>
-                  </li>
-                </ul>
-              </div>
-              <a
-                class="btn btn-wa"
-                href="whatsapp://send?phone=5219971270514&text=Hola%20Lic.%20Jos%C3%A9%20Luis%20S%C3%A1nchez%2C%20me%20interesa%20el%20Paquete%20Docente%202%20salones%20(%24700%20MXN)%20de%20Spelling%20Bee%20Trainer%202027."
-                onclick="selectWhatsappPackage(3)"
-              >
-                Solicitar 2 salones
-              </a>
-            </article>
-
-            <!-- 5. Licencia Escolar 20 alumnos -->
-            <article class="price-card">
-              <div>
-                <span class="price-badge">Institucional · Delegación</span>
-                <h3 class="price-name">Licencia Escolar</h3>
-                <div class="price-amount">$1,000 <span class="price-currency">MXN</span></div>
-                <p class="price-term">Pago único · 20 alumnos · Temporada 2027</p>
-                <ul class="price-features">
-                  <li>
-                    <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span>20 accesos individuales con NIP anónimo</span>
-                  </li>
-                  <li>
-                    <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span>Solo $50 MXN por alumno toda la temporada</span>
-                  </li>
-                  <li>
-                    <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span>Ideal para selección escolar Zona y Estatal</span>
-                  </li>
-                </ul>
-              </div>
-              <a
-                class="btn btn-wa"
-                href="whatsapp://send?phone=5219971270514&text=Hola%20Lic.%20Jos%C3%A9%20Luis%20S%C3%A1nchez%2C%20me%20interesa%20la%20Licencia%20Escolar%2020%20alumnos%20(%241%2C000%20MXN)%20de%20Spelling%20Bee%20Trainer%202027."
-                onclick="selectWhatsappPackage(4)"
-              >
-                Solicitar Licencia Escolar
-              </a>
-            </article>
-          </div>
-
-          <!-- Asistente directo de contacto WhatsApp -->
-          <div class="wa-helper" id="wa-helper">
-            <div class="wa-helper-copy">
-              <p class="wa-helper-title">Atención directa por WhatsApp: 997-127-0514</p>
-              <p class="wa-helper-desc" id="wa-selected-text">
-                Paquete seleccionado: <strong id="wa-selected-pkg">Plan Campeón ($150 MXN)</strong>. Si tu dispositivo no abre WhatsApp automáticamente, copia el mensaje listo o escribe al número 5219971270514 (wa.me/5219971270514).
+            <div class="active-word-display">
+              <p class="active-word-text" id="active-word-text">Cuba</p>
+              <p class="active-word-meaning" id="active-word-hint">
+                Nombre propio con mayúscula inicial: recuerda verbalizar "Capital Letter" antes de la primera letra.
               </p>
             </div>
-            <div class="wa-helper-actions">
-              <button type="button" class="btn btn-secondary btn-sm" onclick="copyWhatsappMessage()">Copiar mensaje y número</button>
-              <span class="copy-feedback" id="copy-feedback" aria-live="polite"></span>
+
+            <div class="letters-rack" id="letters-rack" aria-live="polite">
+              <span class="letter-tile is-capital-cue" id="letter-tile-cap">Capital Letter</span>
+              <span class="letter-tile" id="letter-tile-0">C</span>
+              <span class="letter-tile" id="letter-tile-1">u</span>
+              <span class="letter-tile" id="letter-tile-2">b</span>
+              <span class="letter-tile" id="letter-tile-3">a</span>
             </div>
-          </div>
 
-          <!-- Banner CTA Demo Gratuita -->
-          <div class="demo-banner">
-            <div>
-              <h3>¿Prefieres comprobar primero el funcionamiento en tu teléfono o computadora?</h3>
-              <p>Prueba el entorno real sin costo y sin registro previo antes de elegir un paquete de temporada.</p>
+            <div class="audio-controls">
+              <button type="button" class="btn btn-primary" id="btn-play-word" onclick="playCurrentWordOnly()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                </svg>
+                Escuchar palabra
+              </button>
+              <button type="button" class="btn btn-secondary" id="btn-play-spell" onclick="playSaySpellSaySequence()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+                  <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+                </svg>
+                Deletrear (Say – Spell – Say)
+              </button>
+              <button type="button" class="btn-ghost-sm" id="btn-stop-audio" onclick="stopAllAudioPlayback()">
+                Detener
+              </button>
             </div>
-            <a class="btn btn-primary" href="demo.html">Probar Demo Gratuita</a>
-          </div>
-        </div>
-      </section>
 
-      <!-- Sección Desplegable de FAQs y Políticas PROFECO -->
-      <section class="section" id="faqs">
-        <div class="container">
-          <div class="section-head">
-            <span class="kicker">Transparencia comercial y protección al consumidor</span>
-            <h2 class="section-title">Preguntas frecuentes y Políticas de Reembolso (PROFECO)</h2>
-            <p class="section-lede">
-              Información clara previa a cualquier compra, en cumplimiento del artículo 76 bis de la Ley Federal de Protección al Consumidor (LFPC).
-            </p>
-          </div>
+            <div class="audio-status-bar">
+              <span id="audio-status-text">Listo para reproducir audio de estudio.</span>
+              <span id="audio-mode-text">Audio guiado</span>
+            </div>
 
-          <div class="faq-list">
-            <article class="faq-item is-open">
-              <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq-panel-0" onclick="toggleFaq(0)">
-                <span>1. Reembolso por cambio de opinión: 5 días hábiles antes de activar el NIP</span>
-                <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-              </button>
-              <div class="faq-panel" id="faq-panel-0">
-                <p>
-                  Conforme al plazo mínimo de revocación reconocido por PROFECO para compras a distancia, cuentas con <strong>5 días hábiles</strong> a partir de la confirmación de pago para solicitar la cancelación y el reembolso íntegro, siempre y cuando el <strong>código NIP no haya sido activado</strong> ni utilizado en la plataforma.
-                </p>
-                <p>
-                  Una vez activado el NIP digital, comienza la entrega del contenido y licenciamiento de temporada, por lo que ya no aplica la devolución por cambio de opinión (de manera análoga a programas de cómputo abiertos o activados). El reembolso procedente se realiza por el mismo medio de pago utilizado.
-                </p>
-                <span class="profeco-pill">LFPC Art. 76 bis · Plazo de 5 días hábiles</span>
+            <form class="practice-row" onsubmit="checkSampleSpelling(event)">
+              <div class="field-group">
+                <label for="sample-spell-input" class="field-label">Practica escribiendo el deletreo completo:</label>
+                <input
+                  id="sample-spell-input"
+                  type="text"
+                  class="text-input"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  placeholder="Escribe la palabra aquí…"
+                >
               </div>
-            </article>
-
-            <article class="faq-item">
-              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-1" onclick="toggleFaq(1)">
-                <span>2. Garantía ante falla técnica grave imputable a la plataforma</span>
-                <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-              </button>
-              <div class="faq-panel" id="faq-panel-1">
-                <p>
-                  Si durante la temporada 2027 ocurriera una <strong>falla técnica grave</strong> atribuible al servicio que impida el acceso o el entrenamiento y no pueda corregirse en un plazo razonable, tienes derecho al reembolso proporcional o total de lo pagado y a la compensación legal aplicable conforme a la Ley Federal de Protección al Consumidor.
-                </p>
-                <p>
-                  Para evitar problemas de compatibilidad antes de pagar, ponemos a tu disposición el acceso gratuito previo para verificar audio y pantalla en tu dispositivo.
-                </p>
-                <span class="profeco-pill">Respaldo ante fallas técnicas graves</span>
-              </div>
-            </article>
-
-            <article class="faq-item">
-              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-2" onclick="toggleFaq(2)">
-                <span>3. Privacidad de menores de edad mediante códigos NIP anónimos</span>
-                <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-              </button>
-              <div class="faq-panel" id="faq-panel-2">
-                <p>
-                  La seguridad de los estudiantes de secundaria es prioritaria. <strong>No recolectamos nombres completos, fotografías, correos electrónicos, direcciones ni números telefónicos de menores de edad.</strong>
-                </p>
-                <p>
-                  Cada acceso opera exclusivamente con un <strong>código NIP anónimo</strong> generado para el alumno o grupo, sin perfiles públicos, sin anuncios y sin rastreo comercial. La compra y entrega de códigos se coordina únicamente con padres de familia, tutores o docentes responsables.
-                </p>
-                <span class="profeco-pill">Cero datos personales de menores</span>
-              </div>
-            </article>
-
-            <article class="faq-item">
-              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-3" onclick="toggleFaq(3)">
-                <span>4. ¿El pago es único o implica suscripción mensual?</span>
-                <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-              </button>
-              <div class="faq-panel" id="faq-panel-3">
-                <p>
-                  Todos los paquetes ($100, $150, $400, $700 y $1,000 MXN) son de <strong>pago único por toda la temporada 2027</strong>. No solicitamos tarjeta en renovación automática ni existen mensualidades escondidas.
-                </p>
-              </div>
-            </article>
-
-            <article class="faq-item">
-              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-4" onclick="toggleFaq(4)">
-                <span>5. ¿Cómo se contrata y cómo se entrega el código NIP?</span>
-                <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-              </button>
-              <div class="faq-panel" id="faq-panel-4">
-                <p>
-                  Elige tu paquete arriba y toca el botón de WhatsApp o escribe al <strong>997-127-0514</strong>. El Lic. José Luis Sánchez confirma tu solicitud, te comparte los datos de pago y, una vez acreditado, recibes tus códigos NIP anónimos junto con la guía rápida de inicio.
-                </p>
-              </div>
-            </article>
+              <button type="submit" class="btn btn-secondary">Verificar</button>
+            </form>
+            <p class="practice-feedback" id="practice-feedback" aria-live="polite"></p>
           </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- Pie de página -->
-    <footer class="site-footer">
-      <div class="container">
-        <div class="footer-grid">
-          <div>
-            <h2 class="footer-title">Spelling Bee Trainer 2027 · Nivel Secundaria</h2>
-            <p class="footer-text">
-              Herramienta especializada de entrenamiento auditivo y ortográfico en inglés para estudiantes, familias y docentes de secundaria en Yucatán y México.
-            </p>
-            <p class="footer-text">
-              ¿Listo para comprobar el audio y las dinámicas antes de contratar? <a href="demo.html">Probar Demo Gratuita</a>.
-            </p>
-          </div>
-
-          <div class="footer-meta-box">
-            <p class="footer-meta-line">Responsable: Lic. José Luis Sánchez</p>
-            <p class="footer-meta-line">Cédula Profesional: 15885511</p>
-            <p class="footer-meta-line">Sede: Chacsinkín, Yucatán, México</p>
-            <p class="footer-meta-line">WhatsApp directo: 997-127-0514 (5219971270514)</p>
-          </div>
-        </div>
-
-        <div class="footer-sources">
-          Información comercial y políticas alineadas al artículo 76 bis de la Ley Federal de Protección al Consumidor (PROFECO). Estructura de entrenamiento basada en las fases del Concurso de Spelling Bee Nivel Secundaria (SEGEY Yucatán).
         </div>
       </div>
-    </footer>
+    </section>
+
+    <!-- 5 herramientas completas -->
+    <section id="herramientas" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Ecosistema de entrenamiento</p>
+          <h2 class="section-title">Las 5 herramientas completas incluidas en el Plan Campeón</h2>
+          <p class="section-lead">
+            Diseñadas para convertir la memorización pasiva en dominio auditivo y seguridad frente al jurado.
+          </p>
+        </div>
+
+        <div class="tools-grid">
+          <article class="tool-card">
+            <span class="tool-num">Herramienta 01</span>
+            <h3>Banco Oficial con Audio Dual</h3>
+            <p>Escucha cada palabra y su deletreo letra por letra en cualquier momento, con respaldo automático para estudiar sin interrupciones en teléfono o computadora.</p>
+          </article>
+
+          <article class="tool-card">
+            <span class="tool-num">Herramienta 02</span>
+            <h3>Entrenador "Say – Spell – Say"</h3>
+            <p>Automatiza el protocolo de apertura y cierre exigido en la competencia y destaca nombres propios que requieren anunciar "Capital Letter".</p>
+          </article>
+
+          <article class="tool-card">
+            <span class="tool-num">Herramienta 03</span>
+            <h3>Simulador de Ronda Cronometrada</h3>
+            <p>Practica bajo presión de tiempo simulando el ritmo real de eliminación en las fases Escuela, Zona, Modalidad y Estatal.</p>
+          </article>
+
+          <article class="tool-card">
+            <span class="tool-num">Herramienta 04</span>
+            <h3>Modo Dictado y Ortografía Activa</h3>
+            <p>Escribe lo que escuchas con validación inmediata letra por letra para detectar confusiones frecuentes entre vocales y consonantes dobles.</p>
+          </article>
+
+          <article class="tool-card">
+            <span class="tool-num">Herramienta 05</span>
+            <h3>Racha Diaria y Repaso Inteligente</h3>
+            <p>Mide constancia diaria, puntaje y palabras difíciles usando claves anónimas por alumno, sin almacenar nombres ni datos sensibles de menores.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 paquetes comerciales -->
+    <section id="paquetes" class="section section-band">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Planes y licencias 2027</p>
+          <h2 class="section-title">Elige tu paquete con pago único por toda la temporada</h2>
+          <p class="section-lead">
+            Sin mensualidades ni cargos recurrentes. Activa tu acceso por WhatsApp al 997-127-0514 y estudia hasta el 30 de junio de 2027.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Paquete 1: Audio-Guía -->
+          <article class="plan-card">
+            <div>
+              <h3 class="plan-name">Audio-Guía</h3>
+              <p class="plan-desc">Ideal para repaso auditivo rápido en casa o trayectos.</p>
+              <div class="plan-price-row">
+                <span class="plan-price">$100</span>
+                <span class="plan-currency">MXN</span>
+              </div>
+              <p class="plan-term">Pago único · Temporada 2027</p>
+              <ul class="plan-features">
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Banco completo de audios de palabras</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Deletreo guiado letra por letra</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Acceso 1 alumno hasta el 30 jun 2027</span>
+                </li>
+              </ul>
+            </div>
+            <div class="plan-footer">
+              <button type="button" class="btn btn-whatsapp" onclick="openWhatsappModal('audioguia')">
+                Solicitar por WhatsApp
+              </button>
+              <span class="plan-wa-note">WhatsApp 997-127-0514</span>
+            </div>
+          </article>
+
+          <!-- Paquete 2: Plan Campeón (Recomendado / Más popular) -->
+          <article class="plan-card is-featured" aria-label="Paquete recomendado: Plan Campeón">
+            <div>
+              <span class="plan-badge">Más popular · Recomendado</span>
+              <h3 class="plan-name">Plan Campeón</h3>
+              <p class="plan-desc">Preparación integral individual con las 5 herramientas completas.</p>
+              <div class="plan-price-row">
+                <span class="plan-price">$150</span>
+                <span class="plan-currency">MXN</span>
+              </div>
+              <p class="plan-term">Pago único · Toda la temporada 2027</p>
+              <ul class="plan-features">
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span><strong>Las 5 herramientas completas</strong> activas</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Simulador cronometrado + modo dictado</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Racha diaria, puntos y lista de refuerzo</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Cubre Escuela, Zona, Modalidad y Estatal</span>
+                </li>
+              </ul>
+            </div>
+            <div class="plan-footer">
+              <button type="button" class="btn btn-whatsapp-featured" onclick="openWhatsappModal('campeon')">
+                Elegir Plan Campeón por WhatsApp
+              </button>
+              <span class="plan-wa-note">WhatsApp 997-127-0514</span>
+            </div>
+          </article>
+
+          <!-- Paquete 3: Paquete Docente 1 salón -->
+          <article class="plan-card">
+            <div>
+              <h3 class="plan-name">Paquete Docente · 1 salón</h3>
+              <p class="plan-desc">Entrenamiento grupal con claves anónimas para un grupo escolar.</p>
+              <div class="plan-price-row">
+                <span class="plan-price">$400</span>
+                <span class="plan-currency">MXN</span>
+              </div>
+              <p class="plan-term">Pago único · Temporada 2027</p>
+              <ul class="plan-features">
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Acceso completo para 1 grupo (salón)</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Códigos anónimos por alumno sin datos personales</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Uso en proyector o práctica en clase</span>
+                </li>
+              </ul>
+            </div>
+            <div class="plan-footer">
+              <button type="button" class="btn btn-whatsapp" onclick="openWhatsappModal('docente1')">
+                Solicitar por WhatsApp
+              </button>
+              <span class="plan-wa-note">WhatsApp 997-127-0514</span>
+            </div>
+          </article>
+
+          <!-- Paquete 4: Paquete Docente 2 salones -->
+          <article class="plan-card">
+            <div>
+              <h3 class="plan-name">Paquete Docente · 2 salones</h3>
+              <p class="plan-desc">Gestión paralela para dos grupos de secundaria con ahorro directo.</p>
+              <div class="plan-price-row">
+                <span class="plan-price">$700</span>
+                <span class="plan-currency">MXN</span>
+              </div>
+              <p class="plan-term">Pago único · Temporada 2027</p>
+              <ul class="plan-features">
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Cobertura completa para 2 salones</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Las 5 herramientas para todos los inscritos</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Seguimiento anónimo de racha y desempeño</span>
+                </li>
+              </ul>
+            </div>
+            <div class="plan-footer">
+              <button type="button" class="btn btn-whatsapp" onclick="openWhatsappModal('docente2')">
+                Solicitar por WhatsApp
+              </button>
+              <span class="plan-wa-note">WhatsApp 997-127-0514</span>
+            </div>
+          </article>
+
+          <!-- Paquete 5: Licencia Escolar -->
+          <article class="plan-card">
+            <div>
+              <h3 class="plan-name">Licencia Escolar</h3>
+              <p class="plan-desc">Solución institucional para selección representativa y academia de inglés.</p>
+              <div class="plan-price-row">
+                <span class="plan-price">$1,000</span>
+                <span class="plan-currency">MXN</span>
+              </div>
+              <p class="plan-term">Pago único · Temporada 2027</p>
+              <ul class="plan-features">
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span><strong>20 alumnos + docentes</strong> con acceso total</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Las 5 herramientas completas en todo el plantel</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Acompañamiento de arranque para maestros</span>
+                </li>
+              </ul>
+            </div>
+            <div class="plan-footer">
+              <button type="button" class="btn btn-whatsapp" onclick="openWhatsappModal('escolar')">
+                Solicitar por WhatsApp
+              </button>
+              <span class="plan-wa-note">WhatsApp 997-127-0514</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Autor (sin cédula visible en pantalla principal; botón discreto "Ver credenciales") -->
+    <section id="autor" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Respaldo pedagógico</p>
+          <h2 class="section-title">Diseñado desde el aula de secundaria</h2>
+        </div>
+
+        <article class="author-card">
+          <div class="author-avatar" aria-hidden="true">JLS</div>
+          <div class="author-info">
+            <h3>Lic. José Luis Sánchez</h3>
+            <p class="author-role">Autor y creador de Spelling Bee Trainer 2027</p>
+            <p class="author-bio">
+              Docente de inglés en nivel secundaria enfocado en transformar la preparación de certámenes escolares en una experiencia ordenada, accesible y segura para adolescentes y familias, cuidando en todo momento el protocolo oficial de competencia y la privacidad de los participantes.
+            </p>
+          </div>
+          <div>
+            <button type="button" class="btn-ghost-sm" id="btn-open-credentials" onclick="openCredentialsModal()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                <line x1="7" y1="9" x2="17" y2="9"></line>
+                <line x1="7" y1="13" x2="13" y2="13"></line>
+              </svg>
+              Ver credenciales
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Preguntas frecuentes y políticas transparentes ante PROFECO -->
+    <section id="preguntas" class="section section-band">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Claridad antes de contratar</p>
+          <h2 class="section-title">Preguntas Frecuentes y Políticas de Reembolso</h2>
+          <p class="section-lead">
+            Información transparente sobre vigencia de temporada, compatibilidad previa y garantías al consumidor conforme al artículo 76 bis de la LFPC (PROFECO).
+          </p>
+        </div>
+
+        <div class="faq-layout">
+          <div class="faq-list">
+            <article class="faq-item is-open" id="faq-0">
+              <button type="button" class="faq-trigger" aria-expanded="true" onclick="toggleFaq(0)">
+                <span>¿Cuál es la vigencia del pago único de la temporada 2027?</span>
+                <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="faq-panel">
+                El acceso inicia al confirmar el pago y <strong>permanece activo hasta el 30 de junio de 2027</strong>, cubriendo las cuatro etapas de competencia: <strong>Fase Escuela, Fase Zona, Fase Modalidad y Fase Estatal</strong> (sujeto al calendario oficial vigente). Es un pago único: no existen cobros mensuales ni renovaciones automáticas.
+              </div>
+            </article>
+
+            <article class="faq-item" id="faq-1">
+              <button type="button" class="faq-trigger" aria-expanded="false" onclick="toggleFaq(1)">
+                <span>¿Cómo puedo probar la plataforma antes de pagar?</span>
+                <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="faq-panel">
+                Puedes usar el botón <strong>Probar Demo Gratuita</strong> para verificar cómo responde el audio, la interfaz y los ejercicios en el celular, tableta o computadora del estudiante antes de contratar cualquier paquete.
+              </div>
+            </article>
+
+            <article class="faq-item" id="faq-2">
+              <button type="button" class="faq-trigger" aria-expanded="false" onclick="toggleFaq(2)">
+                <span>¿Qué ocurre si tengo una falla técnica o necesito un reembolso?</span>
+                <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="faq-panel">
+                Dentro de los <strong>5 días hábiles</strong> posteriores a la compra a distancia, si la plataforma presenta una falla técnica comprobable atribuible al servicio que impida el acceso tras asistencia técnica, o si se registró un cobro duplicado o incumplimiento de lo ofrecido, realizamos el <strong>reembolso del 100%</strong> por el mismo medio de pago. Al contar con Demo Gratuita previa para verificar compatibilidad, una vez activado y utilizado un código digital sin fallas técnicas no procede devolución por cambio de opinión.
+              </div>
+            </article>
+
+            <article class="faq-item" id="faq-3">
+              <button type="button" class="faq-trigger" aria-expanded="false" onclick="toggleFaq(3)">
+                <span>¿La plataforma solicita nombres completos o datos personales de menores?</span>
+                <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="faq-panel">
+                No. Para proteger a estudiantes de secundaria, los accesos individuales y escolares operan con identificadores anónimos y claves internas sin recopilar datos sensibles, fotografías ni correos personales de menores.
+              </div>
+            </article>
+
+            <article class="faq-item" id="faq-4">
+              <button type="button" class="faq-trigger" aria-expanded="false" onclick="toggleFaq(4)">
+                <span>¿Cómo se contrata y activa un paquete?</span>
+                <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="faq-panel">
+                Presiona el botón de WhatsApp en el paquete que elijas para contactar al <strong>997-127-0514</strong> (5219971270514). Recibirás los datos de pago único y, al confirmarse, te entregamos tus accesos listos para comenzar a entrenar.
+              </div>
+            </article>
+          </div>
+
+          <aside class="profeco-box" aria-label="Políticas transparentes ante PROFECO">
+            <span class="panel-tag" style="width:fit-content;">PROFECO · Art. 76 bis LFPC</span>
+            <h3>Compromiso de transparencia previa al pago</h3>
+            <ul class="profeco-list">
+              <li><strong>Precios totales claros en MXN:</strong> Audio-Guía $100, Plan Campeón $150, Docente 1 salón $400, Docente 2 salones $700 y Licencia Escolar $1,000, sin comisiones ocultas.</li>
+              <li><strong>Verificación previa gratuita:</strong> Demo Gratuita disponible antes de realizar cualquier pago.</li>
+              <li><strong>Plazo de atención y reembolso:</strong> 5 días hábiles ante fallas técnicas comprobables o incumplimiento; devolución por el mismo medio de pago en un máximo de 48 horas hábiles tras validar el caso.</li>
+              <li><strong>Canal directo de aclaraciones:</strong> WhatsApp 997-127-0514 (5219971270514) con atención directa del creador de la plataforma.</li>
+            </ul>
+            <button type="button" class="btn btn-secondary" onclick="openWhatsappModal('consulta')">
+              Contactar soporte por WhatsApp
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">
+        © 2026–2027 Spelling Bee Trainer · Lic. José Luis Sánchez. Todos los derechos reservados. Plataforma web, código fuente y banco de audios protegidos · Uso educativo autorizado.
+      </p>
+      <span class="footer-meta">WhatsApp 997-127-0514</span>
+    </div>
+  </footer>
+
+  <!-- Modal de Credenciales del Autor -->
+  <div id="credentials-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cred-modal-title" onclick="handleBackdropClick(event, 'credentials-modal')">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div>
+          <span class="section-kicker" style="margin-bottom:var(--space-xs); display:block;">Credenciales docentes</span>
+          <h2 id="cred-modal-title">Lic. José Luis Sánchez</h2>
+        </div>
+        <button type="button" class="modal-close" aria-label="Cerrar ventana de credenciales" onclick="closeCredentialsModal()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="cred-badge">
+        <span class="cred-label">Acreditación profesional</span>
+        <span class="cred-value">Cédula Profesional No. 15885511</span>
+      </div>
+
+      <div style="display:grid; gap:var(--space-sm); font-size:0.9375rem; color:var(--on-surface-variant);">
+        <div>
+          <strong style="color:var(--on-surface); display:block; margin-bottom:2px;">Perfil docente</strong>
+          Licenciado y docente de inglés en nivel secundaria, con experiencia preparando a estudiantes para certámenes internos, de zona, modalidad y etapa estatal de Spelling Bee.
+        </div>
+        <div>
+          <strong style="color:var(--on-surface); display:block; margin-bottom:2px;">Propósito pedagógico</strong>
+          Ofrecer a estudiantes, madres y padres de familia y docentes una herramienta estructurada que convierta el estudio del vocabulario oficial en un hábito diario medible, dominando la pronunciación y el protocolo reglamentario <em>Say – Spell – Say</em> sin recabar datos personales de menores.
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary" onclick="closeCredentialsModal()">Entendido</button>
+    </div>
+  </div>
+
+  <!-- Modal Asistente de Contacto WhatsApp -->
+  <div id="whatsapp-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="wa-modal-title" onclick="handleBackdropClick(event, 'whatsapp-modal')">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div>
+          <span class="section-kicker" style="margin-bottom:var(--space-xs); display:block;">Contacto directo · WhatsApp</span>
+          <h2 id="wa-modal-title">Solicitar acceso por WhatsApp</h2>
+        </div>
+        <button type="button" class="modal-close" aria-label="Cerrar ventana de WhatsApp" onclick="closeWhatsappModal()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="wa-summary">
+        <span class="cred-label">Paquete seleccionado</span>
+        <strong id="wa-selected-package" style="color:var(--on-surface); font-size:1.05rem;">Plan Campeón ($150 MXN)</strong>
+        <span style="font-size:0.875rem; color:var(--on-surface-variant);">
+          Número oficial: <strong>997-127-0514</strong> (formato internacional: <span style="font-family:var(--font-label);">5219971270514</span> · <span style="font-family:var(--font-label);">wa.me/5219971270514</span>)
+        </span>
+      </div>
+
+      <div class="field-group">
+        <label for="wa-message-box" class="field-label">Mensaje listo para enviar por WhatsApp:</label>
+        <textarea id="wa-message-box" rows="3" class="text-input"></textarea>
+      </div>
+
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:var(--space-sm);">
+        <button type="button" class="btn btn-primary" onclick="copyWhatsappMessage()">Copiar mensaje</button>
+        <button type="button" class="btn btn-secondary" onclick="copyWhatsappNumber()">Copiar número (5219971270514)</button>
+      </div>
+
+      <p class="wa-copy-status" id="wa-copy-status" aria-live="polite"></p>
+    </div>
   </div>
 
   <script>
@@ -1676,449 +1864,472 @@
       {
         id: `034`,
         word: `Cuba`,
-        category: `Sustantivo propio`,
-        meaning: `País insular del Caribe. (Nombre propio con mayúscula inicial)`,
-        example: `“Cuba is famous for its music, history, and vibrant culture.”`,
         audioFile: `audio/034.mp3`,
-        hasCapital: true,
-        ruleTitle: `Regla oficial: mayúscula inicial`,
-        ruleText: `En palabras que inician con mayúscula como Cuba, el concursante debe verbalizar “Capital Letter” antes de pronunciar la primera letra.`
+        capitalRule: true,
+        hint: `Nombre propio con mayúscula inicial: recuerda verbalizar "Capital Letter" antes de la primera letra.`
       },
       {
         id: `097`,
         word: `AUTHOR`,
-        category: `Sustantivo`,
-        meaning: `Autor o autora; persona que escribe un libro, artículo o texto.`,
-        example: `“The author signed copies of her novel after the conference.”`,
         audioFile: `audio/097.mp3`,
-        hasCapital: false,
-        ruleTitle: `Consejo de oído y ortografía`,
-        ruleText: `Pon atención al dígrafo “th” y a la terminación “-or” (frecuente confusión con “-er”). Escucha primero la palabra completa y luego letra por letra.`
+        capitalRule: false,
+        hint: `Sustantivo común de 6 letras. Presta atención a la combinación inicial "AU" y la terminación "OR".`
       },
       {
         id: `110`,
         word: `GENOME`,
-        category: `Sustantivo`,
-        meaning: `Genoma; conjunto completo del material genético de un organismo.`,
-        example: `“Scientists mapped the plant genome to study drought resistance.”`,
         audioFile: `audio/110.mp3`,
-        hasCapital: false,
-        ruleTitle: `Consejo de oído y ortografía`,
-        ruleText: `Inicia con “g” suave seguida de “e” y termina con “e” muda (ge-nome). Verificar las vocales centrales evita errores comunes en ronda de Zona.`
+        capitalRule: false,
+        hint: `Término científico de 6 letras. Cuida la letra "E" muda al final de la palabra.`
       },
       {
         id: `149`,
         word: `FREEDOM`,
-        category: `Sustantivo`,
-        meaning: `Libertad; facultad o derecho de actuar, hablar o decidir sin imposición.`,
-        example: `“Education gives students the freedom to build their own future.”`,
         audioFile: `audio/149.mp3`,
-        hasCapital: false,
-        ruleTitle: `Consejo de oído y ortografía`,
-        ruleText: `Observa la doble “ee” en la raíz (“free”) combinada con el sufijo “-dom”. En competencia oral conviene marcar con claridad “double e”.`
+        capitalRule: false,
+        hint: `Palabra de 7 letras con doble vocal "EE" en el centro y cierre en "DOM".`
       },
       {
         id: `194`,
         word: `ENGINEER`,
-        category: `Sustantivo`,
-        meaning: `Ingeniero o ingeniera; profesional que diseña, construye o mantiene sistemas.`,
-        example: `“An agricultural engineer helped improve the community irrigation system.”`,
         audioFile: `audio/194.mp3`,
-        hasCapital: false,
-        ruleTitle: `Consejo de oído y ortografía`,
-        ruleText: `Contiene doble “ee” al final (“-neer”) y “g” suave en la segunda sílaba. Practicarla en modo dictado fortalece la memoria auditiva.`
+        capitalRule: false,
+        hint: `Palabra de 8 letras. Identifica las sílabas EN-GI-NEER y la doble "EE" antes de la R final.`
       }
     ];
 
-    let currentIdx = 0;
-    let isMasked = false;
-    let isSlow = false;
-    let currentAudio = null;
-    let spellCancelled = false;
-    const solvedSet = new Set();
-    const WA_PACKAGES = [
-      `Audio-Guía ($100 MXN)`,
-      `Plan Campeón ($150 MXN)`,
-      `Paquete Docente 1 salón ($400 MXN)`,
-      `Paquete Docente 2 salones ($700 MXN)`,
-      `Licencia Escolar 20 alumnos ($1,000 MXN)`
-    ];
-    let selectedPackageText = WA_PACKAGES[1];
+    let currentWordIdx = 0;
+    let isWordHidden = false;
+    let playbackToken = 0;
+    let activeAudioEl = null;
 
-    function handleBeeFallback(imgEl) {
-      if (!imgEl) return;
-      imgEl.style.display = `none`;
-      const fallback = imgEl.nextElementSibling;
-      if (fallback) {
-        fallback.style.display = `block`;
-      }
+    function toggleMobileMenu() {
+      const nav = document.getElementById('main-nav-links');
+      const btn = document.getElementById('menu-toggle-btn');
+      if (!nav || !btn) return;
+      const isOpen = nav.classList.toggle('is-mobile-open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     }
 
-    function stopAllAudio() {
-      spellCancelled = true;
-      if (currentAudio) {
-        try {
-          currentAudio.pause();
-          currentAudio.currentTime = 0;
-        } catch (err) {
-          // Ignorar errores de limpieza de audio
-        }
-        currentAudio = null;
-      }
-      if (typeof window !== `undefined` && `speechSynthesis` in window) {
-        try {
-          window.speechSynthesis.cancel();
-        } catch (err) {
-          // Ignorar errores de cancelación
-        }
-      }
-      clearTileHighlights();
+    function closeMobileMenu() {
+      const nav = document.getElementById('main-nav-links');
+      const btn = document.getElementById('menu-toggle-btn');
+      if (!nav || !btn) return;
+      nav.classList.remove('is-mobile-open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+
+    function setAudioStatus(text, modeLabel) {
+      const statusEl = document.getElementById('audio-status-text');
+      const modeEl = document.getElementById('audio-mode-text');
+      if (statusEl) statusEl.textContent = text;
+      if (modeEl && modeLabel) modeEl.textContent = modeLabel;
     }
 
     function clearTileHighlights() {
-      const tiles = document.querySelectorAll(`.letter-tile`);
+      const tiles = document.querySelectorAll('#letters-rack .letter-tile');
       tiles.forEach(function (tile) {
-        tile.classList.remove(`is-speaking`);
+        tile.classList.remove('is-speaking');
       });
     }
 
-    function setAudioStatus(msg, active) {
-      const el = document.getElementById(`audio-status`);
-      if (!el) return;
-      el.textContent = msg;
-      if (active) {
-        el.classList.add(`is-active`);
-      } else {
-        el.classList.remove(`is-active`);
+    function stopAllAudioPlayback() {
+      playbackToken += 1;
+      if (activeAudioEl) {
+        try {
+          activeAudioEl.pause();
+          activeAudioEl.currentTime = 0;
+        } catch (e) {
+          /* ignore */
+        }
+        activeAudioEl = null;
+      }
+      if ('speechSynthesis' in window && window.speechSynthesis) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch (e) {
+          /* ignore */
+        }
+      }
+      clearTileHighlights();
+      setAudioStatus(`Reproducción detenida. Selecciona una opción para continuar.`, `Audio guiado`);
+    }
+
+    function renderSelectedWord() {
+      const entry = SAMPLE_WORDS[currentWordIdx];
+      if (!entry) return;
+
+      for (let i = 0; i < SAMPLE_WORDS.length; i += 1) {
+        const tab = document.getElementById('word-tab-' + i);
+        if (tab) {
+          if (i === currentWordIdx) {
+            tab.classList.add('is-active');
+          } else {
+            tab.classList.remove('is-active');
+          }
+        }
+      }
+
+      const trackTag = document.getElementById('stage-track-tag');
+      const capTag = document.getElementById('stage-capital-tag');
+      const wordText = document.getElementById('active-word-text');
+      const wordHint = document.getElementById('active-word-hint');
+      const rack = document.getElementById('letters-rack');
+      const input = document.getElementById('sample-spell-input');
+      const feedback = document.getElementById('practice-feedback');
+
+      if (trackTag) trackTag.textContent = `Pista #` + entry.id;
+      if (capTag) {
+        capTag.style.display = entry.capitalRule ? 'inline-flex' : 'none';
+      }
+      if (wordText) {
+        wordText.textContent = entry.word;
+        if (isWordHidden) {
+          wordText.classList.add('is-hidden-word');
+        } else {
+          wordText.classList.remove('is-hidden-word');
+        }
+      }
+      if (wordHint) wordHint.textContent = entry.hint;
+
+      if (rack) {
+        let html = '';
+        if (entry.capitalRule) {
+          html += `<span class="letter-tile is-capital-cue" id="letter-tile-cap">Capital Letter</span>`;
+        }
+        const chars = entry.word.split('');
+        for (let idx = 0; idx < chars.length; idx += 1) {
+          html += `<span class="letter-tile" id="letter-tile-${idx}">${chars[idx]}</span>`;
+        }
+        rack.innerHTML = html;
+      }
+
+      if (input) input.value = '';
+      if (feedback) {
+        feedback.textContent = '';
+        feedback.className = 'practice-feedback';
+      }
+      setAudioStatus(`Palabra lista: ${entry.word}.`, `Audio guiado`);
+    }
+
+    function selectSampleWord(index) {
+      if (index < 0 || index >= SAMPLE_WORDS.length) return;
+      stopAllAudioPlayback();
+      currentWordIdx = index;
+      renderSelectedWord();
+    }
+
+    function toggleHideSampleWord() {
+      isWordHidden = !isWordHidden;
+      const wordText = document.getElementById('active-word-text');
+      const btn = document.getElementById('toggle-hide-word-btn');
+      if (wordText) {
+        wordText.classList.toggle('is-hidden-word', isWordHidden);
+      }
+      if (btn) {
+        btn.textContent = isWordHidden
+          ? 'Mostrar palabra'
+          : 'Ocultar palabra (modo dictado)';
       }
     }
 
-    function playMp3(src) {
-      return new Promise(function (resolve, reject) {
-        if (typeof Audio === `undefined`) {
-          reject(new Error(`NoAudio`));
+    function playMp3File(src, token) {
+      return new Promise(function (resolve) {
+        if (token !== playbackToken) {
+          resolve(false);
           return;
         }
-        const audio = new Audio(src);
-        audio.playbackRate = isSlow ? 0.8 : 1.0;
-        currentAudio = audio;
         let settled = false;
-
-        function failOnce() {
+        function finish(ok) {
           if (settled) return;
           settled = true;
-          reject(new Error(`AudioError`));
+          resolve(ok);
         }
-
-        audio.addEventListener(`ended`, function () {
-          if (settled) return;
-          settled = true;
-          resolve();
-        });
-        audio.addEventListener(`error`, failOnce);
-
         try {
-          const p = audio.play();
-          if (p && typeof p.then === `function`) {
-            p.catch(failOnce);
+          const audio = new Audio(src);
+          activeAudioEl = audio;
+          const guardTimer = setTimeout(function () {
+            finish(false);
+          }, 2600);
+
+          audio.addEventListener('ended', function () {
+            clearTimeout(guardTimer);
+            finish(true);
+          });
+          audio.addEventListener('error', function () {
+            clearTimeout(guardTimer);
+            finish(false);
+          });
+
+          const playPromise = audio.play();
+          if (playPromise && typeof playPromise.then === 'function') {
+            playPromise.catch(function () {
+              clearTimeout(guardTimer);
+              finish(false);
+            });
           }
         } catch (err) {
-          failOnce();
+          finish(false);
         }
       });
     }
 
-    function speakFallback(text, rateOverride) {
+    function speakFallbackText(text, rate, token) {
       return new Promise(function (resolve) {
-        if (typeof window === `undefined` || !(`speechSynthesis` in window) || typeof SpeechSynthesisUtterance === `undefined`) {
-          setTimeout(resolve, 420);
+        if (token !== playbackToken) {
+          resolve();
           return;
         }
-        try {
-          const utter = new SpeechSynthesisUtterance(text);
-          utter.lang = `en-US`;
-          utter.rate = rateOverride || (isSlow ? 0.72 : 0.92);
-          utter.onend = function () { resolve(); };
-          utter.onerror = function () { resolve(); };
-          window.speechSynthesis.speak(utter);
-        } catch (err) {
-          setTimeout(resolve, 420);
+        if ('speechSynthesis' in window && window.speechSynthesis) {
+          try {
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'en-US';
+            utter.rate = rate || 0.9;
+            let done = false;
+            const safeTimeout = setTimeout(function () {
+              if (!done) {
+                done = true;
+                resolve();
+              }
+            }, 2200);
+            utter.onend = function () {
+              clearTimeout(safeTimeout);
+              if (!done) {
+                done = true;
+                resolve();
+              }
+            };
+            utter.onerror = function () {
+              clearTimeout(safeTimeout);
+              if (!done) {
+                done = true;
+                resolve();
+              }
+            };
+            window.speechSynthesis.speak(utter);
+            return;
+          } catch (e) {
+            /* fallback timing */
+          }
         }
+        setTimeout(resolve, 460);
       });
     }
 
-    async function playWordOrFallback(src, fallbackText) {
-      try {
-        await playMp3(src);
-        return `local`;
-      } catch (err) {
-        await speakFallback(fallbackText);
-        return `browser`;
-      }
-    }
-
-    function renderWordStage() {
-      const item = SAMPLE_WORDS[currentIdx];
-      if (!item) return;
-
-      const codeEl = document.getElementById(`word-code`);
-      const displayEl = document.getElementById(`word-display`);
-      const meaningEl = document.getElementById(`word-meaning`);
-      const exampleEl = document.getElementById(`word-example`);
-      const tilesEl = document.getElementById(`letter-tiles`);
-      const ruleTitleEl = document.getElementById(`rule-title`);
-      const ruleTextEl = document.getElementById(`rule-text`);
-      const inputEl = document.getElementById(`spell-input`);
-      const feedbackEl = document.getElementById(`spell-feedback`);
-
-      if (codeEl) codeEl.textContent = `Palabra #${item.id} · ${item.category}`;
-      if (displayEl) {
-        if (isMasked) {
-          displayEl.textContent = item.word.split(``).map(function () { return `•`; }).join(``);
-          displayEl.classList.add(`is-masked`);
-        } else {
-          displayEl.textContent = item.word;
-          displayEl.classList.remove(`is-masked`);
-        }
-      }
-      if (meaningEl) meaningEl.textContent = item.meaning;
-      if (exampleEl) exampleEl.textContent = item.example;
-      if (ruleTitleEl) ruleTitleEl.textContent = item.ruleTitle;
-      if (ruleTextEl) ruleTextEl.textContent = item.ruleText;
-
-      if (tilesEl) {
-        tilesEl.innerHTML = ``;
-        if (item.hasCapital) {
-          const capChip = document.createElement(`span`);
-          capChip.className = `letter-tile is-cap-tag`;
-          capChip.id = `tile-cap`;
-          capChip.textContent = `Capital`;
-          tilesEl.appendChild(capChip);
-        }
-        const chars = item.word.split(``);
-        chars.forEach(function (ch, idx) {
-          const span = document.createElement(`span`);
-          span.className = `letter-tile`;
-          span.id = `tile-char-${idx}`;
-          span.textContent = isMasked ? `?` : ch;
-          tilesEl.appendChild(span);
-        });
-      }
-
-      if (inputEl) {
-        inputEl.value = ``;
-        inputEl.placeholder = item.hasCapital ? `Escribe la palabra (respeta mayúscula)` : `Escribe la palabra en inglés`;
-      }
-      if (feedbackEl) {
-        feedbackEl.className = `feedback-box`;
-        feedbackEl.textContent = ``;
-      }
-
-      SAMPLE_WORDS.forEach(function (_, idx) {
-        const tab = document.getElementById(`tab-${idx}`);
-        if (!tab) return;
-        tab.classList.toggle(`is-active`, idx === currentIdx);
-        tab.setAttribute(`aria-selected`, idx === currentIdx ? `true` : `false`);
-        tab.classList.toggle(`is-solved`, solvedSet.has(idx));
-      });
-    }
-
-    function selectWord(index) {
-      if (index < 0 || index >= SAMPLE_WORDS.length) return;
-      stopAllAudio();
-      currentIdx = index;
-      renderWordStage();
-      setAudioStatus(`Palabra lista. Pulsa escuchar o deletrear para practicar.`, false);
-    }
-
-    function toggleWordVisibility() {
-      isMasked = !isMasked;
-      const btn = document.getElementById(`toggle-mask-btn`);
-      if (btn) {
-        btn.textContent = isMasked ? `Mostrar palabra` : `Ocultar letras (Modo dictado)`;
-      }
-      renderWordStage();
-    }
-
-    function toggleSpeed() {
-      isSlow = !isSlow;
-      const btn = document.getElementById(`btn-speed`);
-      if (btn) {
-        btn.textContent = isSlow ? `Ritmo: Lento` : `Ritmo: Normal`;
-      }
-    }
-
-    async function playCurrentWord() {
-      const item = SAMPLE_WORDS[currentIdx];
-      if (!item) return;
-      stopAllAudio();
-      spellCancelled = false;
-      setAudioStatus(`Reproduciendo palabra: ${item.word}…`, true);
-      const mode = await playWordOrFallback(item.audioFile, item.word);
-      if (!spellCancelled) {
-        const label = mode === `local`
-          ? `Audio oficial reproducido.`
-          : `Reproducido mediante audio de respaldo del navegador.`;
-        setAudioStatus(label, false);
-      }
-    }
-
-    function delayMs(ms) {
+    function pauseMs(ms) {
       return new Promise(function (resolve) {
         setTimeout(resolve, ms);
       });
     }
 
-    async function spellCurrentWord() {
-      const item = SAMPLE_WORDS[currentIdx];
-      if (!item) return;
-      stopAllAudio();
-      spellCancelled = false;
-      setAudioStatus(`Deletreando letra por letra…`, true);
-
-      let usedBrowserFallback = false;
-
-      if (item.hasCapital) {
-        const capTile = document.getElementById(`tile-cap`);
-        if (capTile) capTile.classList.add(`is-speaking`);
-        const capMode = await playWordOrFallback(`audio/letters/capital.mp3`, `Capital letter`);
-        if (capMode === `browser`) usedBrowserFallback = true;
-        if (capTile) capTile.classList.remove(`is-speaking`);
-        if (spellCancelled) return;
-        await delayMs(isSlow ? 260 : 140);
-      }
-
-      const chars = item.word.split(``);
-      for (let i = 0; i < chars.length; i += 1) {
-        if (spellCancelled) return;
-        const ch = chars[i];
-        const lower = ch.toLowerCase();
-        const tile = document.getElementById(`tile-char-${i}`);
-        if (tile) tile.classList.add(`is-speaking`);
-
-        const letterMode = await playWordOrFallback(`audio/letters/${lower}.mp3`, lower);
-        if (letterMode === `browser`) usedBrowserFallback = true;
-
-        if (tile) tile.classList.remove(`is-speaking`);
-        if (spellCancelled) return;
-        await delayMs(isSlow ? 240 : 120);
-      }
-
-      if (!spellCancelled) {
-        setAudioStatus(
-          usedBrowserFallback
-            ? `Deletreo completado con audio de respaldo del navegador.`
-            : `Deletreo letra por letra completado.`,
-          false
-        );
+    async function playWordUnit(entry, token) {
+      const mp3Played = await playMp3File(entry.audioFile, token);
+      if (token !== playbackToken) return;
+      if (!mp3Played) {
+        setAudioStatus(`Reproduciendo "${entry.word}" con respaldo de voz del navegador…`, `Respaldo automático`);
+        await speakFallbackText(entry.word, 0.88, token);
       }
     }
 
-    function handleSpellKey(event) {
-      if (event && event.key === `Enter`) {
-        event.preventDefault();
-        checkSpelling();
+    async function playLetterUnit(letter, token) {
+      const lower = letter.toLowerCase();
+      const letterSrc = `audio/letters/${lower}.mp3`;
+      const mp3Played = await playMp3File(letterSrc, token);
+      if (token !== playbackToken) return;
+      if (!mp3Played) {
+        await speakFallbackText(lower, 0.92, token);
       }
     }
 
-    function checkSpelling() {
-      const item = SAMPLE_WORDS[currentIdx];
-      const inputEl = document.getElementById(`spell-input`);
-      const feedbackEl = document.getElementById(`spell-feedback`);
-      if (!item || !inputEl || !feedbackEl) return;
+    async function playCurrentWordOnly() {
+      stopAllAudioPlayback();
+      const token = playbackToken;
+      const entry = SAMPLE_WORDS[currentWordIdx];
+      if (!entry) return;
 
-      const typed = inputEl.value.trim();
-      if (!typed) {
-        feedbackEl.className = `feedback-box is-err`;
-        feedbackEl.textContent = `Escribe la palabra en el campo antes de comprobar.`;
-        return;
+      setAudioStatus(`Reproduciendo pronunciación de "${entry.word}"…`, `Audio oficial`);
+      await playWordUnit(entry, token);
+      if (token === playbackToken) {
+        setAudioStatus(`Pronunciación completada: ${entry.word}.`, `Audio guiado`);
       }
+    }
 
-      if (item.hasCapital) {
-        if (typed === item.word) {
-          markSolved();
-          feedbackEl.className = `feedback-box is-ok`;
-          feedbackEl.textContent = `Correcto: “${item.word}” escrita con mayúscula inicial. Recuerda decir “Capital Letter” antes de la C.`;
-        } else if (typed.toLowerCase() === item.word.toLowerCase()) {
-          feedbackEl.className = `feedback-box is-err`;
-          feedbackEl.textContent = `Casi correcto, pero “${item.word}” es nombre propio y requiere mayúscula inicial (“Capital Letter”).`;
-        } else {
-          feedbackEl.className = `feedback-box is-err`;
-          feedbackEl.textContent = `Revisa el orden de las letras e inténtalo de nuevo escuchando el deletreo.`;
+    async function playSaySpellSaySequence() {
+      stopAllAudioPlayback();
+      const token = playbackToken;
+      const entry = SAMPLE_WORDS[currentWordIdx];
+      if (!entry) return;
+
+      setAudioStatus(`Paso 1 (Say): pronunciando "${entry.word}"…`, `Say – Spell – Say`);
+      await playWordUnit(entry, token);
+      if (token !== playbackToken) return;
+
+      await pauseMs(240);
+      if (token !== playbackToken) return;
+
+      setAudioStatus(`Paso 2 (Spell): deletreando letra por letra…`, `Say – Spell – Say`);
+      if (entry.capitalRule) {
+        const capTile = document.getElementById('letter-tile-cap');
+        if (capTile) capTile.classList.add('is-speaking');
+        const capMp3 = await playMp3File(`audio/letters/capital.mp3`, token);
+        if (!capMp3 && token === playbackToken) {
+          await speakFallbackText(`capital letter`, 0.92, token);
         }
+        if (capTile) capTile.classList.remove('is-speaking');
+        await pauseMs(140);
+      }
+
+      const chars = entry.word.split('');
+      for (let i = 0; i < chars.length; i += 1) {
+        if (token !== playbackToken) return;
+        clearTileHighlights();
+        const tile = document.getElementById('letter-tile-' + i);
+        if (tile) tile.classList.add('is-speaking');
+        await playLetterUnit(chars[i], token);
+        await pauseMs(110);
+      }
+      clearTileHighlights();
+      if (token !== playbackToken) return;
+
+      await pauseMs(220);
+      if (token !== playbackToken) return;
+
+      setAudioStatus(`Paso 3 (Say): cerrando con "${entry.word}"…`, `Say – Spell – Say`);
+      await playWordUnit(entry, token);
+      if (token === playbackToken) {
+        setAudioStatus(`Secuencia Say – Spell – Say completada para ${entry.word}.`, `Audio guiado`);
+      }
+    }
+
+    function checkSampleSpelling(event) {
+      if (event) event.preventDefault();
+      const input = document.getElementById('sample-spell-input');
+      const feedback = document.getElementById('practice-feedback');
+      const entry = SAMPLE_WORDS[currentWordIdx];
+      if (!input || !feedback || !entry) return;
+
+      const typed = input.value.trim();
+      if (!typed) {
+        feedback.textContent = `Escribe la palabra antes de verificar.`;
+        feedback.className = `practice-feedback is-err`;
         return;
       }
 
-      if (typed.toUpperCase() === item.word.toUpperCase()) {
-        markSolved();
-        feedbackEl.className = `feedback-box is-ok`;
-        feedbackEl.textContent = `¡Excelente! Deletreo correcto para ${item.word}.`;
+      if (entry.capitalRule) {
+        if (typed === entry.word) {
+          feedback.textContent = `Excelente. Respeta la mayúscula inicial en "Cuba" y recuerda decir "Capital Letter" al competir.`;
+          feedback.className = `practice-feedback is-ok`;
+        } else if (typed.toLowerCase() === entry.word.toLowerCase()) {
+          feedback.textContent = `Las letras son correctas, pero "Cuba" lleva mayúscula inicial ("Capital Letter C").`;
+          feedback.className = `practice-feedback is-err`;
+        } else {
+          feedback.textContent = `Revisa el orden de las letras e intenta escuchar el deletreo nuevamente.`;
+          feedback.className = `practice-feedback is-err`;
+        }
       } else {
-        feedbackEl.className = `feedback-box is-err`;
-        feedbackEl.textContent = `Aún no coincide. Escucha “Deletrear letra por letra” y vuelve a intentarlo.`;
+        if (typed.toUpperCase() === entry.word.toUpperCase()) {
+          feedback.textContent = `Correcto. Deletreaste "${entry.word}" con precisión.`;
+          feedback.className = `practice-feedback is-ok`;
+        } else {
+          feedback.textContent = `Aún no coincide con "${entry.word}". Escucha el deletreo paso a paso y vuelve a intentarlo.`;
+          feedback.className = `practice-feedback is-err`;
+        }
       }
     }
 
-    function markSolved() {
-      solvedSet.add(currentIdx);
-      const tab = document.getElementById(`tab-${currentIdx}`);
-      if (tab) tab.classList.add(`is-solved`);
-
-      const count = solvedSet.size;
-      const label = document.getElementById(`progress-label`);
-      const fill = document.getElementById(`progress-fill`);
-      if (label) {
-        label.textContent = `Muestra completada: ${count} de ${SAMPLE_WORDS.length} palabras`;
-      }
-      if (fill) {
-        fill.style.width = `${(count / SAMPLE_WORDS.length) * 100}%`;
+    function toggleFaq(index) {
+      const item = document.getElementById('faq-' + index);
+      if (!item) return;
+      const trigger = item.querySelector('.faq-trigger');
+      const willOpen = !item.classList.contains('is-open');
+      item.classList.toggle('is-open', willOpen);
+      if (trigger) {
+        trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
       }
     }
 
-    function selectWhatsappPackage(pkgIndex) {
-      const pkgName = WA_PACKAGES[pkgIndex] || WA_PACKAGES[1];
-      selectedPackageText = pkgName;
-      const pkgEl = document.getElementById(`wa-selected-pkg`);
-      if (pkgEl) {
-        pkgEl.textContent = pkgName;
+    function openCredentialsModal() {
+      const modal = document.getElementById('credentials-modal');
+      if (!modal) return;
+      modal.classList.add('is-open');
+    }
+
+    function closeCredentialsModal() {
+      const modal = document.getElementById('credentials-modal');
+      if (!modal) return;
+      modal.classList.remove('is-open');
+    }
+
+    const PACKAGES_INFO = {
+      audioguia: `Audio-Guía ($100 MXN)`,
+      campeon: `Plan Campeón ($150 MXN)`,
+      docente1: `Paquete Docente 1 salón ($400 MXN)`,
+      docente2: `Paquete Docente 2 salones ($700 MXN)`,
+      escolar: `Licencia Escolar 20 alumnos + docentes ($1,000 MXN)`,
+      consulta: `Consulta sobre paquetes o reembolso`
+    };
+
+    function openWhatsappModal(packageKey) {
+      const modal = document.getElementById('whatsapp-modal');
+      const selectedEl = document.getElementById('wa-selected-package');
+      const messageEl = document.getElementById('wa-message-box');
+      const statusEl = document.getElementById('wa-copy-status');
+      if (!modal || !selectedEl || !messageEl) return;
+
+      const packageName = PACKAGES_INFO[packageKey] || `Plan Campeón ($150 MXN)`;
+      selectedEl.textContent = packageName;
+      messageEl.value = `Hola Lic. José Luis Sánchez, me interesa información sobre ${packageName} de Spelling Bee Trainer 2027 (Nivel Secundaria). ¿Me comparte los pasos de activación?`;
+      if (statusEl) statusEl.textContent = '';
+      modal.classList.add('is-open');
+    }
+
+    function closeWhatsappModal() {
+      const modal = document.getElementById('whatsapp-modal');
+      if (!modal) return;
+      modal.classList.remove('is-open');
+    }
+
+    function handleBackdropClick(event, modalId) {
+      if (event.target && event.target.id === modalId) {
+        const modal = document.getElementById(modalId);
+        if (modal) modal.classList.remove('is-open');
+      }
+    }
+
+    function copyTextSafely(text, okMessage) {
+      const statusEl = document.getElementById('wa-copy-status');
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () {
+          if (statusEl) statusEl.textContent = okMessage;
+        }).catch(function () {
+          if (statusEl) statusEl.textContent = `Texto listo para copiar manualmente desde el recuadro.`;
+        });
+      } else {
+        if (statusEl) statusEl.textContent = `Selecciona el texto del recuadro para copiarlo.`;
       }
     }
 
     function copyWhatsappMessage() {
-      const msg = `Hola Lic. José Luis Sánchez, me interesa adquirir el paquete ${selectedPackageText} de Spelling Bee Trainer 2027 (Nivel Secundaria). Teléfono de contacto: 997-127-0514 / 5219971270514.`;
-      const fb = document.getElementById(`copy-feedback`);
-
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
-        navigator.clipboard.writeText(msg).then(function () {
-          if (fb) fb.textContent = `Mensaje y número copiados al portapapeles.`;
-        }).catch(function () {
-          if (fb) fb.textContent = `Número WhatsApp: 997-127-0514 (5219971270514).`;
-        });
-      } else if (fb) {
-        fb.textContent = `Número WhatsApp: 997-127-0514 (5219971270514).`;
-      }
+      const messageEl = document.getElementById('wa-message-box');
+      if (!messageEl) return;
+      copyTextSafely(messageEl.value, `Mensaje copiado. Envíalo por WhatsApp al 997-127-0514.`);
     }
 
-    function toggleFaq(idx) {
-      const items = document.querySelectorAll(`.faq-item`);
-      const target = items[idx];
-      if (!target) return;
-      const trigger = target.querySelector(`.faq-trigger`);
-      const willOpen = !target.classList.contains(`is-open`);
-
-      items.forEach(function (item) {
-        item.classList.remove(`is-open`);
-        const btn = item.querySelector(`.faq-trigger`);
-        if (btn) btn.setAttribute(`aria-expanded`, `false`);
-      });
-
-      if (willOpen) {
-        target.classList.add(`is-open`);
-        if (trigger) trigger.setAttribute(`aria-expanded`, `true`);
-      }
+    function copyWhatsappNumber() {
+      copyTextSafely(`5219971270514`, `Número 5219971270514 (997-127-0514) copiado.`);
     }
 
-    renderWordStage();
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        closeCredentialsModal();
+        closeWhatsappModal();
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+      renderSelectedWord();
+    });
   </script>
 </body>
 </html>
