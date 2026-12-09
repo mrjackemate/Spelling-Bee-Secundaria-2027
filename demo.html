@@ -6,26 +6,28 @@
   <meta name="artifact-type" content="tool">
   <meta name="design-style" content="nocturne">
   <title>Spelling Bee Trainer 2027 · Edición Demo Gratuita</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a101d'/%3E%3Cellipse cx='24' cy='21' rx='9' ry='6' transform='rotate(-25 24 21)' fill='%237cc4e8' fill-opacity='0.75'/%3E%3Cellipse cx='40' cy='21' rx='9' ry='6' transform='rotate(25 40 21)' fill='%237cc4e8' fill-opacity='0.75'/%3E%3Cellipse cx='32' cy='38' rx='13' ry='15' fill='%23dfaa5b'/%3E%3Cpath d='M20 35h24M19.5 41h25M22 47h20' stroke='%230a101d' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='22' r='6.5' fill='%23dfaa5b' stroke='%230a101d' stroke-width='2'/%3E%3Cpath d='M28 16l-4-5M36 16l4-5' stroke='%23dfaa5b' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
   <style>
     :root {
       color-scheme: dark;
 
-      /* 1. Nocturne palette: deep Prussian midnight & celestial brass */
+      /* Page and surfaces: Prussian midnight steps */
       --background: #0a101d;
       --surface-container-low: #0e1626;
       --surface-container: #111b2e;
       --surface-container-high: #17243c;
 
+      /* Text */
       --on-surface: #f2ece1;
       --on-surface-variant: #9ba8bf;
 
+      /* Borders */
       --outline: #384d73;
       --outline-variant: #21304d;
 
+      /* Accents */
       --primary: #dfaa5b;
       --on-primary: #0a101d;
       --primary-container: #2b261c;
@@ -34,8 +36,8 @@
       --tertiary: #7cc4e8;
       --error: #f27474;
       --on-error: #1a0606;
-      --error-container: #33161a;
 
+      /* Data series */
       --data-1: #dfaa5b;
       --data-2: #7cc4e8;
       --data-3: #52d19c;
@@ -45,41 +47,39 @@
       /* Fonts */
       --font-headline: 'EB Garamond', Georgia, serif;
       --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      --font-label: 'JetBrains Mono', ui-monospace, monospace;
+      --font-label: 'JetBrains Mono', monospace;
 
       /* Shape */
       --rounded: 0.25rem;
-      --rounded-lg: 0.375rem;
+      --rounded-lg: 0.5rem;
       --rounded-full: 9999px;
 
       /* Style effects */
       --hairline: 1px solid var(--outline-variant);
       --hairline-strong: 1px solid var(--outline);
-      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.06);
-      --brass-glow: radial-gradient(circle at 86% 12%, rgba(223, 170, 91, 0.11), transparent 48%);
-      --brass-shadow: 0 0 18px rgba(223, 170, 91, 0.28);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
       --heading-tracking: -0.015em;
       --label-tracking: 0.06em;
       --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
       --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
       --positive-tint: color-mix(in srgb, var(--positive) 14%, transparent);
-      --warning-tint: color-mix(in srgb, var(--warning) 14%, transparent);
       --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
 
-      /* 3. Shared semantic & focus tokens */
+      /* Semantic */
       --positive: #52d19c;
-      --warning: #eab354;
+      --warning: #dfaa5b;
       --focus: #dfaa5b;
 
-      /* Type scale (Focused Tool) */
-      --display-size: clamp(1.875rem, 1.45rem + 1.4vw, 2.5rem);
-      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
-      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
-      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      /* Type scale (Focused Tool + legible EB Garamond display) */
+      --display-size: clamp(1.95rem, 1.45rem + 1.5vw, 2.65rem);
+      --headline-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.65rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
       --label-size: 0.75rem;
+      --nav-size: clamp(1.05rem, 0.98rem + 0.25vw, 1.15rem);
 
       /* Spacing scale (4pt base) */
-      --space-2xs: 0.125rem;
       --space-xs: 0.25rem;
       --space-sm: 0.5rem;
       --space-md: 1rem;
@@ -106,28 +106,32 @@
       color: var(--on-surface);
       font-family: var(--font-body);
       font-size: var(--body-size);
-      line-height: 1.5;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
+
     header { position: static !important; }
-    button, input, select, textarea { font-family: inherit; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
 
     :focus-visible {
       outline: 2px solid var(--focus);
       outline-offset: 2px;
     }
 
-    .page-grid {
+    .app-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-lg);
       display: grid;
       gap: var(--space-lg);
-      padding: var(--space-lg);
-      max-width: 1200px;
-      margin: 0 auto;
-      overflow: hidden;
     }
-    .page-grid * { min-width: 0; }
+    .app-shell * { min-width: 0; }
 
-    /* Hero Header: Two-column asymmetric layout */
+    /* Hero Header */
     .hero-header {
       background-color: var(--surface-container-low);
       background-image: var(--brass-glow);
@@ -137,55 +141,46 @@
       padding: var(--space-lg);
       display: grid;
       grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-      gap: var(--space-lg);
+      gap: var(--space-xl);
       align-items: start;
     }
 
     .brand-lockup {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       gap: var(--space-md);
+      margin-bottom: var(--space-md);
     }
 
     .bee-emblem {
-      width: 56px;
-      height: 56px;
+      width: 60px;
+      height: 60px;
       flex-shrink: 0;
-      border-radius: var(--rounded-lg);
-      background: var(--primary-container);
-      border: var(--hairline-strong);
       display: grid;
       place-items: center;
-      padding: var(--space-xs);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-lg);
       box-shadow: var(--panel-highlight);
     }
-    .bee-emblem img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
     .bee-emblem svg {
-      width: 36px;
-      height: 36px;
-      color: var(--primary);
-      display: none;
-    }
-    .bee-emblem.is-fallback svg {
+      width: 44px;
+      height: 44px;
       display: block;
     }
-    .bee-emblem.is-fallback img {
-      display: none;
-    }
+    .bee-wing { fill: var(--tertiary); fill-opacity: 0.72; }
+    .bee-body { fill: var(--primary); }
+    .bee-stripe { stroke: var(--background); stroke-width: 2.6; stroke-linecap: round; }
+    .bee-outline { stroke: var(--primary); stroke-width: 2; stroke-linecap: round; fill: none; }
 
     .hero-title {
       font-family: var(--font-headline);
       font-weight: 500;
       font-size: var(--display-size);
-      letter-spacing: var(--heading-tracking);
       line-height: 1.08;
-      margin: 0;
+      letter-spacing: var(--heading-tracking);
       color: var(--on-surface);
+      margin: 0;
     }
     .hero-title em {
       font-style: italic;
@@ -193,7 +188,7 @@
       color: var(--primary);
     }
 
-    .deck-brass {
+    .hero-subtitle {
       font-family: var(--font-label);
       font-size: var(--label-size);
       letter-spacing: var(--label-tracking);
@@ -202,27 +197,25 @@
       margin-top: var(--space-xs);
     }
 
-    .hero-desc {
-      margin: var(--space-md) 0 0 0;
+    .hero-lede {
+      margin: 0;
       color: var(--on-surface-variant);
       max-width: 62ch;
-      line-height: 1.58;
+      line-height: 1.6;
     }
 
-    /* Right column: Telemetry / Edition Panel */
-    .telemetry-panel {
+    /* Telemetry / Stats Panel */
+    .stats-panel {
       background: var(--surface-container);
       border: var(--hairline);
       box-shadow: var(--panel-highlight);
       border-radius: var(--rounded-lg);
       padding: var(--space-md);
-      display: flex;
-      flex-direction: column;
+      display: grid;
       gap: var(--space-md);
-      container-type: inline-size;
     }
 
-    .telemetry-head {
+    .stats-panel-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -231,32 +224,31 @@
       padding-bottom: var(--space-sm);
     }
 
-    .telemetry-title {
+    .stats-panel-title {
       font-family: var(--font-label);
       font-size: var(--label-size);
       letter-spacing: var(--label-tracking);
       text-transform: uppercase;
-      color: var(--primary);
-      margin: 0;
+      color: var(--tertiary);
+      font-weight: 600;
     }
 
-    .metrics-grid {
+    .stats-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--space-sm);
     }
 
-    .metric-tile {
+    .stat-tile {
       background: var(--background);
       border: var(--hairline);
       border-radius: var(--rounded);
       padding: var(--space-sm) var(--space-md);
-      display: flex;
-      flex-direction: column;
+      display: grid;
       gap: var(--space-xs);
     }
 
-    .metric-label {
+    .stat-label {
       font-family: var(--font-label);
       font-size: var(--label-size);
       letter-spacing: var(--label-tracking);
@@ -264,128 +256,120 @@
       color: var(--on-surface-variant);
     }
 
-    .metric-value {
-      font-family: var(--font-label);
-      font-size: var(--headline-size);
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      color: var(--on-surface);
-      line-height: 1.15;
-    }
-
-    .metric-value.is-accent { color: var(--primary); }
-    .metric-value.is-sky { color: var(--tertiary); }
-    .metric-value.is-positive { color: var(--positive); }
-
-    /* Navigation Tabs */
-    .tab-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-      border-bottom: var(--hairline);
-      padding-bottom: var(--space-sm);
-    }
-
-    .tab-btn {
-      min-height: 44px;
-      padding: var(--space-sm) var(--space-md);
-      border-radius: var(--rounded);
-      border: var(--hairline);
-      background: var(--surface-container-low);
-      color: var(--on-surface-variant);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      letter-spacing: var(--label-tracking);
-      text-transform: uppercase;
+    .stat-value {
+      font-family: var(--font-headline);
+      font-size: 1.55rem;
       font-weight: 500;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-sm);
-      transition: background-color var(--dur-short) var(--ease-out),
-                  color var(--dur-short) var(--ease-out),
-                  box-shadow var(--dur-short) var(--ease-out);
-    }
-
-    .tab-btn:hover {
-      background: var(--surface-container-high);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
       color: var(--on-surface);
     }
+    .stat-value.accent-gold { color: var(--primary); }
+    .stat-value.accent-sky { color: var(--tertiary); }
+    .stat-value.accent-green { color: var(--positive); }
 
-    .tab-btn[aria-selected="true"] {
-      background: var(--primary);
-      color: var(--on-primary);
-      border-color: var(--primary);
-      font-weight: 600;
-    }
-
-    .tab-btn svg {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-    }
-
-    .tab-panel {
-      display: none;
-    }
-    .tab-panel.is-active {
-      display: block;
-      animation: panelFade var(--dur-short) var(--ease-out);
-    }
-
-    @keyframes panelFade {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Shared Panels & Buttons */
-    .panel {
-      background: var(--surface-container);
-      border: var(--hairline);
+    /* Prominent 4-Tool Navigation Bar */
+    .tool-nav-wrap {
+      background: var(--surface-container-low);
+      border: var(--hairline-strong);
       box-shadow: var(--panel-highlight);
       border-radius: var(--rounded-lg);
-      padding: var(--space-lg);
+      padding: var(--space-sm);
     }
 
-    .observation-well {
-      background: var(--background);
-      border: var(--hairline);
-      border-radius: var(--rounded);
-      padding: var(--space-lg);
+    .tool-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: stretch;
+      gap: var(--space-sm);
     }
 
-    .btn {
-      min-height: 44px;
-      padding: var(--space-sm) var(--space-md);
-      border-radius: var(--rounded);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      letter-spacing: var(--label-tracking);
-      text-transform: uppercase;
-      font-weight: 500;
-      cursor: pointer;
+    .nav-tool-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: var(--space-sm);
-      border: var(--hairline-strong);
-      background: transparent;
+      min-height: 52px;
+      padding: 0.75rem 1.35rem;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--nav-size);
+      letter-spacing: -0.01em;
       color: var(--on-surface);
-      transition: background-color var(--dur-micro) var(--ease-out),
-                  color var(--dur-micro) var(--ease-out),
+      background: var(--surface-container-high);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
                   transform var(--dur-micro) var(--ease-out),
-                  box-shadow var(--dur-micro) var(--ease-out);
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .nav-tool-btn svg {
+      width: 22px;
+      height: 22px;
+      stroke-width: 2.2;
+      flex-shrink: 0;
+    }
+
+    .nav-tool-btn:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      transform: translateY(-1px);
+    }
+
+    .nav-tool-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .nav-tool-btn.is-active:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: none;
+    }
+
+    /* Buttons & Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  opacity var(--dur-micro) var(--ease-out);
+    }
+    .btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
     }
     .btn:hover:not(:disabled) {
-      background: var(--surface-container-high);
-    }
-    .btn:active:not(:disabled) {
-      transform: translateY(1px);
+      background: var(--outline-variant);
+      border-color: var(--tertiary);
     }
     .btn:disabled {
       opacity: 0.45;
       cursor: not-allowed;
     }
+
     .btn-primary {
       background: var(--primary);
       color: var(--on-primary);
@@ -394,93 +378,127 @@
     }
     .btn-primary:hover:not(:disabled) {
       background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+      color: var(--on-primary);
     }
+
     .btn-sky {
       background: var(--sky-tint);
       color: var(--tertiary);
-      border-color: color-mix(in srgb, var(--tertiary) 40%, transparent);
+      border-color: color-mix(in srgb, var(--tertiary) 45%, transparent);
     }
     .btn-sky:hover:not(:disabled) {
       background: color-mix(in srgb, var(--tertiary) 22%, transparent);
+      border-color: var(--tertiary);
     }
+
     .btn-positive {
       background: var(--positive-tint);
       color: var(--positive);
-      border-color: color-mix(in srgb, var(--positive) 40%, transparent);
+      border-color: color-mix(in srgb, var(--positive) 45%, transparent);
     }
     .btn-positive:hover:not(:disabled) {
       background: color-mix(in srgb, var(--positive) 22%, transparent);
+      border-color: var(--positive);
     }
+
     .btn-danger {
       background: var(--error-tint);
       color: var(--error);
-      border-color: color-mix(in srgb, var(--error) 40%, transparent);
+      border-color: color-mix(in srgb, var(--error) 45%, transparent);
     }
     .btn-danger:hover:not(:disabled) {
-      background: color-mix(in srgb, var(--error) 22%, transparent);
+      background: color-mix(in srgb, var(--error) 24%, transparent);
+      border-color: var(--error);
     }
+
     .btn-sm {
       min-height: 36px;
       padding: var(--space-xs) var(--space-sm);
-    }
-    .btn svg {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
+      font-size: var(--label-size);
     }
 
-    .btn-row {
+    /* Panels */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .section-header {
       display: flex;
       flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
       gap: var(--space-sm);
-      align-items: center;
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
     }
 
-    /* Badges */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
-      border-radius: var(--rounded);
-      padding: var(--space-xs) var(--space-sm);
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .coord-label {
       font-family: var(--font-label);
       font-size: var(--label-size);
       letter-spacing: var(--label-tracking);
       text-transform: uppercase;
-      font-weight: 500;
+      color: var(--tertiary);
     }
-    .badge-sky {
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.03em;
       background: var(--sky-tint);
       color: var(--tertiary);
       border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
     }
-    .badge-brass {
+    .badge-gold {
       background: var(--brass-tint);
       color: var(--primary);
-      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+      border-color: color-mix(in srgb, var(--primary) 38%, transparent);
     }
-    .badge-positive {
+    .badge-green {
       background: var(--positive-tint);
       color: var(--positive);
-      border: 1px solid color-mix(in srgb, var(--positive) 35%, transparent);
+      border-color: color-mix(in srgb, var(--positive) 38%, transparent);
     }
-    .badge-warning {
-      background: var(--warning-tint);
-      color: var(--warning);
-      border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
-    }
-    .badge-error {
+    .badge-red {
       background: var(--error-tint);
       color: var(--error);
-      border: 1px solid color-mix(in srgb, var(--error) 35%, transparent);
+      border-color: color-mix(in srgb, var(--error) 38%, transparent);
+    }
+
+    .tab-view { display: none; }
+    .tab-view.is-active {
+      display: block;
+      animation: panelReveal var(--dur-short) var(--ease-out);
+    }
+    @keyframes panelReveal {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     /* Inputs */
     .field-group {
-      display: flex;
-      flex-direction: column;
+      display: grid;
       gap: var(--space-xs);
-      flex: 1 1 240px;
+      flex: 1;
     }
     .field-label {
       font-family: var(--font-label);
@@ -489,7 +507,14 @@
       text-transform: uppercase;
       color: var(--on-surface-variant);
     }
+    .input-row {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: end;
+      flex-wrap: wrap;
+    }
     .text-input {
+      width: 100%;
       min-height: 44px;
       padding: var(--space-sm) var(--space-md);
       background: var(--background);
@@ -497,286 +522,26 @@
       border-radius: var(--rounded);
       color: var(--on-surface);
       font-family: var(--font-label);
-      font-size: var(--subhead-size);
-      letter-spacing: 0.04em;
-      width: 100%;
+      font-size: 1rem;
+      transition: border-color var(--dur-micro) var(--ease-out);
     }
-    .text-input::placeholder {
-      color: var(--secondary);
-    }
-    .input-action-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-      align-items: flex-end;
-    }
-
-    /* Vocabulario Workspace */
-    .vocab-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
-      gap: var(--space-lg);
-      align-items: start;
-    }
-
-    .word-bank-panel {
-      background: var(--surface-container);
-      border: var(--hairline);
-      box-shadow: var(--panel-highlight);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-md);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-md);
-    }
-
-    .filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-xs);
-    }
-    .filter-pill {
-      min-height: 36px;
-      padding: var(--space-xs) var(--space-sm);
-      border-radius: var(--rounded);
-      border: var(--hairline);
-      background: var(--background);
-      color: var(--on-surface-variant);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      cursor: pointer;
-      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
-    }
-    .filter-pill[aria-pressed="true"] {
-      background: var(--brass-tint);
-      color: var(--primary);
+    .text-input:focus {
       border-color: var(--primary);
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
     }
 
-    .word-list {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-      max-height: 540px;
-      overflow-y: auto;
-      padding-right: var(--space-xs);
-    }
-
-    .word-item {
-      width: 100%;
-      min-height: 44px;
-      padding: var(--space-sm) var(--space-md);
-      border-radius: var(--rounded);
-      border: var(--hairline);
-      background: var(--surface-container-low);
-      color: var(--on-surface);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-sm);
-      text-align: left;
-      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
-    }
-    .word-item:hover {
-      background: var(--surface-container-high);
-    }
-    .word-item.is-selected {
-      background: var(--surface-container-high);
-      border-color: var(--primary);
-      box-shadow: inset 3px 0 0 var(--primary);
-    }
-
-    .word-item-left {
-      display: flex;
-      align-items: center;
-      gap: var(--space-sm);
-    }
-    .word-num {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      color: var(--tertiary);
-      font-variant-numeric: tabular-nums;
-    }
-    .word-text {
-      font-weight: 600;
-      color: var(--on-surface);
-    }
-    .word-level-dot {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      color: var(--on-surface-variant);
-    }
-    .word-mastered-mark {
-      color: var(--positive);
-      display: inline-flex;
-      align-items: center;
-    }
-
-    /* Word Stage */
-    .stage-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: var(--space-md);
-      border-bottom: var(--hairline);
-      padding-bottom: var(--space-md);
-      margin-bottom: var(--space-md);
-    }
-
-    .stage-word-display {
-      font-family: var(--font-headline);
-      font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
-      font-weight: 500;
-      letter-spacing: var(--heading-tracking);
-      line-height: 1.08;
-      color: var(--on-surface);
-      margin: var(--space-xs) 0 0 0;
-    }
-    .stage-word-display.is-masked {
-      letter-spacing: 0.14em;
-      color: var(--on-surface-variant);
-    }
-
-    .stage-meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-      align-items: center;
-    }
-
-    .definition-block {
-      display: grid;
-      gap: var(--space-sm);
-      margin-bottom: var(--space-lg);
-    }
-    .def-line {
-      margin: 0;
-      color: var(--on-surface);
-    }
-    .def-tag {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      text-transform: uppercase;
-      letter-spacing: var(--label-tracking);
-      color: var(--tertiary);
-      margin-right: var(--space-sm);
-    }
-    .example-line {
-      margin: 0;
-      color: var(--on-surface-variant);
-      font-style: italic;
-    }
-
-    /* Rule Alert Callout */
-    .rule-callout {
-      background: var(--primary-container);
-      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
-      border-radius: var(--rounded);
-      padding: var(--space-sm) var(--space-md);
-      color: var(--on-primary-container);
-      font-size: var(--body-size);
-      display: flex;
-      align-items: flex-start;
-      gap: var(--space-sm);
-      margin-bottom: var(--space-md);
-    }
-    .rule-callout svg {
-      width: 18px;
-      height: 18px;
-      color: var(--primary);
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    /* Synchronized Letter Tiles */
-    .tiles-section {
-      margin: var(--space-lg) 0;
-    }
-    .tiles-caption {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: var(--space-sm);
-      gap: var(--space-sm);
-      flex-wrap: wrap;
-    }
-    .letter-tiles {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-      min-height: 68px;
-      align-items: center;
-    }
-    .letter-tile {
-      min-width: 48px;
-      min-height: 54px;
-      padding: var(--space-sm) var(--space-md);
-      border-radius: var(--rounded);
-      border: var(--hairline-strong);
-      background: var(--surface-container-low);
-      color: var(--on-surface);
-      font-family: var(--font-label);
-      font-size: var(--headline-size);
-      font-weight: 600;
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform var(--dur-micro) var(--ease-out),
-                  background-color var(--dur-micro) var(--ease-out),
-                  color var(--dur-micro) var(--ease-out),
-                  box-shadow var(--dur-micro) var(--ease-out);
-    }
-    .letter-tile:hover {
-      background: var(--surface-container-high);
-    }
-    .letter-tile .cap-hint {
-      font-size: 0.625rem;
-      letter-spacing: var(--label-tracking);
-      text-transform: uppercase;
-      color: var(--primary);
-      line-height: 1;
-      margin-bottom: 2px;
-    }
-    .letter-tile.is-lit {
-      background: var(--primary);
-      color: var(--on-primary);
-      border-color: var(--primary);
-      box-shadow: var(--brass-shadow);
-      transform: translateY(-3px);
-    }
-    .letter-tile.is-lit .cap-hint {
-      color: var(--on-primary);
-    }
-    .letter-tile.is-done {
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-      border-color: var(--primary);
-    }
-
-    .protocol-readout {
-      margin-top: var(--space-sm);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      color: var(--tertiary);
-      min-height: 1.5em;
-    }
-
-    /* Feedback Banner */
+    /* Feedback banners */
     .feedback-box {
-      margin-top: var(--space-md);
-      padding: var(--space-md);
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
       border-radius: var(--rounded);
       border: var(--hairline);
-      background: var(--surface-container-low);
+      background: var(--background);
+      font-size: 0.92rem;
       display: none;
     }
-    .feedback-box.is-visible {
-      display: block;
-    }
+    .feedback-box.is-visible { display: block; }
     .feedback-box.is-success {
       background: var(--positive-tint);
       border-color: color-mix(in srgb, var(--positive) 45%, transparent);
@@ -793,278 +558,518 @@
       color: var(--tertiary);
     }
 
-    /* Flashcards & 30s Timer */
-    .flashcard-grid {
+    /* MODULE 1: VOCABULARIO */
+    .vocab-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
       gap: var(--space-lg);
       align-items: start;
     }
 
-    .flashcard-surface {
+    .word-list-panel {
       background: var(--surface-container);
       border: var(--hairline);
       box-shadow: var(--panel-highlight);
       border-radius: var(--rounded-lg);
-      padding: var(--space-xl) var(--space-lg);
-      min-height: 360px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: var(--space-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
     }
 
-    .flashcard-center {
-      text-align: center;
+    .word-list-scroll {
+      display: grid;
+      gap: var(--space-xs);
+      max-height: 620px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .word-item-btn {
+      width: 100%;
+      text-align: left;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: var(--space-md);
-      padding: var(--space-md) 0;
-    }
-
-    .flashcard-prompt-word {
-      font-family: var(--font-headline);
-      font-size: clamp(2.25rem, 1.6rem + 2.2vw, 3.25rem);
-      font-weight: 500;
-      color: var(--on-surface);
-      margin: 0;
-      letter-spacing: var(--heading-tracking);
-    }
-
-    .oral-script-box {
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
       background: var(--background);
       border: var(--hairline);
       border-radius: var(--rounded);
-      padding: var(--space-md);
-      font-family: var(--font-label);
-      color: var(--primary);
-      width: 100%;
-      word-break: break-word;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .word-item-btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .word-item-btn.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: inset 3px 0 0 var(--primary);
     }
 
-    .timer-card {
+    .word-item-main {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .word-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      min-width: 2.2rem;
+    }
+    .word-text-label {
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .word-item-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .mastered-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      border: 1.5px solid var(--outline);
+      display: inline-block;
+    }
+    .mastered-dot.is-done {
+      background: var(--positive);
+      border-color: var(--positive);
+    }
+
+    /* Study card */
+    .study-card {
       background: var(--surface-container);
       border: var(--hairline);
       box-shadow: var(--panel-highlight);
       border-radius: var(--rounded-lg);
       padding: var(--space-lg);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-md);
+      display: grid;
+      gap: var(--space-lg);
     }
 
-    .timer-ring-wrap {
+    .study-card-top {
       display: flex;
-      align-items: center;
+      flex-wrap: wrap;
+      align-items: flex-start;
       justify-content: space-between;
       gap: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+    }
+
+    .study-word-display {
+      font-family: var(--font-headline);
+      font-size: clamp(2.1rem, 1.6rem + 1.4vw, 2.9rem);
+      font-weight: 500;
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    /* Synchronized Say-Spell-Say Indicator & Letter Tiles */
+    .protocol-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .protocol-pill {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
       background: var(--background);
+      border: var(--hairline);
+      color: var(--on-surface-variant);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .protocol-pill.is-lit {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .letter-tiles-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: center;
+      min-height: 98px;
+    }
+
+    .letter-tile {
+      position: relative;
+      min-width: 46px;
+      height: 54px;
+      padding: 0 var(--space-sm);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-container);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      transition: transform var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .letter-tile.is-symbol {
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      background: var(--sky-tint);
+      border-color: color-mix(in srgb, var(--tertiary) 40%, transparent);
+    }
+    .letter-tile.is-capital::after {
+      content: 'MAYÚS';
+      font-size: 0.56rem;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      margin-top: 2px;
+      line-height: 1;
+    }
+    .letter-tile.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      transform: translateY(-4px) scale(1.06);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 30%, transparent);
+    }
+    .letter-tile.is-active.is-capital::after {
+      color: var(--on-primary);
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .definition-block {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .def-row-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin-bottom: 2px;
+    }
+
+    .rule-alert {
+      background: var(--primary-container);
+      border: 1px solid color-mix(in srgb, var(--primary) 45%, transparent);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      color: var(--on-primary-container);
+    }
+    .rule-alert svg {
+      width: 20px;
+      height: 20px;
+      color: var(--primary);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .quick-practice-box {
+      background: var(--surface-container-low);
       border: var(--hairline);
       border-radius: var(--rounded);
       padding: var(--space-md);
     }
 
+    /* MODULE 2: FLASHCARDS */
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .flashcard-stage {
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      min-height: 270px;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      text-align: center;
+      gap: var(--space-md);
+      cursor: pointer;
+      transition: border-color var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .flashcard-stage:hover {
+      border-color: var(--primary);
+    }
+
+    .flashcard-word {
+      font-family: var(--font-headline);
+      font-size: clamp(2.2rem, 1.7rem + 1.8vw, 3.2rem);
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .flashcard-hint {
+      color: var(--on-surface-variant);
+      max-width: 48ch;
+      margin: 0;
+    }
+
+    .timer-card {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .timer-readout-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
     .timer-digits {
       font-family: var(--font-label);
-      font-size: clamp(2.25rem, 1.8rem + 1.5vw, 3rem);
+      font-size: 2.25rem;
       font-weight: 600;
       font-variant-numeric: tabular-nums;
-      color: var(--primary);
+      color: var(--tertiary);
       line-height: 1;
     }
-    .timer-digits.is-warning { color: var(--warning); }
-    .timer-digits.is-expired { color: var(--error); }
+    .timer-digits.is-warn { color: var(--primary); }
+    .timer-digits.is-danger { color: var(--error); }
 
     .timer-bar-track {
       width: 100%;
-      height: 8px;
-      background: var(--surface-container-low);
+      height: 10px;
+      background: var(--surface-container-high);
       border-radius: var(--rounded-full);
       overflow: hidden;
-      border: var(--hairline);
     }
     .timer-bar-fill {
       height: 100%;
       width: 100%;
-      background: var(--primary);
-      transition: width var(--dur-short) linear, background-color var(--dur-short) var(--ease-out);
+      background: var(--tertiary);
+      transition: width 200ms linear, background-color var(--dur-short) var(--ease-out);
     }
-    .timer-bar-fill.is-warning { background: var(--warning); }
-    .timer-bar-fill.is-expired { background: var(--error); }
+    .timer-bar-fill.is-warn { background: var(--primary); }
+    .timer-bar-fill.is-danger { background: var(--error); }
 
-    .wildcard-box {
-      border-top: var(--hairline);
-      padding-top: var(--space-md);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-sm);
+    .mic-transcript-well {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      min-height: 68px;
+      color: var(--on-surface);
     }
 
-    /* Listening Challenge */
-    .challenge-layout {
+    /* MODULE 3: LISTENING CHALLENGE */
+    .challenge-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr);
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr);
       gap: var(--space-lg);
       align-items: start;
     }
 
-    .diff-letters {
+    .challenge-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .helper-chips {
       display: flex;
       flex-wrap: wrap;
       gap: var(--space-xs);
-      margin-top: var(--space-sm);
-    }
-    .diff-char {
-      min-width: 30px;
-      height: 34px;
-      padding: 0 var(--space-xs);
-      border-radius: var(--rounded);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-label);
-      font-weight: 600;
-      border: var(--hairline);
-    }
-    .diff-char.is-ok {
-      background: var(--positive-tint);
-      color: var(--positive);
-      border-color: color-mix(in srgb, var(--positive) 45%, transparent);
-    }
-    .diff-char.is-miss {
-      background: var(--error-tint);
-      color: var(--error);
-      border-color: color-mix(in srgb, var(--error) 45%, transparent);
     }
 
-    .error-list-panel {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-sm);
-    }
-
-    /* Urna / Sorteo */
-    .urn-layout {
+    .error-list-scroll {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: var(--space-xs);
+      max-height: 320px;
+      overflow-y: auto;
+    }
+    .error-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+
+    /* MODULE 4: URNA / SORTEO */
+    .urn-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
       gap: var(--space-lg);
       align-items: start;
     }
 
-    .ballot-grid {
+    .urn-ballot-box {
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+      justify-items: center;
+      text-align: center;
+      gap: var(--space-md);
+    }
+
+    .ballot-orb {
+      width: 112px;
+      height: 112px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      border: 2px solid var(--primary);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-headline);
+      font-size: 2.3rem;
+      font-weight: 500;
+      color: var(--primary);
+      box-shadow: 0 0 0 6px var(--brass-tint);
+    }
+
+    .checklist-grid {
+      display: grid;
       gap: var(--space-sm);
     }
-    .ballot-chip {
-      min-height: 44px;
-      border-radius: var(--rounded);
-      border: var(--hairline);
-      background: var(--background);
-      color: var(--on-surface-variant);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 600;
+    .judge-check-label {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform var(--dur-short) var(--ease-out),
-                  background-color var(--dur-short) var(--ease-out),
-                  color var(--dur-short) var(--ease-out);
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.92rem;
     }
-    .ballot-chip.is-drawn {
-      opacity: 0.38;
+    .judge-check-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .urn-pool-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .urn-dot {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      padding: 4px 8px;
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--hairline);
+      color: var(--on-surface-variant);
+    }
+    .urn-dot.is-drawn {
+      opacity: 0.42;
       text-decoration: line-through;
     }
-    .ballot-chip.is-current {
+    .urn-dot.is-current {
       background: var(--primary);
       color: var(--on-primary);
       border-color: var(--primary);
       opacity: 1;
       text-decoration: none;
-      box-shadow: var(--brass-shadow);
-      transform: scale(1.06);
-    }
-
-    .urn-log-list {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-      max-height: 220px;
-      overflow-y: auto;
-    }
-    .urn-log-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-sm);
-      padding: var(--space-xs) var(--space-sm);
-      border-bottom: var(--hairline);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
+      font-weight: 600;
     }
 
     /* Footer */
-    .site-footer {
+    .app-footer {
       text-align: center;
       color: var(--primary);
       border-top: var(--hairline);
-      padding: var(--space-lg) var(--space-md) var(--space-xl);
-      margin-top: var(--space-md);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-      align-items: center;
+      padding: var(--space-lg) var(--space-md) var(--space-sm);
+      font-size: 0.875rem;
+      line-height: 1.65;
     }
-    .site-footer p {
+    .app-footer p {
       margin: 0;
-      font-size: var(--body-size);
-      line-height: 1.5;
-    }
-    .site-footer .footer-sub {
-      font-size: var(--label-size);
-      font-family: var(--font-label);
-      letter-spacing: 0.03em;
     }
 
-    /* Responsive Breakpoints */
-    @container (max-width: 340px) {
-      .metrics-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 960px) {
+    /* Responsive breakpoints */
+    @media (max-width: 920px) {
       .hero-header,
       .vocab-layout,
       .flashcard-grid,
-      .challenge-layout,
-      .urn-layout {
+      .challenge-grid,
+      .urn-grid {
         grid-template-columns: 1fr;
+      }
+      .word-list-scroll {
+        max-height: 280px;
       }
     }
 
     @media (max-width: 640px) {
-      .page-grid {
+      .app-shell {
         padding: var(--space-sm);
         gap: var(--space-md);
       }
       .hero-header,
       .panel,
-      .flashcard-surface,
-      .timer-card {
+      .study-card {
         padding: var(--space-md);
       }
-      .brand-lockup {
-        flex-direction: column;
+      .stats-grid {
+        grid-template-columns: 1fr;
       }
-      .tab-bar {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .tab-btn {
-        justify-content: center;
+      .nav-tool-btn {
+        width: 100%;
       }
     }
 
@@ -1078,1694 +1083,1688 @@
   </style>
 </head>
 <body>
-  <div class="page-grid">
-
-    <!-- TWO-COLUMN HEADER (No back button, no author name in header, no voice label) -->
+  <div class="app-shell">
+    <!-- Encabezado superior en dos columnas -->
     <header class="hero-header">
-      <div class="hero-left">
+      <div>
         <div class="brand-lockup">
-          <div class="bee-emblem" id="bee-emblem">
-            <img src="icon_bee.png" alt="Spelling Bee Trainer 2027" id="bee-img">
-            <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-              <ellipse cx="22" cy="20" rx="10" ry="7" transform="rotate(-24 22 20)" stroke="currentColor" stroke-width="2.5" fill="currentColor" fill-opacity="0.18"/>
-              <ellipse cx="42" cy="20" rx="10" ry="7" transform="rotate(24 42 20)" stroke="currentColor" stroke-width="2.5" fill="currentColor" fill-opacity="0.18"/>
-              <ellipse cx="32" cy="37" rx="13" ry="15" stroke="currentColor" stroke-width="2.8" fill="currentColor" fill-opacity="0.14"/>
-              <path d="M21 33H43M20 40H44M23 47H41" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
-              <circle cx="32" cy="21" r="6" fill="currentColor"/>
-              <path d="M29 16L25 10M35 16L39 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M32 52L32 57" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          <div class="bee-emblem" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true">
+              <ellipse class="bee-wing" cx="23" cy="20" rx="10" ry="6.5" transform="rotate(-24 23 20)"/>
+              <ellipse class="bee-wing" cx="41" cy="20" rx="10" ry="6.5" transform="rotate(24 41 20)"/>
+              <ellipse class="bee-body" cx="32" cy="39" rx="13.5" ry="15.5"/>
+              <path class="bee-stripe" d="M20 34h24M19 40.5h26M21.5 47h21"/>
+              <circle class="bee-body" cx="32" cy="22" r="6.5"/>
+              <path class="bee-outline" d="M28 16l-4-5M36 16l4-5"/>
             </svg>
           </div>
           <div>
             <h1 class="hero-title">Spelling Bee Trainer <em>2027</em></h1>
-            <div class="deck-brass">Nivel Secundaria · Preparación Oficial</div>
+            <div class="hero-subtitle">Nivel Secundaria · Preparación Oficial</div>
           </div>
         </div>
-        <p class="hero-desc">
-          Muestra interactiva gratuita con 15 palabras representativas del banco de 250 vocablos. Practica pronunciación, deletreo sincronizado, protocolo oral con cronómetro de 30 segundos, dictado auditivo y sorteo en urna.
-        </p>
+        <p class="hero-lede">Muestra interactiva gratuita con 15 palabras representativas del banco de 250 vocablos. Practica pronunciación, deletreo sincronizado, protocolo oral con cronómetro de 30 segundos, dictado auditivo y sorteo en urna.</p>
       </div>
 
-      <aside class="telemetry-panel" aria-label="Resumen de edición demo">
-        <div class="telemetry-head">
-          <h2 class="telemetry-title">Edición Demo · 15 / 250 Palabras</h2>
-          <button type="button" class="btn btn-sm" id="btn-reset-progress" onclick="handleResetProgress(this)">
-            Reiniciar
+      <aside class="stats-panel" aria-label="Panel de progreso de la sesión">
+        <div class="stats-panel-header">
+          <span class="stats-panel-title">Edición Demo · 15 / 250 Palabras</span>
+          <button type="button" id="btn-reset-app" class="btn btn-sm btn-danger" onclick="handleResetProgress(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span>Reiniciar</span>
           </button>
         </div>
-        <div class="metrics-grid">
-          <div class="metric-tile">
-            <span class="metric-label">Palabras dominadas</span>
-            <span class="metric-value is-accent" id="metric-mastered">0 / 15</span>
+        <div class="stats-grid">
+          <div class="stat-tile">
+            <span class="stat-label">Palabras dominadas</span>
+            <span class="stat-value accent-green" id="stat-mastered">0 / 15</span>
           </div>
-          <div class="metric-tile">
-            <span class="metric-label">Precisión en dictado</span>
-            <span class="metric-value is-sky" id="metric-accuracy">—</span>
+          <div class="stat-tile">
+            <span class="stat-label">Precisión en dictado</span>
+            <span class="stat-value accent-sky" id="stat-accuracy">—</span>
           </div>
-          <div class="metric-tile">
-            <span class="metric-label">Racha actual / Mejor</span>
-            <span class="metric-value is-positive" id="metric-streak">0 / 0</span>
+          <div class="stat-tile">
+            <span class="stat-label">Racha actual / Mejor</span>
+            <span class="stat-value accent-gold" id="stat-streak">0 / 0</span>
           </div>
-          <div class="metric-tile">
-            <span class="metric-label">Rondas de urna</span>
-            <span class="metric-value" id="metric-urn-rounds">0</span>
+          <div class="stat-tile">
+            <span class="stat-label">Rondas de urna</span>
+            <span class="stat-value" id="stat-urn">0</span>
           </div>
         </div>
       </aside>
     </header>
 
-    <!-- NAVIGATION TABS -->
-    <nav class="tab-bar" role="tablist" aria-label="Modos de entrenamiento">
-      <button type="button" class="tab-btn" role="tab" id="tab-btn-vocab" aria-selected="true" aria-controls="panel-vocab" onclick="switchTab('vocab')">
-        <i data-lucide="book-open" aria-hidden="true"></i>
-        <span>Vocabulario</span>
-      </button>
-      <button type="button" class="tab-btn" role="tab" id="tab-btn-flash" aria-selected="false" aria-controls="panel-flash" onclick="switchTab('flash')">
-        <i data-lucide="layers" aria-hidden="true"></i>
-        <span>Flashcards</span>
-      </button>
-      <button type="button" class="tab-btn" role="tab" id="tab-btn-listen" aria-selected="false" aria-controls="panel-listen" onclick="switchTab('listen')">
-        <i data-lucide="headphones" aria-hidden="true"></i>
-        <span>Listening Challenge</span>
-      </button>
-      <button type="button" class="tab-btn" role="tab" id="tab-btn-urn" aria-selected="false" aria-controls="panel-urn" onclick="switchTab('urn')">
-        <i data-lucide="shuffle" aria-hidden="true"></i>
-        <span>Urna / Sorteo</span>
-      </button>
+    <!-- Menú de navegación centrado de 4 herramientas principales -->
+    <nav class="tool-nav-wrap" aria-label="Herramientas principales">
+      <div class="tool-nav" role="tablist">
+        <button type="button" role="tab" aria-selected="true" id="tab-btn-vocab" class="nav-tool-btn is-active" onclick="switchTool('vocab')">
+          <i data-lucide="book-open" aria-hidden="true"></i>
+          <span>Vocabulario</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" id="tab-btn-flashcards" class="nav-tool-btn" onclick="switchTool('flashcards')">
+          <i data-lucide="layers" aria-hidden="true"></i>
+          <span>Flashcards</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" id="tab-btn-listening" class="nav-tool-btn" onclick="switchTool('listening')">
+          <i data-lucide="headphones" aria-hidden="true"></i>
+          <span>Listening Challenge</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" id="tab-btn-urn" class="nav-tool-btn" onclick="switchTool('urn')">
+          <i data-lucide="shuffle" aria-hidden="true"></i>
+          <span>Urna / Sorteo</span>
+        </button>
+      </div>
     </nav>
 
+    <!-- MÓDULO 1: VOCABULARIO -->
     <main>
-      <!-- TAB 1: VOCABULARIO -->
-      <section id="panel-vocab" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-btn-vocab">
+      <section id="view-vocab" class="tab-view is-active" aria-labelledby="tab-btn-vocab">
         <div class="vocab-layout">
-          <div class="word-bank-panel">
-            <div class="field-group" style="flex: 0 0 auto;">
-              <label for="vocab-search" class="field-label">Buscar en la muestra (15 palabras)</label>
-              <input type="text" id="vocab-search" class="text-input" placeholder="Ej. Hawaii, myth, 001…" oninput="renderWordList()">
+          <div class="word-list-panel">
+            <div class="section-header">
+              <div>
+                <div class="coord-label">Banco Muestra · 15 Vocablos</div>
+                <h2 class="section-title">Lista de Estudio</h2>
+              </div>
+              <span class="badge badge-gold" id="vocab-count-badge">0 / 15</span>
             </div>
-            <div class="filter-pills" role="group" aria-label="Filtrar por nivel">
-              <button type="button" class="filter-pill" aria-pressed="true" data-level="all" onclick="setLevelFilter('all')">Todas (15)</button>
-              <button type="button" class="filter-pill" aria-pressed="false" data-level="Básico" onclick="setLevelFilter('Básico')">Básico</button>
-              <button type="button" class="filter-pill" aria-pressed="false" data-level="Intermedio" onclick="setLevelFilter('Intermedio')">Intermedio</button>
-              <button type="button" class="filter-pill" aria-pressed="false" data-level="Avanzado" onclick="setLevelFilter('Avanzado')">Avanzado</button>
+            <div class="field-group">
+              <label class="field-label" for="vocab-filter">Filtrar por regla o nivel</label>
+              <select id="vocab-filter" class="text-input" onchange="renderWordList()">
+                <option value="all">Todas las palabras (15)</option>
+                <option value="rule">Con regla especial (Mayúscula / Doble / Espacio / Guion)</option>
+                <option value="pending">Pendientes por dominar</option>
+                <option value="mastered">Dominadas</option>
+              </select>
             </div>
-            <div class="word-list" id="vocab-word-list" role="listbox" aria-label="Lista de vocabulario"></div>
+            <div class="word-list-scroll" id="vocab-list"></div>
           </div>
 
-          <div class="panel">
-            <div class="stage-header">
+          <div class="study-card" id="vocab-study-card">
+            <div class="study-card-top">
               <div>
-                <div class="stage-meta-row">
-                  <span class="badge badge-sky" id="stage-word-id">#001</span>
-                  <span class="badge badge-brass" id="stage-word-level">Básico</span>
-                  <span class="badge badge-positive" id="stage-word-mastered" style="display: none;">Dominada</span>
+                <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs); align-items:center;">
+                  <span class="badge" id="study-word-num">#004</span>
+                  <span class="badge badge-gold" id="study-word-level">Nivel Básico</span>
                 </div>
-                <h2 class="stage-word-display" id="stage-word-text">act</h2>
+                <h2 class="study-word-display" id="study-word-title">art</h2>
               </div>
-              <div class="btn-row">
-                <button type="button" class="btn btn-sm" id="btn-toggle-mask" onclick="toggleWordMask()">
-                  <i data-lucide="eye-off" aria-hidden="true"></i>
-                  <span>Ocultar palabra</span>
-                </button>
-                <button type="button" class="btn btn-sm btn-positive" id="btn-toggle-master" onclick="toggleCurrentMastered()">
-                  <i data-lucide="check-circle-2" aria-hidden="true"></i>
-                  <span>Marcar dominada</span>
-                </button>
+              <button type="button" id="btn-toggle-mastered" class="btn btn-positive" onclick="toggleCurrentMastered()">
+                <i data-lucide="check-circle-2" aria-hidden="true"></i>
+                <span id="btn-mastered-text">Marcar dominada</span>
+              </button>
+            </div>
+
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+                <span class="coord-label">Deletreo sincronizado (Say – Spell – Say)</span>
+                <div class="protocol-strip" id="protocol-strip">
+                  <span class="protocol-pill" id="proto-say-1">1. Say</span>
+                  <span class="protocol-pill" id="proto-spell">2. Spell</span>
+                  <span class="protocol-pill" id="proto-say-2">3. Say</span>
+                </div>
               </div>
+              <div class="letter-tiles-well" id="letter-tiles-well" aria-live="polite"></div>
             </div>
 
-            <div class="definition-block">
-              <p class="def-line">
-                <span class="def-tag" id="stage-word-pos">v.</span>
-                <span id="stage-word-def">To perform actions, to do things.</span>
-              </p>
-              <p class="example-line" id="stage-word-example">"Let's act now, before it's too late."</p>
-            </div>
-
-            <div class="rule-callout" id="stage-rule-callout" style="display: none;">
-              <i data-lucide="alert-triangle" aria-hidden="true"></i>
-              <span id="stage-rule-text"></span>
-            </div>
-
-            <div class="btn-row">
-              <button type="button" class="btn btn-primary" onclick="speakCurrentWord()">
+            <div class="action-bar">
+              <button type="button" class="btn btn-primary" onclick="speakSelectedWord()">
                 <i data-lucide="volume-2" aria-hidden="true"></i>
                 <span>Escuchar palabra</span>
               </button>
-              <button type="button" class="btn btn-sky" id="btn-spell-sync" onclick="spellCurrentWordSync()">
-                <i data-lucide="sparkles" aria-hidden="true"></i>
+              <button type="button" class="btn btn-sky" onclick="playSaySpellSay()">
+                <i data-lucide="play" aria-hidden="true"></i>
                 <span>Deletrear (Say – Spell – Say)</span>
               </button>
-              <button type="button" class="btn btn-danger" onclick="stopAllAudio()">
+              <button type="button" class="btn" onclick="stopAllAudio()">
                 <i data-lucide="square" aria-hidden="true"></i>
                 <span>Detener</span>
               </button>
             </div>
 
-            <div class="tiles-section">
-              <div class="tiles-caption">
-                <span class="field-label">Fichas de deletreo sincronizado (toca una letra para oírla)</span>
-                <span class="badge badge-brass" id="stage-letter-count">3 letras</span>
-              </div>
-              <div class="observation-well">
-                <div class="letter-tiles" id="stage-letter-tiles"></div>
-                <div class="protocol-readout" id="stage-protocol-status">Pulsa «Deletrear (Say – Spell – Say)» para seguir la secuencia oficial letra por letra.</div>
+            <div class="rule-alert" id="vocab-rule-alert" style="display:none;">
+              <i data-lucide="alert-triangle" aria-hidden="true"></i>
+              <div>
+                <strong id="vocab-rule-title">Regla oficial del certamen</strong>
+                <div id="vocab-rule-desc"></div>
               </div>
             </div>
 
-            <div class="observation-well">
-              <form onsubmit="verifyVocabSpelling(event)">
-                <div class="input-action-row">
-                  <div class="field-group">
-                    <label for="vocab-verify-input" class="field-label">Verificación rápida (escribe la palabra exacta)</label>
-                    <input type="text" id="vocab-verify-input" class="text-input" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Escribe aquí para comprobar…">
-                  </div>
-                  <button type="submit" class="btn btn-primary">
-                    <i data-lucide="check" aria-hidden="true"></i>
-                    <span>Verificar</span>
-                  </button>
+            <div class="definition-block">
+              <div>
+                <div class="def-row-title">Definición (English)</div>
+                <div id="study-word-def"></div>
+              </div>
+              <div>
+                <div class="def-row-title">Oración de ejemplo</div>
+                <div id="study-word-example" style="font-style: italic; color: var(--on-surface-variant);"></div>
+              </div>
+              <div class="action-bar" style="margin-top:var(--space-xs);">
+                <button type="button" class="btn btn-sm" onclick="speakWordDefinition()">
+                  <i data-lucide="book" aria-hidden="true"></i>
+                  <span>Oír definición</span>
+                </button>
+                <button type="button" class="btn btn-sm" onclick="speakWordExample()">
+                  <i data-lucide="message-square" aria-hidden="true"></i>
+                  <span>Oír oración</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="quick-practice-box">
+              <div class="input-row">
+                <div class="field-group">
+                  <label class="field-label" for="vocab-practice-input">Práctica rápida — escribe la palabra exacta y verifica</label>
+                  <input type="text" id="vocab-practice-input" class="text-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter'){verifyVocabPractice();}">
                 </div>
-              </form>
-              <div class="feedback-box" id="vocab-verify-feedback" role="status" aria-live="polite"></div>
+                <button type="button" class="btn btn-primary" onclick="verifyVocabPractice()">
+                  <i data-lucide="check" aria-hidden="true"></i>
+                  <span>Verificar</span>
+                </button>
+              </div>
+              <div class="feedback-box" id="vocab-practice-feedback" aria-live="polite"></div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- TAB 2: FLASHCARDS -->
-      <section id="panel-flash" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-flash">
-        <div class="flashcard-grid">
-          <div class="flashcard-surface">
-            <div class="stage-meta-row" style="justify-content: space-between; width: 100%;">
-              <div class="stage-meta-row">
-                <span class="badge badge-sky" id="flash-counter">Tarjeta 1 / 15</span>
-                <span class="badge badge-brass" id="flash-word-id">#001 · Básico</span>
-              </div>
-              <button type="button" class="btn btn-sm" onclick="shuffleFlashcards()">
+      <!-- MÓDULO 2: FLASHCARDS -->
+      <section id="view-flashcards" class="tab-view" aria-labelledby="tab-btn-flashcards">
+        <div class="panel">
+          <div class="section-header">
+            <div>
+              <div class="coord-label">Simulador Oral de Certamen</div>
+              <h2 class="section-title">Flashcards y Protocolo Say – Spell – Say</h2>
+            </div>
+            <div class="action-bar">
+              <span class="badge badge-gold" id="fc-progress-badge">Tarjeta 1 / 15</span>
+              <button type="button" class="btn btn-sm" onclick="prevFlashcard()">
+                <i data-lucide="chevron-left" aria-hidden="true"></i>
+                <span>Anterior</span>
+              </button>
+              <button type="button" class="btn btn-sm" onclick="nextFlashcard()">
+                <span>Siguiente</span>
+                <i data-lucide="chevron-right" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="btn btn-sm btn-sky" onclick="shuffleFlashcards()">
                 <i data-lucide="shuffle" aria-hidden="true"></i>
                 <span>Mezclar</span>
               </button>
             </div>
-
-            <div class="flashcard-center" id="flash-front-view">
-              <span class="field-label">Paso 1 · Escucha la palabra y sigue el protocolo oral</span>
-              <h2 class="flashcard-prompt-word" id="flash-hidden-label">Palabra oculta</h2>
-              <p class="example-line" id="flash-wildcard-output" style="min-height: 1.5em;">
-                Escucha la palabra y pronuncia: Palabra → Deletreo → Palabra.
-              </p>
-              <div class="btn-row" style="justify-content: center;">
-                <button type="button" class="btn btn-primary" onclick="flashListenAndStartTimer()">
-                  <i data-lucide="volume-2" aria-hidden="true"></i>
-                  <span>Escuchar e iniciar 30s</span>
-                </button>
-                <button type="button" class="btn btn-sky" onclick="toggleFlashFlip()">
-                  <i data-lucide="rotate-cw" aria-hidden="true"></i>
-                  <span>Voltear tarjeta</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="flashcard-center" id="flash-back-view" style="display: none;">
-              <span class="field-label">Protocolo oral oficial Say – Spell – Say</span>
-              <h2 class="flashcard-prompt-word" id="flash-revealed-word">act</h2>
-              <div class="oral-script-box" id="flash-oral-script">
-                "act" → a – c – t → "act"
-              </div>
-              <p class="def-line" id="flash-revealed-def" style="max-width: 52ch;"></p>
-              <div class="btn-row" style="justify-content: center;">
-                <button type="button" class="btn btn-sky" onclick="spellFlashcardWord()">
-                  <i data-lucide="sparkles" aria-hidden="true"></i>
-                  <span>Oír Say – Spell – Say</span>
-                </button>
-                <button type="button" class="btn" onclick="toggleFlashFlip()">
-                  <i data-lucide="rotate-ccw" aria-hidden="true"></i>
-                  <span>Ocultar reverso</span>
-                </button>
-              </div>
-              <div class="btn-row" style="justify-content: center;">
-                <button type="button" class="btn btn-positive" onclick="markFlashcardResult(true)">
-                  <i data-lucide="check-circle-2" aria-hidden="true"></i>
-                  <span>Lo deletreé bien</span>
-                </button>
-                <button type="button" class="btn btn-danger" onclick="markFlashcardResult(false)">
-                  <i data-lucide="refresh-cw" aria-hidden="true"></i>
-                  <span>Seguir practicando</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="btn-row" style="justify-content: space-between; border-top: var(--hairline); padding-top: var(--space-md);">
-              <button type="button" class="btn" onclick="moveFlashcard(-1)">
-                <i data-lucide="arrow-left" aria-hidden="true"></i>
-                <span>Anterior</span>
-              </button>
-              <button type="button" class="btn" onclick="moveFlashcard(1)">
-                <span>Siguiente</span>
-                <i data-lucide="arrow-right" aria-hidden="true"></i>
-              </button>
-            </div>
           </div>
 
-          <div class="timer-card">
-            <div>
-              <span class="field-label">Cronómetro oficial de inicio</span>
-              <h3 class="hero-title" style="font-size: var(--headline-size); margin-top: var(--space-xs);">Límite de 30 segundos</h3>
-            </div>
-
-            <div class="timer-ring-wrap">
-              <div>
-                <div class="timer-digits" id="flash-timer-digits">30s</div>
-                <span class="field-label" id="flash-timer-state">Listo para iniciar</span>
-              </div>
-              <div class="btn-row">
-                <button type="button" class="btn btn-primary btn-sm" id="btn-timer-start" onclick="startThirtyTimer()">Iniciar</button>
-                <button type="button" class="btn btn-sm" id="btn-timer-pause" onclick="pauseThirtyTimer()">Pausa</button>
-                <button type="button" class="btn btn-sm" onclick="resetThirtyTimer()">30s</button>
-              </div>
-            </div>
-
-            <div class="timer-bar-track" aria-hidden="true">
-              <div class="timer-bar-fill" id="flash-timer-bar"></div>
-            </div>
-
-            <div class="wildcard-box">
-              <span class="field-label">Comodines oficiales (1 uso por ronda)</span>
-              <button type="button" class="btn btn-sm" id="wc-repeat" onclick="useFlashWildcard('repeat')">
-                “Could you repeat the word, please?”
-              </button>
-              <button type="button" class="btn btn-sm" id="wc-sentence" onclick="useFlashWildcard('sentence')">
-                “Could you use the word in a sentence, please?”
-              </button>
-              <button type="button" class="btn btn-sm" id="wc-def" onclick="useFlashWildcard('definition')">
-                “Could you give me the definition, please?”
-              </button>
-              <button type="button" class="btn btn-sky btn-sm" id="wc-restart" onclick="useFlashWildcard('restart')">
-                “May I start again?” (Reiniciar ronda)
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 3: LISTENING CHALLENGE -->
-      <section id="panel-listen" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-listen">
-        <div class="challenge-layout">
-          <div class="panel">
-            <div class="stage-header">
-              <div>
-                <span class="badge badge-brass" id="listen-word-badge">Desafío Auditivo</span>
-                <h2 class="hero-title" style="font-size: var(--headline-size); margin-top: var(--space-xs);">
-                  Escucha y escribe sin ver la palabra
-                </h2>
-              </div>
-              <span class="badge badge-sky" id="listen-progress-badge">1 / 15</span>
-            </div>
-
-            <div class="observation-well" style="margin-bottom: var(--space-md);">
-              <div class="btn-row" style="margin-bottom: var(--space-md);">
-                <button type="button" class="btn btn-primary" onclick="playListenWord()">
-                  <i data-lucide="volume-2" aria-hidden="true"></i>
-                  <span>Escuchar palabra</span>
-                </button>
-                <button type="button" class="btn btn-sky" onclick="showListenHint('sentence')">
-                  <i data-lucide="message-square" aria-hidden="true"></i>
-                  <span>Oración de apoyo</span>
-                </button>
-                <button type="button" class="btn" onclick="showListenHint('definition')">
-                  <i data-lucide="book" aria-hidden="true"></i>
-                  <span>Definición</span>
-                </button>
-              </div>
-              <p class="example-line" id="listen-hint-area" style="min-height: 1.5em; margin: 0;">
-                Pulsa «Escuchar palabra» y escribe exactamente como se deletrea.
-              </p>
-            </div>
-
-            <form onsubmit="submitListenAnswer(event)">
-              <div class="input-action-row">
-                <div class="field-group">
-                  <label for="listen-input" class="field-label">Tu respuesta (respeta mayúscula inicial si es nombre propio)</label>
-                  <input type="text" id="listen-input" class="text-input" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Escribe la palabra escuchada…">
+          <div class="flashcard-grid">
+            <div style="display:grid; gap:var(--space-md);">
+              <div class="flashcard-stage" id="flashcard-stage" role="button" tabindex="0" onclick="toggleFlashcardReveal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFlashcardReveal();}">
+                <span class="badge" id="fc-card-num">#004</span>
+                <h3 class="flashcard-word" id="fc-card-word">art</h3>
+                <p class="flashcard-hint" id="fc-card-hint">Haz clic en la tarjeta para mostrar u ocultar la guía de deletreo, definición y regla.</p>
+                <div id="fc-card-back" style="display:none; width:100%; text-align:left; border-top:var(--hairline); padding-top:var(--space-md); gap:var(--space-sm);">
+                  <div><span class="coord-label">Deletreo oral oficial:</span> <strong id="fc-oral-seq" style="color:var(--primary); font-family:var(--font-label);"></strong></div>
+                  <div><span class="coord-label">Definición:</span> <span id="fc-card-def"></span></div>
+                  <div><span class="coord-label">Oración:</span> <em id="fc-card-ex"></em></div>
                 </div>
-                <button type="submit" class="btn btn-primary" id="btn-listen-check">
-                  <i data-lucide="check" aria-hidden="true"></i>
-                  <span>Comprobar</span>
-                </button>
-                <button type="button" class="btn" onclick="nextListenWord()">
-                  <span>Siguiente</span>
-                  <i data-lucide="arrow-right" aria-hidden="true"></i>
-                </button>
               </div>
-            </form>
 
-            <div class="feedback-box" id="listen-feedback" role="status" aria-live="polite"></div>
-          </div>
-
-          <div class="panel error-list-panel">
-            <div>
-              <span class="field-label">Seguimiento de dictado</span>
-              <h3 class="hero-title" style="font-size: var(--headline-size); margin-top: var(--space-xs);">Palabras por reforzar</h3>
-            </div>
-            <p class="hero-desc" style="margin-top: 0;">
-              Cada error detectado queda guardado aquí para repasarlo de inmediato antes del concurso.
-            </p>
-            <div id="listen-error-list" class="word-list" style="max-height: 300px;"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 4: URNA / SORTEO -->
-      <section id="panel-urn" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-urn">
-        <div class="urn-layout">
-          <div class="panel">
-            <div class="stage-header">
-              <div>
-                <span class="field-label">Simulador de certamen</span>
-                <h2 class="hero-title" style="font-size: var(--headline-size); margin-top: var(--space-xs);">Urna oficial de 15 fichas</h2>
-              </div>
-              <button type="button" class="btn btn-sm" onclick="resetUrnSession()">
-                <i data-lucide="rotate-ccw" aria-hidden="true"></i>
-                <span>Vaciar urna</span>
-              </button>
-            </div>
-
-            <div class="ballot-grid" id="urn-ballot-grid" style="margin-bottom: var(--space-lg);"></div>
-
-            <div class="btn-row">
-              <button type="button" class="btn btn-primary" style="flex: 1 1 auto;" onclick="drawFromUrn()">
-                <i data-lucide="shuffle" aria-hidden="true"></i>
-                <span>Sacar palabra de la urna</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="panel">
-            <div class="stage-header">
-              <div>
-                <span class="badge badge-sky" id="urn-drawn-badge">Esperando sorteo</span>
-                <h2 class="stage-word-display" id="urn-drawn-word" style="margin-top: var(--space-xs);">—</h2>
-              </div>
-              <button type="button" class="btn btn-sm" id="btn-urn-reveal" onclick="toggleUrnReveal()">
-                <i data-lucide="eye" aria-hidden="true"></i>
-                <span>Mostrar / Ocultar</span>
-              </button>
-            </div>
-
-            <div class="observation-well" style="margin-bottom: var(--space-md);">
-              <div class="btn-row" style="margin-bottom: var(--space-sm);">
-                <button type="button" class="btn btn-primary" id="btn-urn-speak" onclick="speakUrnWord()" disabled>
+              <div class="action-bar">
+                <button type="button" class="btn btn-primary" onclick="speakFlashcardWord()">
                   <i data-lucide="volume-2" aria-hidden="true"></i>
                   <span>Pronunciador</span>
                 </button>
-                <button type="button" class="btn btn-sky" id="btn-urn-spell" onclick="spellUrnWord()" disabled>
-                  <i data-lucide="sparkles" aria-hidden="true"></i>
-                  <span>Deletrear</span>
+                <button type="button" class="btn btn-sky" onclick="playFlashcardModel()">
+                  <i data-lucide="play" aria-hidden="true"></i>
+                  <span>Modelo Say–Spell–Say</span>
                 </button>
-                <button type="button" class="btn btn-danger" onclick="stopAllAudio()">
-                  <i data-lucide="square" aria-hidden="true"></i>
-                  <span>Detener</span>
+                <button type="button" class="btn btn-positive" onclick="markFlashcardMastered()">
+                  <i data-lucide="award" aria-hidden="true"></i>
+                  <span>Dominada</span>
                 </button>
               </div>
-              <p class="def-line" id="urn-drawn-def" style="color: var(--on-surface-variant); margin: 0;">
-                Pulsa «Sacar palabra de la urna» para sortear un vocablo al azar.
-              </p>
+
+              <div>
+                <div class="coord-label" style="margin-bottom:var(--space-xs);">Comodines oficiales permitidos (1 vez por ronda antes de deletrear)</div>
+                <div class="action-bar">
+                  <button type="button" class="btn btn-sm" id="btn-joker-repeat" onclick="useJoker('repeat')">"Could you repeat the word, please?"</button>
+                  <button type="button" class="btn btn-sm" id="btn-joker-sentence" onclick="useJoker('sentence')">"Could you use the word in a sentence, please?"</button>
+                  <button type="button" class="btn btn-sm" id="btn-joker-def" onclick="useJoker('def')">"Could you give me the definition, please?"</button>
+                  <button type="button" class="btn btn-sm btn-sky" id="btn-joker-restart" onclick="useJoker('restart')">"May I start again?"</button>
+                </div>
+                <div class="feedback-box" id="fc-joker-feedback" aria-live="polite"></div>
+              </div>
             </div>
 
-            <div class="btn-row" style="margin-bottom: var(--space-md);">
-              <button type="button" class="btn btn-positive btn-sm" id="btn-urn-pass" onclick="recordUrnOutcome(true)" disabled>
-                <i data-lucide="check" aria-hidden="true"></i>
-                <span>Ronda superada</span>
-              </button>
-              <button type="button" class="btn btn-danger btn-sm" id="btn-urn-fail" onclick="recordUrnOutcome(false)" disabled>
-                <i data-lucide="x" aria-hidden="true"></i>
-                <span>Falta en ronda</span>
-              </button>
+            <div style="display:grid; gap:var(--space-md);">
+              <div class="timer-card">
+                <div class="timer-readout-row">
+                  <div>
+                    <div class="coord-label">Cronómetro oficial</div>
+                    <div style="font-size:0.85rem; color:var(--on-surface-variant);">Límite para iniciar el deletreo</div>
+                  </div>
+                  <div class="timer-digits" id="fc-timer-digits">30s</div>
+                </div>
+                <div class="timer-bar-track">
+                  <div class="timer-bar-fill" id="fc-timer-bar"></div>
+                </div>
+                <div class="action-bar">
+                  <button type="button" class="btn btn-primary btn-sm" onclick="startTurnTimer()">
+                    <i data-lucide="timer" aria-hidden="true"></i>
+                    <span>Iniciar 30 s</span>
+                  </button>
+                  <button type="button" class="btn btn-sm" onclick="pauseTurnTimer()">Pausar</button>
+                  <button type="button" class="btn btn-sm" onclick="resetTurnTimer()">Reiniciar</button>
+                </div>
+                <div class="feedback-box" id="fc-timer-feedback" aria-live="polite"></div>
+              </div>
+
+              <div class="timer-card">
+                <div class="coord-label">Práctica oral con micrófono</div>
+                <p style="margin:0; font-size:0.88rem; color:var(--on-surface-variant);">
+                  Di la palabra al inicio, deletrea letra por letra (sin decir <em>"double"</em>) y repite la palabra al final.
+                </p>
+                <div class="action-bar">
+                  <button type="button" class="btn btn-sky" id="btn-mic-toggle" onclick="toggleSpeechPractice()">
+                    <i data-lucide="mic" aria-hidden="true"></i>
+                    <span id="btn-mic-label">Activar micrófono</span>
+                  </button>
+                  <button type="button" class="btn btn-sm" onclick="evaluateOralManual()">Evaluar turno manual</button>
+                </div>
+                <div class="mic-transcript-well" id="mic-transcript-well" aria-live="polite">
+                  Esperando práctica de voz… Presiona «Activar micrófono» para comenzar.
+                </div>
+                <div class="feedback-box" id="mic-feedback" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MÓDULO 3: LISTENING CHALLENGE -->
+      <section id="view-listening" class="tab-view" aria-labelledby="tab-btn-listening">
+        <div class="challenge-grid">
+          <div class="panel">
+            <div class="section-header">
+              <div>
+                <div class="coord-label">Entrenamiento Auditivo</div>
+                <h2 class="section-title">Listening Challenge · Dictado</h2>
+              </div>
+              <span class="badge badge-gold" id="lc-round-badge">Palabra 1 / 15</span>
+            </div>
+
+            <div class="challenge-well">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+                <div class="action-bar">
+                  <button type="button" class="btn btn-primary" onclick="playListeningWord()">
+                    <i data-lucide="volume-2" aria-hidden="true"></i>
+                    <span>Escuchar dictado</span>
+                  </button>
+                  <button type="button" class="btn btn-sky" onclick="playListeningSentence()">
+                    <i data-lucide="message-square" aria-hidden="true"></i>
+                    <span>Oración de apoyo</span>
+                  </button>
+                </div>
+                <div class="badge" id="lc-timer-badge">Tiempo: 30s</div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="lc-answer-input">Escribe exactamente la palabra que escuchaste (respeta mayúsculas, espacios y guiones)</label>
+                <div class="input-row">
+                  <input type="text" id="lc-answer-input" class="text-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter'){submitListeningAnswer();}">
+                  <button type="button" class="btn btn-primary" onclick="submitListeningAnswer()">
+                    <i data-lucide="send" aria-hidden="true"></i>
+                    <span>Comprobar</span>
+                  </button>
+                  <button type="button" class="btn" onclick="nextListeningWord()">
+                    <span>Siguiente</span>
+                    <i data-lucide="arrow-right" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="helper-chips">
+                <span class="coord-label" style="align-self:center; margin-right:var(--space-xs);">Ayuda ortográfica:</span>
+                <button type="button" class="btn btn-sm" onclick="insertListeningChar(' ')">Espacio</button>
+                <button type="button" class="btn btn-sm" onclick="insertListeningChar('-')">Guion (-)</button>
+                <button type="button" class="btn btn-sm" onclick="capitalizeFirstListeningChar()">Mayúscula inicial</button>
+              </div>
+
+              <div class="feedback-box" id="lc-feedback" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div class="panel" style="display:grid; gap:var(--space-md);">
+            <div class="section-header" style="margin-bottom:0;">
+              <div>
+                <div class="coord-label">Analítica en tiempo real</div>
+                <h3 class="section-title" style="font-size:var(--subhead-size);">Rendimiento y Errores</h3>
+              </div>
+              <span class="badge badge-green" id="lc-score-summary">0 / 0 aciertos</span>
+            </div>
+
+            <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">
+              Cada palabra que falles en el dictado se guarda aquí para repasarla antes del concurso.
+            </p>
+
+            <div class="error-list-scroll" id="lc-error-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MÓDULO 4: URNA / SORTEO -->
+      <section id="view-urn" class="tab-view" aria-labelledby="tab-btn-urn">
+        <div class="urn-grid">
+          <div class="panel" style="display:grid; gap:var(--space-md);">
+            <div class="section-header" style="margin-bottom:0;">
+              <div>
+                <div class="coord-label">Simulación de Escenario</div>
+                <h2 class="section-title">Urna de Sorteo Aleatorio</h2>
+              </div>
+              <span class="badge badge-gold" id="urn-remaining-badge">15 disponibles</span>
+            </div>
+
+            <div class="urn-ballot-box">
+              <div class="ballot-orb" id="urn-ballot-num">—</div>
+              <div id="urn-word-display" style="font-family:var(--font-headline); font-size:2.1rem; min-height:2.6rem; color:var(--on-surface);">
+                Presiona «Sacar palabra de la urna»
+              </div>
+              <div id="urn-rule-note" class="coord-label" style="color:var(--on-surface-variant);"></div>
+
+              <div class="action-bar" style="justify-content:center;">
+                <button type="button" class="btn btn-primary" onclick="drawFromUrn()">
+                  <i data-lucide="shuffle" aria-hidden="true"></i>
+                  <span>Sacar palabra de la urna</span>
+                </button>
+                <button type="button" class="btn btn-sky" id="btn-urn-speak" onclick="speakUrnWord()" disabled>
+                  <i data-lucide="volume-2" aria-hidden="true"></i>
+                  <span>Pronunciador</span>
+                </button>
+                <button type="button" class="btn" id="btn-urn-reveal" onclick="toggleUrnBlindReveal()" disabled>
+                  <i data-lucide="eye" aria-hidden="true"></i>
+                  <span>Mostrar / Ocultar</span>
+                </button>
+              </div>
+
+              <label class="judge-check-label" style="width:100%; max-width:440px;">
+                <input type="checkbox" id="urn-blind-mode" onchange="updateUrnWordVisibility()">
+                <span>Modo certamen (ocultar palabra escrita al sortear, solo escuchar al pronunciador)</span>
+              </label>
             </div>
 
             <div>
-              <span class="field-label">Historial de rondas</span>
-              <div class="urn-log-list" id="urn-history-list"></div>
+              <div class="coord-label" style="margin-bottom:var(--space-xs);">Papelitos en la urna (15 vocablos)</div>
+              <div class="urn-pool-dots" id="urn-pool-dots"></div>
+              <div style="margin-top:var(--space-sm);">
+                <button type="button" class="btn btn-sm" onclick="refillUrn()">
+                  <i data-lucide="refresh-cw" aria-hidden="true"></i>
+                  <span>Rellenar urna completa</span>
+                </button>
+              </div>
             </div>
+          </div>
+
+          <div class="panel" style="display:grid; gap:var(--space-md);">
+            <div class="section-header" style="margin-bottom:0;">
+              <div>
+                <div class="coord-label">Rúbrica del Jurado Calificador</div>
+                <h3 class="section-title" style="font-size:var(--subhead-size);">Lista de Verificación Oficial</h3>
+              </div>
+            </div>
+
+            <div class="checklist-grid" id="urn-judge-checklist">
+              <label class="judge-check-label">
+                <input type="checkbox" class="judge-rule-cb">
+                <span><strong>Say – Spell – Say:</strong> Pronunció la palabra en voz alta antes y después de deletrearla.</span>
+              </label>
+              <label class="judge-check-label">
+                <input type="checkbox" class="judge-rule-cb">
+                <span><strong>Tiempo de inicio:</strong> Comenzó a deletrear dentro de los 30 segundos posteriores a la escucha.</span>
+              </label>
+              <label class="judge-check-label">
+                <input type="checkbox" class="judge-rule-cb">
+                <span><strong>Sin «double»:</strong> Deletreó las letras repetidas una por una (ej. <em>s – s</em>).</span>
+              </label>
+              <label class="judge-check-label">
+                <input type="checkbox" class="judge-rule-cb">
+                <span><strong>Signos y mayúsculas:</strong> Verbalizó <em>«Capital Letter»</em>, <em>«space»</em> o <em>«hyphen»</em> si la palabra lo requiere.</span>
+              </label>
+              <label class="judge-check-label">
+                <input type="checkbox" class="judge-rule-cb">
+                <span><strong>Secuencia sin correcciones:</strong> Dijo todas las letras en orden correcto sin cambiar letras ya pronunciadas.</span>
+              </label>
+            </div>
+
+            <div class="action-bar">
+              <button type="button" class="btn btn-positive" id="btn-urn-pass" onclick="gradeUrnRound(true)" disabled>
+                <i data-lucide="check-circle-2" aria-hidden="true"></i>
+                <span>Ronda aprobada</span>
+              </button>
+              <button type="button" class="btn btn-danger" id="btn-urn-fail" onclick="gradeUrnRound(false)" disabled>
+                <i data-lucide="x-circle" aria-hidden="true"></i>
+                <span>Necesita repaso</span>
+              </button>
+            </div>
+            <div class="feedback-box" id="urn-feedback" aria-live="polite"></div>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- CENTERED GOLDEN FOOTER (2 exact lines, no phone number, no technical audio note) -->
-    <footer class="site-footer">
+    <!-- Pie de página centrado en color dorado (#dfaa5b) con exactamente dos líneas -->
+    <footer class="app-footer">
       <p>© 2026–2027 Spelling Bee Trainer · Lic. José Luis Sánchez. Todos los derechos reservados.</p>
-      <p class="footer-sub">Plataforma web, código fuente y banco de audios protegidos · Uso educativo autorizado.</p>
+      <p>Plataforma web, código fuente y banco de audios protegidos · Uso educativo autorizado.</p>
     </footer>
   </div>
 
   <api-shim></api-shim>
 
   <script>
-    const DEMO_WORDS = [
+    const WORDS_BANK = [
       {
-        id: `001`,
-        word: `act`,
-        level: `Básico`,
-        pos: `v.`,
-        def: `To perform actions, to do things.`,
-        example: `Let's act now, before it's too late.`,
-        note: ``
+        num: `004`,
+        audioId: `004`,
+        word: `art`,
+        level: `Nivel Básico · 3 letras`,
+        ruleType: `none`,
+        ruleDesc: ``,
+        definition: `The expression or application of human creative skill and imagination.`,
+        example: `Our school hosts an art exhibition every spring.`
       },
       {
-        id: `009`,
-        word: `gym`,
-        level: `Básico`,
-        pos: `n.`,
-        def: `A room or hall with equipment for doing physical exercise, for example in a school.`,
-        example: `I go to the gym three times a week.`,
-        note: ``
+        num: `032`,
+        audioId: `032`,
+        word: `cell`,
+        level: `Nivel Básico · 4 letras`,
+        ruleType: `double`,
+        ruleDesc: `Prohibido decir «double l». Debes pronunciar «l – l» por separado (c – e – l – l).`,
+        definition: `The smallest structural and functional unit of an organism.`,
+        example: `Every living organism is made of at least one cell.`
       },
       {
-        id: `028`,
-        word: `acid`,
-        level: `Básico`,
-        pos: `n.`,
-        def: `A chemical substance, usually a liquid, that reacts with metals and tastes sour.`,
-        example: `Lemon juice contains natural citric acid.`,
-        note: ``
+        num: `034`,
+        audioId: `034`,
+        word: `Cuba`,
+        level: `Nombre propio · 4 letras`,
+        ruleType: `capital`,
+        ruleDesc: `Nombre propio con mayúscula inicial: debes verbalizar «Capital Letter C» antes de continuar con u – b – a.`,
+        definition: `An island country in the northern Caribbean Sea.`,
+        example: `Havana is the capital city of Cuba.`
       },
       {
-        id: `045`,
-        word: `myth`,
-        level: `Básico`,
-        pos: `n.`,
-        def: `A story from ancient times, especially one told to explain natural events or early history.`,
-        example: `The story of Icarus is a famous Greek myth.`,
-        note: ``
+        num: `067`,
+        audioId: `067`,
+        word: `donor`,
+        level: `Nivel Intermedio · 5 letras`,
+        ruleType: `none`,
+        ruleDesc: ``,
+        definition: `A person or an organization that makes a gift of money, clothes, food, etc. to a charity, etc.`,
+        example: `An anonymous donor funded the new school library.`
       },
       {
-        id: `069`,
+        num: `069`,
+        audioId: `069`,
         word: `fable`,
-        level: `Intermedio`,
-        pos: `n.`,
-        def: `A traditional short story that teaches a moral lesson, especially one with animals as characters.`,
-        example: `The tortoise and the hare is a classic fable.`,
-        note: ``
+        level: `Nivel Intermedio · 5 letras`,
+        ruleType: `none`,
+        ruleDesc: ``,
+        definition: `A traditional short story that teaches a moral lesson, especially one with animals as characters.`,
+        example: `The tortoise and the hare is a classic fable.`
       },
       {
-        id: `087`,
-        word: `scene`,
-        level: `Intermedio`,
-        pos: `n.`,
-        def: `A part of a film, play or book in which the action happens in one place or is of one type.`,
-        example: `The opening scene of the play is set at dusk.`,
-        note: ``
+        num: `073`,
+        audioId: `073`,
+        word: `glass`,
+        level: `Nivel Intermedio · 5 letras`,
+        ruleType: `double`,
+        ruleDesc: `Prohibido decir «double s». Pronuncia cada letra por separado: g – l – a – s – s.`,
+        definition: `A hard, brittle substance, typically transparent, made by fusing sand with soda and lime.`,
+        example: `Please handle the glass bottle carefully.`
       },
       {
-        id: `101`,
+        num: `098`,
+        audioId: `098`,
+        word: `buffer`,
+        level: `Nivel Intermedio · 6 letras`,
+        ruleType: `double`,
+        ruleDesc: `Prohibido decir «double f». Debes deletrear b – u – f – f – e – r.`,
+        definition: `A person or thing that reduces a shock or prevents incompatible things from coming into contact.`,
+        example: `Trees along the river act as a natural buffer against flooding.`
+      },
+      {
+        num: `101`,
+        audioId: `101`,
         word: `Creole`,
-        level: `Intermedio`,
-        pos: `adj. / n.`,
-        def: `Relating to a language or culture formed by the blending of different linguistic traditions.`,
-        example: `Creole cuisine blends rich spices and local ingredients.`,
-        note: `Nombre propio / gentilicio: debes decir «Capital Letter C» al iniciar el deletreo.`
+        level: `Nombre propio · 6 letras`,
+        ruleType: `capital`,
+        ruleDesc: `Inicia con mayúscula: di «Capital Letter C» antes de r – e – o – l – e.`,
+        definition: `A language or cultural tradition formed from the contact of a European language with local languages.`,
+        example: `Louisiana Creole music blends several cultural influences.`
       },
       {
-        id: `113`,
+        num: `113`,
+        audioId: `113`,
         word: `Hawaii`,
-        level: `Intermedio`,
-        pos: `n.`,
-        def: `An island state in the Pacific Ocean known for its volcanic landscapes.`,
-        example: `Hawaii is an archipelago in the central Pacific.`,
-        note: `Doble regla oficial: di «Capital Letter H» al inicio y repite «i - i» al final (nunca digas «double i»).`
+        level: `Nombre propio · Doble regla`,
+        ruleType: `capital_double`,
+        ruleDesc: `Doble regla oficial: inicia con «Capital Letter H» y al final pronuncia «i – i» sin decir «double i».`,
+        definition: `A state in the United States located on an archipelago in the central Pacific Ocean.`,
+        example: `Volcanic islands form the beautiful archipelago of Hawaii.`
       },
       {
-        id: `122`,
-        word: `recipe`,
-        level: `Intermedio`,
-        pos: `n.`,
-        def: `A set of instructions that tells you how to cook something and the ingredients you need.`,
-        example: `She shared her favorite family recipe with us.`,
-        note: ``
+        num: `223`,
+        audioId: `223`,
+        word: `abilities`,
+        level: `Nivel Avanzado · 9 letras`,
+        ruleType: `none`,
+        ruleDesc: ``,
+        definition: `The fact that somebody or something is able to do something.`,
+        example: `She has excellent communication abilities.`
       },
       {
-        id: `147`,
-        word: `fantasy`,
-        level: `Intermedio`,
-        pos: `n.`,
-        def: `A type of story that is set in a world that does not really exist and involves magic.`,
-        example: `She enjoys reading books in the fantasy genre.`,
-        note: ``
-      },
-      {
-        id: `152`,
-        word: `hammock`,
-        level: `Intermedio`,
-        pos: `n.`,
-        def: `A hanging bed made of net or strong cloth suspended between two posts or trees.`,
-        example: `He rested peacefully in a woven hammock.`,
-        note: `Letras repetidas: pronuncia «m - m» por separado; el reglamento prohíbe decir «double m».`
-      },
-      {
-        id: `183`,
-        word: `chemical`,
-        level: `Avanzado`,
-        pos: `adj.`,
-        def: `Produced by or using processes that involve changes to atoms or molecules.`,
-        example: `The experiment revealed a rapid chemical reaction.`,
-        note: ``
-      },
-      {
-        id: `217`,
-        word: `security`,
-        level: `Avanzado`,
-        pos: `n.`,
-        def: `The activities involved in protecting a country, building, system or person against danger.`,
-        example: `Good digital habits strengthen your account security.`,
-        note: ``
-      },
-      {
-        id: `224`,
+        num: `224`,
+        audioId: `224`,
         word: `accordion`,
-        level: `Avanzado`,
-        pos: `n.`,
-        def: `A musical instrument that you hold in both hands to produce sounds.`,
-        example: `He played a cheerful tune on his accordion.`,
-        note: `Letras repetidas: pronuncia «c - c» por separado; nunca digas «double c».`
+        level: `Nivel Avanzado · 9 letras`,
+        ruleType: `double`,
+        ruleDesc: `Prohibido decir «double c». Deletrea a – c – c – o – r – d – i – o – n.`,
+        definition: `A musical instrument that you hold in both hands to produce sounds.`,
+        example: `He played a cheerful tune on his accordion.`
       },
       {
-        id: `248`,
-        word: `geography`,
-        level: `Avanzado`,
-        pos: `n.`,
-        def: `The scientific study of the earth's surface, physical features, climate and populations.`,
-        example: `In geography class we mapped coastal regions.`,
-        note: ``
+        num: `225`,
+        audioId: `225`,
+        word: `ambitious`,
+        level: `Nivel Avanzado · 9 letras`,
+        ruleType: `none`,
+        ruleDesc: ``,
+        definition: `Determined to be successful, rich, powerful, etc.`,
+        example: `The young CEO was ambitious and driven to succeed.`
+      },
+      {
+        num: `226`,
+        audioId: `226`,
+        word: `animation`,
+        level: `Nivel Avanzado · 9 letras`,
+        ruleType: `none`,
+        ruleDesc: ``,
+        definition: `The process of making films, videos and computer games in which drawings or models appear to move.`,
+        example: `He specializes in 3D animation for video games.`
+      },
+      {
+        num: `249`,
+        audioId: `249`,
+        word: `good bye`,
+        level: `Regla Oficial · Espacio`,
+        ruleType: `space`,
+        ruleDesc: `Palabra compuesta con espacio: di «g – o – o – d – space – b – y – e» (y sin decir «double o»).`,
+        definition: `Used to express good wishes when parting or at the end of a conversation.`,
+        example: `They waved good bye before boarding the train.`
+      },
+      {
+        num: `250`,
+        audioId: `250`,
+        word: `father-in-law`,
+        level: `Regla Oficial · Guion`,
+        ruleType: `hyphen`,
+        ruleDesc: `Palabra compuesta con guiones: verbaliza «hyphen» en cada guion (f-a-t-h-e-r hyphen i-n hyphen l-a-w).`,
+        definition: `The father of one's husband or wife.`,
+        example: `My father-in-law taught me how to repair bicycles.`
       }
     ];
 
-    const appState = {
+    const DEFAULT_STATE = {
       activeTab: `vocab`,
-      selectedWordId: `001`,
-      levelFilter: `all`,
-      wordMasked: false,
-      masteredIds: [],
-      dictationAttempts: 0,
+      selectedVocabIdx: 0,
+      masteredWords: [],
       dictationCorrect: 0,
+      dictationAttempts: 0,
       currentStreak: 0,
       bestStreak: 0,
-      errorIds: [],
       urnRounds: 0,
-      urnDrawnIds: [],
-      urnHistory: []
+      errorWords: [],
+      flashcardIndex: 0
     };
 
-    /* Runtime session controls */
-    let flashOrder = DEMO_WORDS.map((_, idx) => idx);
-    let flashPos = 0;
-    let flashFlipped = false;
-    let flashWildcards = { repeat: false, sentence: false, definition: false, restart: false };
+    let appState = Object.assign({}, DEFAULT_STATE);
+    let flashcardOrder = WORDS_BANK.map(function(_, i) { return i; });
+    let flashcardRevealed = false;
+    let listeningOrder = WORDS_BANK.map(function(_, i) { return i; });
+    let listeningPointer = 0;
+    let urnRemainingIndices = WORDS_BANK.map(function(_, i) { return i; });
+    let currentUrnIndex = null;
+    let urnBlindRevealed = false;
 
-    let listenOrder = DEMO_WORDS.map((_, idx) => idx);
-    let listenPos = 0;
-    let listenChecked = false;
+    let activeAudioEl = null;
+    let activeSequenceToken = 0;
+    let turnTimerId = null;
+    let turnSecondsLeft = 30;
+    let lcTimerId = null;
+    let lcSecondsLeft = 30;
+    let recognitionInstance = null;
+    let isMicListening = false;
+    let jokerUsedThisTurn = { repeat: false, sentence: false, def: false, restart: false };
 
-    let urnCurrentWordId = null;
-    let urnRevealed = false;
+    function getRuleBadgeText(ruleType) {
+      if (ruleType === `capital`) return `Mayúscula`;
+      if (ruleType === `double`) return `Doble letra`;
+      if (ruleType === `capital_double`) return `Mayús + Doble`;
+      if (ruleType === `space`) return `Espacio`;
+      if (ruleType === `hyphen`) return `Guion`;
+      return ``;
+    }
 
-    let timerSeconds = 30;
-    let timerIntervalId = null;
-
-    /* Audio engine: prioritizes local MP3s (audio/<id>.mp3 and audio/letters/*.mp3) with automatic Web Speech fallback */
-    let audioPlaybackToken = 0;
-    let activeHtmlAudio = null;
-    const failedAudioPaths = new Set();
-
-    function stopAllAudio() {
-      audioPlaybackToken += 1;
-      if (activeHtmlAudio) {
-        try {
-          activeHtmlAudio.pause();
-          activeHtmlAudio.currentTime = 0;
-        } catch (e) {}
-        activeHtmlAudio = null;
+    function buildSpellingTokens(word) {
+      const tokens = [];
+      for (let i = 0; i < word.length; i++) {
+        const ch = word[i];
+        if (ch === ` `) {
+          tokens.push({ display: `space`, spoken: `space`, letterKey: `space`, isSymbol: true, isCapital: false });
+        } else if (ch === `-`) {
+          tokens.push({ display: `hyphen`, spoken: `hyphen`, letterKey: `hyphen`, isSymbol: true, isCapital: false });
+        } else if (ch >= `A` && ch <= `Z`) {
+          tokens.push({ display: ch, spoken: `Capital Letter ` + ch, letterKey: ch.toLowerCase(), isCapital: true, isSymbol: false });
+        } else {
+          tokens.push({ display: ch, spoken: ch, letterKey: ch.toLowerCase(), isSymbol: false, isCapital: false });
+        }
       }
-      if (typeof window.speechSynthesis !== `undefined`) {
+      return tokens;
+    }
+
+    function formatOralSequence(word) {
+      const tokens = buildSpellingTokens(word);
+      return tokens.map(function(t) { return t.spoken; }).join(` – `);
+    }
+
+    /* Audio Engine: priority MP3 (audio/001.mp3..250.mp3 & audio/letters/*.mp3), seamless fallback to speechSynthesis */
+    function stopAllAudio() {
+      activeSequenceToken++;
+      if (activeAudioEl) {
         try {
-          window.speechSynthesis.cancel();
+          activeAudioEl.pause();
+          activeAudioEl.currentTime = 0;
         } catch (e) {}
+        activeAudioEl = null;
+      }
+      if (window.speechSynthesis) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
       }
       clearTileHighlights();
-      const statusEl = document.getElementById(`stage-protocol-status`);
-      if (statusEl) {
-        statusEl.textContent = `Reproducción detenida.`;
-      }
     }
 
-    function playMp3File(url, token) {
-      return new Promise((resolve) => {
-        if (token !== audioPlaybackToken) {
-          resolve(false);
-          return;
-        }
-        if (failedAudioPaths.has(url)) {
-          resolve(false);
-          return;
-        }
+    function playMp3WithFallback(src, fallbackText, rate) {
+      return new Promise(function(resolve) {
         let settled = false;
-        const audio = new Audio();
-        activeHtmlAudio = audio;
-
-        const finish = (ok) => {
+        function finishWithSpeech() {
           if (settled) return;
           settled = true;
-          if (!ok) failedAudioPaths.add(url);
-          if (activeHtmlAudio === audio) activeHtmlAudio = null;
-          resolve(ok);
-        };
+          speakSynthesis(fallbackText, rate).then(resolve);
+        }
 
-        const safetyTimer = setTimeout(() => finish(false), 4000);
+        try {
+          const audio = new Audio(src);
+          activeAudioEl = audio;
+          const timeoutId = setTimeout(function() {
+            if (!settled && audio.readyState < 2) {
+              try { audio.pause(); } catch (e) {}
+              finishWithSpeech();
+            }
+          }, 420);
 
-        audio.onended = () => {
-          clearTimeout(safetyTimer);
-          finish(true);
-        };
-        audio.onerror = () => {
-          clearTimeout(safetyTimer);
-          finish(false);
-        };
-        audio.src = url;
-        const playPromise = audio.play();
-        if (playPromise && typeof playPromise.then === `function`) {
-          playPromise.catch(() => {
-            clearTimeout(safetyTimer);
-            finish(false);
-          });
+          audio.onended = function() {
+            clearTimeout(timeoutId);
+            if (!settled) {
+              settled = true;
+              resolve();
+            }
+          };
+          audio.onerror = function() {
+            clearTimeout(timeoutId);
+            finishWithSpeech();
+          };
+          const playPromise = audio.play();
+          if (playPromise && typeof playPromise.catch === `function`) {
+            playPromise.catch(function() {
+              clearTimeout(timeoutId);
+              finishWithSpeech();
+            });
+          }
+        } catch (e) {
+          finishWithSpeech();
         }
       });
     }
 
-    function speakWithBrowser(text, token, rateVal) {
-      return new Promise((resolve) => {
-        if (token !== audioPlaybackToken) {
-          resolve();
+    function speakSynthesis(text, rate) {
+      return new Promise(function(resolve) {
+        if (!window.speechSynthesis) {
+          setTimeout(resolve, 450);
           return;
         }
-        if (typeof window.speechSynthesis === `undefined` || typeof SpeechSynthesisUtterance === `undefined`) {
-          setTimeout(resolve, 480);
-          return;
-        }
-        let settled = false;
-        const done = () => {
-          if (settled) return;
-          settled = true;
-          resolve();
-        };
-        const safety = setTimeout(done, 3200);
         try {
-          window.speechSynthesis.cancel();
           const utter = new SpeechSynthesisUtterance(text);
           utter.lang = `en-US`;
-          utter.rate = rateVal || 0.92;
+          utter.rate = rate || 0.92;
           const voices = window.speechSynthesis.getVoices();
-          if (voices && voices.length) {
-            const enVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(`en-us`)) ||
-                            voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(`en`));
-            if (enVoice) utter.voice = enVoice;
-          }
-          utter.onend = () => { clearTimeout(safety); done(); };
-          utter.onerror = () => { clearTimeout(safety); done(); };
+          const enVoice = voices.find(function(v) { return v.lang && v.lang.indexOf(`en`) === 0; });
+          if (enVoice) utter.voice = enVoice;
+          utter.onend = function() { resolve(); };
+          utter.onerror = function() { resolve(); };
           window.speechSynthesis.speak(utter);
         } catch (e) {
-          clearTimeout(safety);
-          setTimeout(done, 450);
+          setTimeout(resolve, 450);
         }
       });
     }
 
-    async function playWordAudio(wordObj, tokenOverride) {
-      const token = tokenOverride !== undefined ? tokenOverride : (++audioPlaybackToken);
-      const mp3Url = `audio/` + wordObj.id + `.mp3`;
-      const playedMp3 = await playMp3File(mp3Url, token);
-      if (token !== audioPlaybackToken) return;
-      if (!playedMp3) {
-        await speakWithBrowser(wordObj.word, token, 0.9);
-      }
+    function pauseMs(ms) {
+      return new Promise(function(resolve) { setTimeout(resolve, ms); });
     }
 
-    async function playLetterAudio(ch, tokenOverride) {
-      const token = tokenOverride !== undefined ? tokenOverride : (++audioPlaybackToken);
-      const isUpper = ch >= `A` && ch <= `Z`;
-      if (isUpper) {
-        const capOk = await playMp3File(`audio/letters/capital.mp3`, token);
-        if (token !== audioPlaybackToken) return;
-        if (!capOk) {
-          await speakWithBrowser(`Capital letter`, token, 0.95);
+    async function speakWordItem(item) {
+      stopAllAudio();
+      const token = activeSequenceToken;
+      await playMp3WithFallback(`audio/` + item.audioId + `.mp3`, item.word, 0.9);
+      if (token !== activeSequenceToken) return;
+    }
+
+    async function playSaySpellSayForItem(item, withTiles) {
+      stopAllAudio();
+      const myToken = activeSequenceToken;
+      const tokens = buildSpellingTokens(item.word);
+
+      if (withTiles) setProtocolLit(`say1`);
+      await playMp3WithFallback(`audio/` + item.audioId + `.mp3`, item.word, 0.9);
+      if (myToken !== activeSequenceToken) return;
+      await pauseMs(280);
+      if (myToken !== activeSequenceToken) return;
+
+      if (withTiles) setProtocolLit(`spell`);
+      for (let i = 0; i < tokens.length; i++) {
+        if (myToken !== activeSequenceToken) return;
+        const tk = tokens[i];
+        if (withTiles) highlightTile(i);
+        if (tk.isCapital) {
+          await playMp3WithFallback(`audio/letters/capital_letter.mp3`, `Capital letter`, 0.95);
+          if (myToken !== activeSequenceToken) return;
+          await playMp3WithFallback(`audio/letters/` + tk.letterKey + `.mp3`, tk.letterKey, 0.92);
+        } else {
+          await playMp3WithFallback(`audio/letters/` + tk.letterKey + `.mp3`, tk.spoken, 0.92);
         }
-        if (token !== audioPlaybackToken) return;
+        if (myToken !== activeSequenceToken) return;
+        await pauseMs(180);
       }
-      const lower = ch.toLowerCase();
-      const letterOk = await playMp3File(`audio/letters/` + lower + `.mp3`, token);
-      if (token !== audioPlaybackToken) return;
-      if (!letterOk) {
-        await speakWithBrowser(lower, token, 0.92);
-      }
+
+      if (myToken !== activeSequenceToken) return;
+      clearTileHighlights();
+      if (withTiles) setProtocolLit(`say2`);
+      await pauseMs(220);
+      if (myToken !== activeSequenceToken) return;
+      await playMp3WithFallback(`audio/` + item.audioId + `.mp3`, item.word, 0.9);
+      if (myToken !== activeSequenceToken) return;
+      if (withTiles) setProtocolLit(null);
     }
 
-    function waitMs(ms, token) {
-      return new Promise((resolve) => {
-        setTimeout(() => resolve(token === audioPlaybackToken), ms);
+    function setProtocolLit(stage) {
+      const s1 = document.getElementById(`proto-say-1`);
+      const sp = document.getElementById(`proto-spell`);
+      const s2 = document.getElementById(`proto-say-2`);
+      if (s1) s1.classList.toggle(`is-lit`, stage === `say1`);
+      if (sp) sp.classList.toggle(`is-lit`, stage === `spell`);
+      if (s2) s2.classList.toggle(`is-lit`, stage === `say2`);
+    }
+
+    function highlightTile(idx) {
+      const tiles = document.querySelectorAll(`#letter-tiles-well .letter-tile`);
+      tiles.forEach(function(tile, i) {
+        tile.classList.toggle(`is-active`, i === idx);
       });
     }
 
     function clearTileHighlights() {
-      const tiles = document.querySelectorAll(`.letter-tile`);
-      tiles.forEach((t) => {
-        t.classList.remove(`is-lit`);
-        t.classList.remove(`is-done`);
-      });
+      const tiles = document.querySelectorAll(`#letter-tiles-well .letter-tile`);
+      tiles.forEach(function(tile) { tile.classList.remove(`is-active`); });
+      setProtocolLit(null);
     }
 
-    async function runSaySpellSay(wordObj, syncTiles) {
-      stopAllAudio();
-      const token = ++audioPlaybackToken;
-      const statusEl = document.getElementById(`stage-protocol-status`);
-
-      if (syncTiles && statusEl) {
-        statusEl.textContent = `1/3 · Apertura (Say): «` + wordObj.word + `»`;
-      }
-      await playWordAudio(wordObj, token);
-      if (!(await waitMs(380, token))) return;
-
-      const chars = wordObj.word.split(``);
-      const tiles = syncTiles ? document.querySelectorAll(`#stage-letter-tiles .letter-tile`) : [];
-
-      for (let i = 0; i < chars.length; i++) {
-        if (token !== audioPlaybackToken) return;
-        const ch = chars[i];
-        if (syncTiles && tiles[i]) {
-          tiles[i].classList.add(`is-lit`);
-          if (statusEl) {
-            const label = (ch >= `A` && ch <= `Z`) ? `Capital Letter ` + ch : ch.toUpperCase();
-            statusEl.textContent = `2/3 · Deletreo (Spell): ` + label;
-          }
-        }
-        await playLetterAudio(ch, token);
-        if (token !== audioPlaybackToken) return;
-        if (syncTiles && tiles[i]) {
-          tiles[i].classList.remove(`is-lit`);
-          tiles[i].classList.add(`is-done`);
-        }
-        if (!(await waitMs(150, token))) return;
-      }
-
-      if (!(await waitMs(220, token))) return;
-      if (syncTiles && statusEl) {
-        statusEl.textContent = `3/3 · Cierre (Say): «` + wordObj.word + `»`;
-      }
-      await playWordAudio(wordObj, token);
-      if (token === audioPlaybackToken && syncTiles && statusEl) {
-        statusEl.textContent = `Protocolo Say – Spell – Say completado para «` + wordObj.word + `».`;
-      }
-    }
-
-    /* State Persistence via notebookAppApi */
-    async function saveState() {
+    /* State Persistence */
+    async function saveAppState() {
       if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
         try {
-          await window.notebookAppApi.setAppState({
-            activeTab: appState.activeTab,
-            selectedWordId: appState.selectedWordId,
-            masteredIds: appState.masteredIds,
-            dictationAttempts: appState.dictationAttempts,
-            dictationCorrect: appState.dictationCorrect,
-            currentStreak: appState.currentStreak,
-            bestStreak: appState.bestStreak,
-            errorIds: appState.errorIds,
-            urnRounds: appState.urnRounds,
-            urnDrawnIds: appState.urnDrawnIds,
-            urnHistory: appState.urnHistory.slice(0, 20)
-          });
+          await window.notebookAppApi.setAppState(appState);
         } catch (e) {}
       }
     }
 
-    async function loadSavedState() {
+    async function loadAppState() {
       if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
         try {
-          const saved = await window.notebookAppApi.getAppState();
-          if (saved && typeof saved === `object`) {
-            if (typeof saved.activeTab === `string`) appState.activeTab = saved.activeTab;
-            if (typeof saved.selectedWordId === `string`) appState.selectedWordId = saved.selectedWordId;
-            if (Array.isArray(saved.masteredIds)) appState.masteredIds = saved.masteredIds;
-            if (typeof saved.dictationAttempts === `number`) appState.dictationAttempts = saved.dictationAttempts;
-            if (typeof saved.dictationCorrect === `number`) appState.dictationCorrect = saved.dictationCorrect;
-            if (typeof saved.currentStreak === `number`) appState.currentStreak = saved.currentStreak;
-            if (typeof saved.bestStreak === `number`) appState.bestStreak = saved.bestStreak;
-            if (Array.isArray(saved.errorIds)) appState.errorIds = saved.errorIds;
-            if (typeof saved.urnRounds === `number`) appState.urnRounds = saved.urnRounds;
-            if (Array.isArray(saved.urnDrawnIds)) appState.urnDrawnIds = saved.urnDrawnIds;
-            if (Array.isArray(saved.urnHistory)) appState.urnHistory = saved.urnHistory;
+          const loaded = await window.notebookAppApi.getAppState();
+          if (loaded && typeof loaded === `object`) {
+            appState = Object.assign({}, DEFAULT_STATE, loaded);
+            if (!Array.isArray(appState.masteredWords)) appState.masteredWords = [];
+            if (!Array.isArray(appState.errorWords)) appState.errorWords = [];
           }
         } catch (e) {}
       }
     }
 
-    /* Helpers */
-    function getWordById(id) {
-      return DEMO_WORDS.find((w) => w.id === id) || DEMO_WORDS[0];
-    }
+    function updateMetricsUI() {
+      const masteredCount = appState.masteredWords.length;
+      const elMastered = document.getElementById(`stat-mastered`);
+      if (elMastered) elMastered.textContent = masteredCount + ` / 15`;
 
-    function updateMetrics() {
-      const mEl = document.getElementById(`metric-mastered`);
-      const aEl = document.getElementById(`metric-accuracy`);
-      const sEl = document.getElementById(`metric-streak`);
-      const uEl = document.getElementById(`metric-urn-rounds`);
+      const elCountBadge = document.getElementById(`vocab-count-badge`);
+      if (elCountBadge) elCountBadge.textContent = masteredCount + ` / 15`;
 
-      if (mEl) mEl.textContent = appState.masteredIds.length + ` / 15`;
-      if (aEl) {
-        if (appState.dictationAttempts > 0) {
-          const pct = Math.round((appState.dictationCorrect / appState.dictationAttempts) * 100);
-          aEl.textContent = pct + `%`;
+      const elAcc = document.getElementById(`stat-accuracy`);
+      if (elAcc) {
+        if (appState.dictationAttempts === 0) {
+          elAcc.textContent = `—`;
         } else {
-          aEl.textContent = `—`;
+          const pct = Math.round((appState.dictationCorrect / appState.dictationAttempts) * 100);
+          elAcc.textContent = pct + `%`;
         }
       }
-      if (sEl) sEl.textContent = appState.currentStreak + ` / ` + appState.bestStreak;
-      if (uEl) uEl.textContent = String(appState.urnRounds);
+
+      const elStreak = document.getElementById(`stat-streak`);
+      if (elStreak) elStreak.textContent = appState.currentStreak + ` / ` + appState.bestStreak;
+
+      const elUrn = document.getElementById(`stat-urn`);
+      if (elUrn) elUrn.textContent = String(appState.urnRounds);
+
+      const elLcScore = document.getElementById(`lc-score-summary`);
+      if (elLcScore) elLcScore.textContent = appState.dictationCorrect + ` / ` + appState.dictationAttempts + ` aciertos`;
     }
 
     function handleResetProgress(btn) {
       if (!btn) return;
       if (btn.dataset.armed !== `true`) {
         btn.dataset.armed = `true`;
-        btn.textContent = `Confirmar reinicio`;
-        setTimeout(() => {
+        btn.innerHTML = `<i data-lucide="alert-circle" aria-hidden="true"></i><span>Confirmar reinicio</span>`;
+        if (window.lucide) window.lucide.createIcons();
+        setTimeout(function() {
           if (btn.dataset.armed === `true`) {
             btn.dataset.armed = `false`;
-            btn.textContent = `Reiniciar`;
+            btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>Reiniciar</span>`;
+            if (window.lucide) window.lucide.createIcons();
           }
         }, 3500);
         return;
       }
+
       btn.dataset.armed = `false`;
-      btn.textContent = `Reiniciar`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>Reiniciar</span>`;
+      if (window.lucide) window.lucide.createIcons();
 
-      appState.masteredIds = [];
-      appState.dictationAttempts = 0;
-      appState.dictationCorrect = 0;
-      appState.currentStreak = 0;
-      appState.bestStreak = 0;
-      appState.errorIds = [];
-      appState.urnRounds = 0;
-      appState.urnDrawnIds = [];
-      appState.urnHistory = [];
-      urnCurrentWordId = null;
-
-      updateMetrics();
-      renderWordList();
-      renderWordStage();
-      renderErrorList();
-      renderUrnGrid();
-      renderUrnStage();
-      saveState();
-    }
-
-    /* Tab Switching */
-    function switchTab(tabKey) {
       stopAllAudio();
-      pauseThirtyTimer();
-      appState.activeTab = tabKey;
-
-      const tabs = [`vocab`, `flash`, `listen`, `urn`];
-      tabs.forEach((key) => {
-        const btn = document.getElementById(`tab-btn-` + key);
-        const panel = document.getElementById(`panel-` + key);
-        const active = key === tabKey;
-        if (btn) btn.setAttribute(`aria-selected`, active ? `true` : `false`);
-        if (panel) panel.classList.toggle(`is-active`, active);
+      appState = Object.assign({}, DEFAULT_STATE, { masteredWords: [], errorWords: [] });
+      urnRemainingIndices = WORDS_BANK.map(function(_, i) { return i; });
+      currentUrnIndex = null;
+      flashcardRevealed = false;
+      listeningPointer = 0;
+      urnBlindRevealed = false;
+      [`vocab-practice-input`, `lc-answer-input`].forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.value = ``;
       });
-
-      if (tabKey === `flash`) renderFlashcard();
-      if (tabKey === `listen`) renderListenChallenge();
-      if (tabKey === `urn`) {
-        renderUrnGrid();
-        renderUrnStage();
-      }
-      saveState();
+      [`vocab-practice-feedback`, `fc-joker-feedback`, `mic-feedback`, `lc-feedback`, `urn-feedback`].forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) { el.className = `feedback-box`; el.textContent = ``; }
+      });
+      const orbEl = document.getElementById(`urn-ballot-num`);
+      if (orbEl) orbEl.textContent = `—`;
+      [`btn-urn-speak`, `btn-urn-reveal`, `btn-urn-pass`, `btn-urn-fail`].forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.disabled = true;
+      });
+      resetJokersForTurn();
+      resetTurnTimer();
+      saveAppState();
+      renderAll();
     }
 
-    /* TAB 1: VOCABULARIO */
-    function setLevelFilter(level) {
-      appState.levelFilter = level;
-      const pills = document.querySelectorAll(`.filter-pill`);
-      pills.forEach((p) => {
-        p.setAttribute(`aria-pressed`, p.dataset.level === level ? `true` : `false`);
-      });
-      renderWordList();
-    }
-
-    function renderWordList() {
-      const listEl = document.getElementById(`vocab-word-list`);
-      const searchEl = document.getElementById(`vocab-search`);
-      if (!listEl) return;
-
-      const q = searchEl ? searchEl.value.trim().toLowerCase() : ``;
-      const filtered = DEMO_WORDS.filter((w) => {
-        const matchesLevel = appState.levelFilter === `all` || w.level === appState.levelFilter;
-        const matchesQuery = !q || w.word.toLowerCase().includes(q) || w.id.includes(q);
-        return matchesLevel && matchesQuery;
-      });
-
-      listEl.innerHTML = ``;
-      if (filtered.length === 0) {
-        const empty = document.createElement(`p`);
-        empty.className = `hero-desc`;
-        empty.textContent = `No hay coincidencias con ese criterio.`;
-        listEl.appendChild(empty);
-        return;
-      }
-
-      filtered.forEach((w) => {
-        const item = document.createElement(`button`);
-        item.type = `button`;
-        item.className = `word-item` + (w.id === appState.selectedWordId ? ` is-selected` : ``);
-        item.setAttribute(`role`, `option`);
-        item.setAttribute(`aria-selected`, w.id === appState.selectedWordId ? `true` : `false`);
-        item.onclick = () => selectVocabWord(w.id);
-
-        const left = document.createElement(`span`);
-        left.className = `word-item-left`;
-        const num = document.createElement(`span`);
-        num.className = `word-num`;
-        num.textContent = `#` + w.id;
-        const wordSpan = document.createElement(`span`);
-        wordSpan.className = `word-text`;
-        wordSpan.textContent = w.word;
-        left.appendChild(num);
-        left.appendChild(wordSpan);
-
-        const right = document.createElement(`span`);
-        right.className = `word-item-left`;
-        const lvl = document.createElement(`span`);
-        lvl.className = `word-level-dot`;
-        lvl.textContent = w.level;
-        right.appendChild(lvl);
-
-        if (appState.masteredIds.includes(w.id)) {
-          const mark = document.createElement(`span`);
-          mark.className = `word-mastered-mark`;
-          mark.title = `Dominada`;
-          mark.textContent = `✓`;
-          right.appendChild(mark);
+    function switchTool(toolId) {
+      stopAllAudio();
+      appState.activeTab = toolId;
+      const tabs = [`vocab`, `flashcards`, `listening`, `urn`];
+      tabs.forEach(function(t) {
+        const btn = document.getElementById(`tab-btn-` + t);
+        const view = document.getElementById(`view-` + t);
+        const active = (t === toolId);
+        if (btn) {
+          btn.classList.toggle(`is-active`, active);
+          btn.setAttribute(`aria-selected`, active ? `true` : `false`);
         }
-
-        item.appendChild(left);
-        item.appendChild(right);
-        listEl.appendChild(item);
+        if (view) {
+          view.classList.toggle(`is-active`, active);
+        }
       });
+      if (toolId === `listening`) {
+        startListeningTimer();
+      } else {
+        clearInterval(lcTimerId);
+      }
+      saveAppState();
     }
 
-    function selectVocabWord(id) {
+    /* MODULE 1: VOCABULARIO */
+    function renderWordList() {
+      const listEl = document.getElementById(`vocab-list`);
+      const filterEl = document.getElementById(`vocab-filter`);
+      if (!listEl) return;
+      const filterVal = filterEl ? filterEl.value : `all`;
+      listEl.innerHTML = ``;
+
+      WORDS_BANK.forEach(function(item, idx) {
+        const isMastered = appState.masteredWords.indexOf(item.word) !== -1;
+        if (filterVal === `rule` && item.ruleType === `none`) return;
+        if (filterVal === `pending` && isMastered) return;
+        if (filterVal === `mastered` && !isMastered) return;
+
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `word-item-btn` + (idx === appState.selectedVocabIdx ? ` is-selected` : ``);
+        btn.onclick = function() { selectVocabWord(idx); };
+
+        const ruleBadge = getRuleBadgeText(item.ruleType);
+        btn.innerHTML = `
+          <span class="word-item-main">
+            <span class="word-num">#${item.num}</span>
+            <span class="word-text-label">${item.word}</span>
+          </span>
+          <span class="word-item-meta">
+            ${ruleBadge ? `<span class="badge badge-gold">${ruleBadge}</span>` : ``}
+            <span class="mastered-dot ${isMastered ? `is-done` : ``}" title="${isMastered ? `Dominada` : `Pendiente`}"></span>
+          </span>
+        `;
+        listEl.appendChild(btn);
+      });
+
+      if (!listEl.children.length) {
+        const empty = document.createElement(`div`);
+        empty.style.padding = `var(--space-md)`;
+        empty.style.color = `var(--on-surface-variant)`;
+        empty.textContent = `No hay palabras en este filtro todavía.`;
+        listEl.appendChild(empty);
+      }
+    }
+
+    function selectVocabWord(idx) {
       stopAllAudio();
-      appState.selectedWordId = id;
-      const inputEl = document.getElementById(`vocab-verify-input`);
-      const fbEl = document.getElementById(`vocab-verify-feedback`);
-      if (inputEl) inputEl.value = ``;
-      if (fbEl) {
-        fbEl.className = `feedback-box`;
-        fbEl.textContent = ``;
+      appState.selectedVocabIdx = idx;
+      const pracInput = document.getElementById(`vocab-practice-input`);
+      const pracFb = document.getElementById(`vocab-practice-feedback`);
+      if (pracInput) pracInput.value = ``;
+      if (pracFb) {
+        pracFb.className = `feedback-box`;
+        pracFb.textContent = ``;
       }
       renderWordList();
-      renderWordStage();
-      saveState();
+      renderVocabStudyCard();
+      saveAppState();
     }
 
-    function toggleWordMask() {
-      appState.wordMasked = !appState.wordMasked;
-      renderWordStage();
+    function renderVocabStudyCard() {
+      const item = WORDS_BANK[appState.selectedVocabIdx] || WORDS_BANK[0];
+      const isMastered = appState.masteredWords.indexOf(item.word) !== -1;
+
+      const elNum = document.getElementById(`study-word-num`);
+      const elLevel = document.getElementById(`study-word-level`);
+      const elTitle = document.getElementById(`study-word-title`);
+      const elDef = document.getElementById(`study-word-def`);
+      const elEx = document.getElementById(`study-word-example`);
+      const elRule = document.getElementById(`vocab-rule-alert`);
+      const elRuleDesc = document.getElementById(`vocab-rule-desc`);
+      const elBtnMastered = document.getElementById(`btn-mastered-text`);
+      const elTiles = document.getElementById(`letter-tiles-well`);
+
+      if (elNum) elNum.textContent = `#` + item.num;
+      if (elLevel) elLevel.textContent = item.level;
+      if (elTitle) elTitle.textContent = item.word;
+      if (elDef) elDef.textContent = item.definition;
+      if (elEx) elEx.textContent = `"${item.example}"`;
+      if (elBtnMastered) elBtnMastered.textContent = isMastered ? `Dominada ✓` : `Marcar dominada`;
+
+      if (elRule && elRuleDesc) {
+        if (item.ruleType !== `none`) {
+          elRule.style.display = `flex`;
+          elRuleDesc.textContent = item.ruleDesc;
+        } else {
+          elRule.style.display = `none`;
+        }
+      }
+
+      if (elTiles) {
+        elTiles.innerHTML = ``;
+        const tokens = buildSpellingTokens(item.word);
+        tokens.forEach(function(tk) {
+          const div = document.createElement(`div`);
+          let cls = `letter-tile`;
+          if (tk.isSymbol) cls += ` is-symbol`;
+          if (tk.isCapital) cls += ` is-capital`;
+          div.className = cls;
+          div.textContent = tk.display;
+          elTiles.appendChild(div);
+        });
+      }
     }
 
     function toggleCurrentMastered() {
-      const w = getWordById(appState.selectedWordId);
-      const idx = appState.masteredIds.indexOf(w.id);
-      if (idx >= 0) {
-        appState.masteredIds.splice(idx, 1);
+      const item = WORDS_BANK[appState.selectedVocabIdx] || WORDS_BANK[0];
+      const pos = appState.masteredWords.indexOf(item.word);
+      if (pos === -1) {
+        appState.masteredWords.push(item.word);
       } else {
-        appState.masteredIds.push(w.id);
+        appState.masteredWords.splice(pos, 1);
       }
-      updateMetrics();
+      updateMetricsUI();
       renderWordList();
-      renderWordStage();
-      saveState();
+      renderVocabStudyCard();
+      saveAppState();
     }
 
-    function renderWordStage() {
-      const w = getWordById(appState.selectedWordId);
-      const idEl = document.getElementById(`stage-word-id`);
-      const lvlEl = document.getElementById(`stage-word-level`);
-      const masteredBadge = document.getElementById(`stage-word-mastered`);
-      const textEl = document.getElementById(`stage-word-text`);
-      const posEl = document.getElementById(`stage-word-pos`);
-      const defEl = document.getElementById(`stage-word-def`);
-      const exEl = document.getElementById(`stage-word-example`);
-      const calloutEl = document.getElementById(`stage-rule-callout`);
-      const ruleTextEl = document.getElementById(`stage-rule-text`);
-      const countEl = document.getElementById(`stage-letter-count`);
-      const tilesWrap = document.getElementById(`stage-letter-tiles`);
-      const maskBtn = document.getElementById(`btn-toggle-mask`);
-      const masterBtn = document.getElementById(`btn-toggle-master`);
-
-      const isMastered = appState.masteredIds.includes(w.id);
-
-      if (idEl) idEl.textContent = `#` + w.id;
-      if (lvlEl) lvlEl.textContent = w.level;
-      if (masteredBadge) masteredBadge.style.display = isMastered ? `inline-flex` : `none`;
-
-      if (textEl) {
-        if (appState.wordMasked) {
-          textEl.textContent = w.word.replace(/./g, `•`);
-          textEl.classList.add(`is-masked`);
-        } else {
-          textEl.textContent = w.word;
-          textEl.classList.remove(`is-masked`);
-        }
-      }
-      if (maskBtn) {
-        maskBtn.querySelector(`span`).textContent = appState.wordMasked ? `Mostrar palabra` : `Ocultar palabra`;
-      }
-      if (masterBtn) {
-        masterBtn.querySelector(`span`).textContent = isMastered ? `Quitar dominio` : `Marcar dominada`;
-      }
-      if (posEl) posEl.textContent = w.pos;
-      if (defEl) defEl.textContent = w.def;
-      if (exEl) exEl.textContent = `“` + w.example + `”`;
-
-      if (calloutEl && ruleTextEl) {
-        if (w.note) {
-          calloutEl.style.display = `flex`;
-          ruleTextEl.textContent = w.note;
-        } else {
-          calloutEl.style.display = `none`;
-        }
-      }
-
-      if (countEl) countEl.textContent = w.word.length + ` letras`;
-
-      if (tilesWrap) {
-        tilesWrap.innerHTML = ``;
-        w.word.split(``).forEach((ch) => {
-          const tile = document.createElement(`button`);
-          tile.type = `button`;
-          tile.className = `letter-tile`;
-          tile.setAttribute(`aria-label`, `Letra ` + ch);
-          tile.onclick = () => {
-            stopAllAudio();
-            const token = ++audioPlaybackToken;
-            tile.classList.add(`is-lit`);
-            playLetterAudio(ch, token).then(() => {
-              tile.classList.remove(`is-lit`);
-            });
-          };
-
-          if (appState.wordMasked) {
-            tile.textContent = `?`;
-          } else {
-            if (ch >= `A` && ch <= `Z`) {
-              const hint = document.createElement(`span`);
-              hint.className = `cap-hint`;
-              hint.textContent = `Cap`;
-              tile.appendChild(hint);
-            }
-            const glyph = document.createElement(`span`);
-            glyph.textContent = ch;
-            tile.appendChild(glyph);
-          }
-          tilesWrap.appendChild(tile);
-        });
-      }
+    function speakSelectedWord() {
+      const item = WORDS_BANK[appState.selectedVocabIdx] || WORDS_BANK[0];
+      speakWordItem(item);
     }
 
-    function speakCurrentWord() {
+    function playSaySpellSay() {
+      const item = WORDS_BANK[appState.selectedVocabIdx] || WORDS_BANK[0];
+      playSaySpellSayForItem(item, true);
+    }
+
+    function speakWordDefinition() {
       stopAllAudio();
-      const w = getWordById(appState.selectedWordId);
-      const statusEl = document.getElementById(`stage-protocol-status`);
-      if (statusEl) statusEl.textContent = `Pronunciando «` + w.word + `»…`;
-      playWordAudio(w);
+      const item = WORDS_BANK[appState.selectedVocabIdx] || WORDS_BANK[0];
+      speakSynthesis(`Definition of ` + item.word + `. ` + item.definition, 0.92);
     }
 
-    function spellCurrentWordSync() {
-      const w = getWordById(appState.selectedWordId);
-      runSaySpellSay(w, true);
+    function speakWordExample() {
+      stopAllAudio();
+      const item = WORDS_BANK[appState.selectedVocabIdx] || WORDS_BANK[0];
+      speakSynthesis(item.example, 0.92);
     }
 
-    function verifyVocabSpelling(ev) {
-      ev.preventDefault();
-      const inputEl = document.getElementById(`vocab-verify-input`);
-      const fbEl = document.getElementById(`vocab-verify-feedback`);
+    function verifyVocabPractice() {
+      const item = WORDS_BANK[appState.selectedVocabIdx] || WORDS_BANK[0];
+      const inputEl = document.getElementById(`vocab-practice-input`);
+      const fbEl = document.getElementById(`vocab-practice-feedback`);
       if (!inputEl || !fbEl) return;
 
       const typed = inputEl.value.trim();
-      const w = getWordById(appState.selectedWordId);
       if (!typed) {
         fbEl.className = `feedback-box is-visible is-info`;
-        fbEl.textContent = `Escribe la palabra completa antes de verificar.`;
+        fbEl.textContent = `Escribe la palabra antes de verificar.`;
         return;
       }
 
-      if (typed === w.word) {
-        if (!appState.masteredIds.includes(w.id)) {
-          appState.masteredIds.push(w.id);
-          updateMetrics();
-          renderWordList();
-          renderWordStage();
-          saveState();
-        }
+      if (typed === item.word) {
         fbEl.className = `feedback-box is-visible is-success`;
-        fbEl.textContent = `¡Correcto! «` + w.word + `» quedó marcada como dominada.`;
-      } else if (typed.toLowerCase() === w.word.toLowerCase()) {
+        fbEl.textContent = `¡Excelente! Ortografía exacta para «${item.word}».`;
+        if (appState.masteredWords.indexOf(item.word) === -1) {
+          appState.masteredWords.push(item.word);
+          updateMetricsUI();
+          renderWordList();
+          renderVocabStudyCard();
+          saveAppState();
+        }
+      } else if (typed.toLowerCase() === item.word.toLowerCase()) {
         fbEl.className = `feedback-box is-visible is-error`;
-        fbEl.textContent = `Casi: recuerda usar mayúscula inicial en «` + w.word + `» (regla Capital Letter).`;
+        fbEl.textContent = `Cuidado con la mayúscula inicial: se escribe «${item.word}» (y en el concurso debes decir «Capital Letter»).`;
       } else {
         fbEl.className = `feedback-box is-visible is-error`;
-        fbEl.textContent = `Escribiste «` + typed + `». La ortografía correcta es «` + w.word + `».`;
+        fbEl.textContent = `Escribiste «${typed}», pero la forma correcta es «${item.word}». Escucha de nuevo el deletreo sincronizado.`;
       }
     }
 
-    /* TAB 2: FLASHCARDS & 30-SECOND TIMER */
-    function formatOralScript(wordStr) {
-      const parts = wordStr.split(``).map((ch) => (ch >= `A` && ch <= `Z`) ? `Capital Letter ` + ch : ch);
-      return `“` + wordStr + `” → ` + parts.join(` – `) + ` → “` + wordStr + `”`;
-    }
-
-    function getCurrentFlashWord() {
-      return DEMO_WORDS[flashOrder[flashPos]] || DEMO_WORDS[0];
+    /* MODULE 2: FLASHCARDS & 30s TIMER & MIC */
+    function getCurrentFlashcardItem() {
+      const bankIdx = flashcardOrder[appState.flashcardIndex] || 0;
+      return WORDS_BANK[bankIdx];
     }
 
     function renderFlashcard() {
-      const w = getCurrentFlashWord();
-      const counterEl = document.getElementById(`flash-counter`);
-      const idEl = document.getElementById(`flash-word-id`);
-      const frontView = document.getElementById(`flash-front-view`);
-      const backView = document.getElementById(`flash-back-view`);
-      const revealedWord = document.getElementById(`flash-revealed-word`);
-      const scriptEl = document.getElementById(`flash-oral-script`);
-      const defEl = document.getElementById(`flash-revealed-def`);
-      const wcOut = document.getElementById(`flash-wildcard-output`);
+      const item = getCurrentFlashcardItem();
+      const elBadge = document.getElementById(`fc-progress-badge`);
+      const elNum = document.getElementById(`fc-card-num`);
+      const elWord = document.getElementById(`fc-card-word`);
+      const elHint = document.getElementById(`fc-card-hint`);
+      const elBack = document.getElementById(`fc-card-back`);
+      const elOral = document.getElementById(`fc-oral-seq`);
+      const elDef = document.getElementById(`fc-card-def`);
+      const elEx = document.getElementById(`fc-card-ex`);
 
-      if (counterEl) counterEl.textContent = `Tarjeta ` + (flashPos + 1) + ` / 15`;
-      if (idEl) idEl.textContent = `#` + w.id + ` · ` + w.level;
-      if (frontView) frontView.style.display = flashFlipped ? `none` : `flex`;
-      if (backView) backView.style.display = flashFlipped ? `flex` : `none`;
-      if (revealedWord) revealedWord.textContent = w.word;
-      if (scriptEl) scriptEl.textContent = formatOralScript(w.word);
-      if (defEl) defEl.textContent = w.pos + ` ` + w.def;
-      if (wcOut && !flashFlipped) {
-        wcOut.textContent = `Escucha la palabra y pronuncia: Palabra → Deletreo → Palabra.`;
+      if (elBadge) elBadge.textContent = `Tarjeta ` + (appState.flashcardIndex + 1) + ` / 15`;
+      if (elNum) elNum.textContent = `#` + item.num + (item.ruleType !== `none` ? ` · ` + getRuleBadgeText(item.ruleType) : ``);
+      if (elWord) elWord.textContent = item.word;
+      if (elOral) elOral.textContent = item.word + ` → ` + formatOralSequence(item.word) + ` → ` + item.word;
+      if (elDef) elDef.textContent = item.definition;
+      if (elEx) elEx.textContent = item.example;
+      if (elBack) elBack.style.display = flashcardRevealed ? `grid` : `none`;
+      if (elHint) {
+        elHint.textContent = flashcardRevealed
+          ? `Haz clic de nuevo para ocultar la guía.`
+          : `Haz clic en la tarjeta para mostrar la guía de deletreo, definición y oración.`;
       }
+    }
 
-      [`repeat`, `sentence`, `definition`, `restart`].forEach((k) => {
-        const btn = document.getElementById(`wc-` + (k === `definition` ? `def` : k));
-        if (btn) btn.disabled = !!flashWildcards[k];
+    function resetJokersForTurn() {
+      jokerUsedThisTurn = { repeat: false, sentence: false, def: false, restart: false };
+      [`repeat`, `sentence`, `def`, `restart`].forEach(function(k) {
+        const b = document.getElementById(`btn-joker-` + k);
+        if (b) b.disabled = false;
       });
+      const jFb = document.getElementById(`fc-joker-feedback`);
+      if (jFb) { jFb.className = `feedback-box`; jFb.textContent = ``; }
     }
 
-    function toggleFlashFlip() {
-      flashFlipped = !flashFlipped;
+    function toggleFlashcardReveal() {
+      flashcardRevealed = !flashcardRevealed;
       renderFlashcard();
     }
 
-    function moveFlashcard(delta) {
+    function prevFlashcard() {
       stopAllAudio();
-      flashPos = (flashPos + delta + flashOrder.length) % flashOrder.length;
-      flashFlipped = false;
-      flashWildcards = { repeat: false, sentence: false, definition: false, restart: false };
-      resetThirtyTimer();
+      appState.flashcardIndex = (appState.flashcardIndex - 1 + flashcardOrder.length) % flashcardOrder.length;
+      flashcardRevealed = false;
+      resetJokersForTurn();
+      resetTurnTimer();
       renderFlashcard();
+      saveAppState();
+    }
+
+    function nextFlashcard() {
+      stopAllAudio();
+      appState.flashcardIndex = (appState.flashcardIndex + 1) % flashcardOrder.length;
+      flashcardRevealed = false;
+      resetJokersForTurn();
+      resetTurnTimer();
+      renderFlashcard();
+      saveAppState();
     }
 
     function shuffleFlashcards() {
-      for (let i = flashOrder.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        const tmp = flashOrder[i];
-        flashOrder[i] = flashOrder[j];
-        flashOrder[j] = tmp;
-      }
-      flashPos = 0;
-      flashFlipped = false;
-      flashWildcards = { repeat: false, sentence: false, definition: false, restart: false };
-      resetThirtyTimer();
-      renderFlashcard();
-    }
-
-    function flashListenAndStartTimer() {
-      const w = getCurrentFlashWord();
       stopAllAudio();
-      playWordAudio(w);
-      resetThirtyTimer();
-      startThirtyTimer();
-    }
-
-    function spellFlashcardWord() {
-      const w = getCurrentFlashWord();
-      runSaySpellSay(w, false);
-    }
-
-    function markFlashcardResult(ok) {
-      const w = getCurrentFlashWord();
-      if (ok && !appState.masteredIds.includes(w.id)) {
-        appState.masteredIds.push(w.id);
-      } else if (!ok && !appState.errorIds.includes(w.id)) {
-        appState.errorIds.push(w.id);
+      for (let i = flashcardOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = flashcardOrder[i];
+        flashcardOrder[i] = flashcardOrder[j];
+        flashcardOrder[j] = tmp;
       }
-      updateMetrics();
-      renderWordList();
-      renderErrorList();
-      saveState();
-      moveFlashcard(1);
-    }
-
-    function useFlashWildcard(kind) {
-      const w = getCurrentFlashWord();
-      const outEl = document.getElementById(`flash-wildcard-output`);
-      if (flashWildcards[kind]) return;
-      flashWildcards[kind] = true;
-
-      if (kind === `repeat`) {
-        if (outEl) outEl.textContent = `Pronunciador repite la palabra en voz alta…`;
-        stopAllAudio();
-        playWordAudio(w);
-      } else if (kind === `sentence`) {
-        if (outEl) outEl.textContent = `Oración: “` + w.example + `”`;
-        stopAllAudio();
-        speakWithBrowser(w.example, ++audioPlaybackToken, 0.92);
-      } else if (kind === `definition`) {
-        if (outEl) outEl.textContent = `Definición (` + w.pos + `): ` + w.def;
-        stopAllAudio();
-        speakWithBrowser(w.def, ++audioPlaybackToken, 0.92);
-      } else if (kind === `restart`) {
-        if (outEl) outEl.textContent = `Permiso concedido: reinicia diciendo la palabra, deletreando y cerrando con la palabra.`;
-        resetThirtyTimer();
-        startThirtyTimer();
-      }
+      appState.flashcardIndex = 0;
+      flashcardRevealed = false;
+      resetJokersForTurn();
+      resetTurnTimer();
       renderFlashcard();
+    }
+
+    function speakFlashcardWord() {
+      speakWordItem(getCurrentFlashcardItem());
+    }
+
+    function playFlashcardModel() {
+      playSaySpellSayForItem(getCurrentFlashcardItem(), false);
+    }
+
+    function markFlashcardMastered() {
+      const item = getCurrentFlashcardItem();
+      if (appState.masteredWords.indexOf(item.word) === -1) {
+        appState.masteredWords.push(item.word);
+        updateMetricsUI();
+        renderWordList();
+        saveAppState();
+      }
+      const jFb = document.getElementById(`fc-joker-feedback`);
+      if (jFb) {
+        jFb.className = `feedback-box is-visible is-success`;
+        jFb.textContent = `«${item.word}» marcada como dominada.`;
+      }
+    }
+
+    function useJoker(type) {
+      const item = getCurrentFlashcardItem();
+      const btn = document.getElementById(`btn-joker-` + type);
+      const fb = document.getElementById(`fc-joker-feedback`);
+      if (btn) btn.disabled = true;
+      jokerUsedThisTurn[type] = true;
+
+      stopAllAudio();
+      if (type === `repeat`) {
+        speakWordItem(item);
+        if (fb) { fb.className = `feedback-box is-visible is-info`; fb.textContent = `Petición atendida: el pronunciador repitió la palabra.`; }
+      } else if (type === `sentence`) {
+        speakSynthesis(item.example, 0.92);
+        if (fb) { fb.className = `feedback-box is-visible is-info`; fb.textContent = `Oración: "${item.example}"`; }
+      } else if (type === `def`) {
+        speakSynthesis(item.definition, 0.92);
+        if (fb) { fb.className = `feedback-box is-visible is-info`; fb.textContent = `Definición: ${item.definition}`; }
+      } else if (type === `restart`) {
+        resetTurnTimer();
+        startTurnTimer();
+        if (fb) { fb.className = `feedback-box is-visible is-info`; fb.textContent = `Reinicio autorizado («May I start again?»). Recuerda decir la palabra al iniciar y al finalizar.`; }
+      }
     }
 
     function updateTimerUI() {
-      const digitsEl = document.getElementById(`flash-timer-digits`);
-      const stateEl = document.getElementById(`flash-timer-state`);
-      const barEl = document.getElementById(`flash-timer-bar`);
+      const digitsEl = document.getElementById(`fc-timer-digits`);
+      const barEl = document.getElementById(`fc-timer-bar`);
       if (digitsEl) {
-        digitsEl.textContent = timerSeconds + `s`;
-        digitsEl.className = `timer-digits` +
-          (timerSeconds === 0 ? ` is-expired` : (timerSeconds <= 10 ? ` is-warning` : ``));
+        digitsEl.textContent = turnSecondsLeft + `s`;
+        digitsEl.className = `timer-digits` + (turnSecondsLeft <= 5 ? ` is-danger` : (turnSecondsLeft <= 12 ? ` is-warn` : ``));
       }
       if (barEl) {
-        const pct = Math.max(0, Math.min(100, (timerSeconds / 30) * 100));
-        barEl.style.width = pct + `%`;
-        barEl.className = `timer-bar-fill` +
-          (timerSeconds === 0 ? ` is-expired` : (timerSeconds <= 10 ? ` is-warning` : ``));
-      }
-      if (stateEl) {
-        if (timerSeconds === 0) {
-          stateEl.textContent = `Tiempo agotado (límite de 30s excedido)`;
-        } else if (timerIntervalId !== null) {
-          stateEl.textContent = `Corriendo… inicia tu deletreo`;
-        } else if (timerSeconds === 30) {
-          stateEl.textContent = `Listo para iniciar`;
-        } else {
-          stateEl.textContent = `En pausa`;
-        }
+        barEl.style.width = ((turnSecondsLeft / 30) * 100) + `%`;
+        barEl.className = `timer-bar-fill` + (turnSecondsLeft <= 5 ? ` is-danger` : (turnSecondsLeft <= 12 ? ` is-warn` : ``));
       }
     }
 
-    function startThirtyTimer() {
-      if (timerIntervalId !== null) return;
-      if (timerSeconds <= 0) timerSeconds = 30;
+    function startTurnTimer() {
+      clearInterval(turnTimerId);
+      const fb = document.getElementById(`fc-timer-feedback`);
+      if (fb) { fb.className = `feedback-box`; fb.textContent = ``; }
+      if (turnSecondsLeft <= 0) turnSecondsLeft = 30;
       updateTimerUI();
-      timerIntervalId = setInterval(() => {
-        if (timerSeconds > 0) {
-          timerSeconds -= 1;
-          updateTimerUI();
-        } else {
-          pauseThirtyTimer();
+      turnTimerId = setInterval(function() {
+        turnSecondsLeft--;
+        updateTimerUI();
+        if (turnSecondsLeft <= 0) {
+          clearInterval(turnTimerId);
+          if (fb) {
+            fb.className = `feedback-box is-visible is-error`;
+            fb.textContent = `Tiempo agotado (30 s). En el certamen oficial, omitir el tiempo de inicio es motivo de descalificación.`;
+          }
         }
       }, 1000);
-      updateTimerUI();
     }
 
-    function pauseThirtyTimer() {
-      if (timerIntervalId !== null) {
-        clearInterval(timerIntervalId);
-        timerIntervalId = null;
+    function pauseTurnTimer() {
+      clearInterval(turnTimerId);
+    }
+
+    function resetTurnTimer() {
+      clearInterval(turnTimerId);
+      turnSecondsLeft = 30;
+      updateTimerUI();
+      const fb = document.getElementById(`fc-timer-feedback`);
+      if (fb) { fb.className = `feedback-box`; fb.textContent = ``; }
+    }
+
+    function toggleSpeechPractice() {
+      const well = document.getElementById(`mic-transcript-well`);
+      const fb = document.getElementById(`mic-feedback`);
+      const btnLabel = document.getElementById(`btn-mic-label`);
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+      if (!SpeechRec) {
+        if (fb) {
+          fb.className = `feedback-box is-visible is-info`;
+          fb.textContent = `Este navegador o visor no habilita micrófono Web Speech API. Usa el cronómetro de 30 s y «Evaluar turno manual» para practicar tu protocolo oral en voz alta.`;
+        }
+        return;
       }
-      updateTimerUI();
-    }
 
-    function resetThirtyTimer() {
-      pauseThirtyTimer();
-      timerSeconds = 30;
-      updateTimerUI();
-    }
-
-    /* TAB 3: LISTENING CHALLENGE */
-    function getCurrentListenWord() {
-      return DEMO_WORDS[listenOrder[listenPos]] || DEMO_WORDS[0];
-    }
-
-    function renderListenChallenge() {
-      const w = getCurrentListenWord();
-      const progEl = document.getElementById(`listen-progress-badge`);
-      const lvlEl = document.getElementById(`listen-word-badge`);
-      const hintEl = document.getElementById(`listen-hint-area`);
-      const inputEl = document.getElementById(`listen-input`);
-      const fbEl = document.getElementById(`listen-feedback`);
-
-      if (progEl) progEl.textContent = (listenPos + 1) + ` / 15`;
-      if (lvlEl) lvlEl.textContent = `Nivel ` + w.level + ` · #` + w.id;
-      if (hintEl) hintEl.textContent = `Pulsa «Escuchar palabra» y escribe exactamente como se deletrea.`;
-      if (inputEl) inputEl.value = ``;
-      if (fbEl) {
-        fbEl.className = `feedback-box`;
-        fbEl.innerHTML = ``;
+      if (isMicListening && recognitionInstance) {
+        try { recognitionInstance.stop(); } catch (e) {}
+        isMicListening = false;
+        if (btnLabel) btnLabel.textContent = `Activar micrófono`;
+        return;
       }
-      listenChecked = false;
+
+      try {
+        recognitionInstance = new SpeechRec();
+        recognitionInstance.lang = `en-US`;
+        recognitionInstance.interimResults = true;
+        recognitionInstance.continuous = true;
+        isMicListening = true;
+        if (btnLabel) btnLabel.textContent = `Detener micrófono`;
+        if (well) well.textContent = `Escuchando… Di: "${getCurrentFlashcardItem().word}" … deletrea … "${getCurrentFlashcardItem().word}"`;
+        if (fb) { fb.className = `feedback-box`; fb.textContent = ``; }
+
+        recognitionInstance.onresult = function(ev) {
+          let text = ``;
+          for (let i = 0; i < ev.results.length; i++) {
+            text += ev.results[i][0].transcript + ` `;
+          }
+          if (well) well.textContent = text.trim();
+          analyzeOralTranscript(text.trim());
+        };
+
+        recognitionInstance.onerror = function() {
+          isMicListening = false;
+          if (btnLabel) btnLabel.textContent = `Activar micrófono`;
+          if (fb) {
+            fb.className = `feedback-box is-visible is-info`;
+            fb.textContent = `No se pudo acceder al micrófono en este entorno. Practica en voz alta con el cronómetro y presiona «Evaluar turno manual».`;
+          }
+        };
+
+        recognitionInstance.onend = function() {
+          isMicListening = false;
+          if (btnLabel) btnLabel.textContent = `Activar micrófono`;
+        };
+
+        recognitionInstance.start();
+      } catch (e) {
+        isMicListening = false;
+        if (btnLabel) btnLabel.textContent = `Activar micrófono`;
+        if (fb) {
+          fb.className = `feedback-box is-visible is-info`;
+          fb.textContent = `No fue posible iniciar el micrófono. Usa «Evaluar turno manual».`;
+        }
+      }
+    }
+
+    function analyzeOralTranscript(transcript) {
+      const fb = document.getElementById(`mic-feedback`);
+      const item = getCurrentFlashcardItem();
+      const lower = transcript.toLowerCase();
+      if (!fb || !lower) return;
+
+      if (lower.indexOf(`double`) !== -1) {
+        fb.className = `feedback-box is-visible is-error`;
+        fb.textContent = `Alerta de regla: se detectó la palabra «double». Recuerda pronunciar cada letra por separado.`;
+        return;
+      }
+      const wordClean = item.word.toLowerCase();
+      if (lower.indexOf(wordClean) !== -1) {
+        fb.className = `feedback-box is-visible is-success`;
+        fb.textContent = `Voz detectada para «${item.word}». Verifica decirla tanto al abrir como al cerrar el turno.`;
+      }
+    }
+
+    function evaluateOralManual() {
+      const fb = document.getElementById(`mic-feedback`);
+      const item = getCurrentFlashcardItem();
+      if (!fb) return;
+      fb.className = `feedback-box is-visible is-success`;
+      fb.textContent = `Secuencia esperada: "${item.word}" → ${formatOralSequence(item.word)} → "${item.word}".`;
+    }
+
+    /* MODULE 3: LISTENING CHALLENGE */
+    function getCurrentListeningItem() {
+      const idx = listeningOrder[listeningPointer] || 0;
+      return WORDS_BANK[idx];
+    }
+
+    function renderListeningView() {
+      const badge = document.getElementById(`lc-round-badge`);
+      if (badge) badge.textContent = `Palabra ` + (listeningPointer + 1) + ` / 15`;
       renderErrorList();
     }
 
-    function playListenWord() {
-      const w = getCurrentListenWord();
+    function startListeningTimer() {
+      clearInterval(lcTimerId);
+      lcSecondsLeft = 30;
+      const badge = document.getElementById(`lc-timer-badge`);
+      if (badge) badge.textContent = `Tiempo: 30s`;
+      lcTimerId = setInterval(function() {
+        lcSecondsLeft--;
+        if (badge) badge.textContent = `Tiempo: ` + Math.max(0, lcSecondsLeft) + `s`;
+        if (lcSecondsLeft <= 0) clearInterval(lcTimerId);
+      }, 1000);
+    }
+
+    function playListeningWord() {
+      speakWordItem(getCurrentListeningItem());
+      startListeningTimer();
+    }
+
+    function playListeningSentence() {
       stopAllAudio();
-      playWordAudio(w);
+      speakSynthesis(getCurrentListeningItem().example, 0.92);
     }
 
-    function showListenHint(kind) {
-      const w = getCurrentListenWord();
-      const hintEl = document.getElementById(`listen-hint-area`);
-      if (!hintEl) return;
-      if (kind === `sentence`) {
-        const maskedSentence = w.example.replace(new RegExp(w.word, `gi`), `_____`);
-        hintEl.textContent = `Oración de apoyo: “` + maskedSentence + `”`;
-      } else {
-        hintEl.textContent = `Definición (` + w.pos + `): ` + w.def;
-      }
+    function insertListeningChar(ch) {
+      const inp = document.getElementById(`lc-answer-input`);
+      if (!inp) return;
+      inp.value = inp.value + ch;
+      inp.focus();
     }
 
-    function submitListenAnswer(ev) {
-      ev.preventDefault();
-      const inputEl = document.getElementById(`listen-input`);
-      const fbEl = document.getElementById(`listen-feedback`);
-      if (!inputEl || !fbEl) return;
+    function capitalizeFirstListeningChar() {
+      const inp = document.getElementById(`lc-answer-input`);
+      if (!inp || !inp.value) return;
+      inp.value = inp.value.charAt(0).toUpperCase() + inp.value.slice(1);
+      inp.focus();
+    }
 
-      const typed = inputEl.value.trim();
-      const w = getCurrentListenWord();
+    function submitListeningAnswer() {
+      const item = getCurrentListeningItem();
+      const inp = document.getElementById(`lc-answer-input`);
+      const fb = document.getElementById(`lc-feedback`);
+      if (!inp || !fb) return;
 
-      if (!typed) {
-        fbEl.className = `feedback-box is-visible is-info`;
-        fbEl.textContent = `Escribe la palabra escuchada antes de comprobar.`;
+      const ans = inp.value.trim();
+      if (!ans) {
+        fb.className = `feedback-box is-visible is-info`;
+        fb.textContent = `Escribe tu respuesta antes de comprobar.`;
         return;
       }
 
-      if (!listenChecked) {
-        listenChecked = true;
-        appState.dictationAttempts += 1;
-
-        if (typed === w.word) {
-          appState.dictationCorrect += 1;
-          appState.currentStreak += 1;
-          if (appState.currentStreak > appState.bestStreak) {
-            appState.bestStreak = appState.currentStreak;
-          }
-          if (!appState.masteredIds.includes(w.id)) {
-            appState.masteredIds.push(w.id);
-          }
-          const errIdx = appState.errorIds.indexOf(w.id);
-          if (errIdx >= 0) appState.errorIds.splice(errIdx, 1);
-        } else {
-          appState.currentStreak = 0;
-          if (!appState.errorIds.includes(w.id)) {
-            appState.errorIds.push(w.id);
-          }
+      appState.dictationAttempts++;
+      if (ans === item.word) {
+        appState.dictationCorrect++;
+        appState.currentStreak++;
+        if (appState.currentStreak > appState.bestStreak) {
+          appState.bestStreak = appState.currentStreak;
         }
-        updateMetrics();
-        renderWordList();
-        renderErrorList();
-        saveState();
-      }
+        if (appState.masteredWords.indexOf(item.word) === -1) {
+          appState.masteredWords.push(item.word);
+        }
+        const errPos = appState.errorWords.indexOf(item.word);
+        if (errPos !== -1) appState.errorWords.splice(errPos, 1);
 
-      fbEl.innerHTML = ``;
-      if (typed === w.word) {
-        fbEl.className = `feedback-box is-visible is-success`;
-        const msg = document.createElement(`div`);
-        msg.textContent = `¡Excelente! Deletreo exacto: «` + w.word + `».`;
-        fbEl.appendChild(msg);
+        fb.className = `feedback-box is-visible is-success`;
+        fb.textContent = `¡Correcto! «${item.word}» escrita con precisión (${formatOralSequence(item.word)}).`;
       } else {
-        fbEl.className = `feedback-box is-visible is-error`;
-        const msg = document.createElement(`div`);
-        msg.textContent = typed.toLowerCase() === w.word.toLowerCase()
-          ? `Error de mayúscula inicial: se escribe «` + w.word + `» (regla Capital Letter).`
-          : `Escribiste «` + typed + `». Correcto: «` + w.word + `».`;
-        fbEl.appendChild(msg);
-
-        const diffRow = document.createElement(`div`);
-        diffRow.className = `diff-letters`;
-        w.word.split(``).forEach((targetCh, idx) => {
-          const span = document.createElement(`span`);
-          const userCh = typed[idx] || `_`;
-          span.className = `diff-char ` + (userCh === targetCh ? `is-ok` : `is-miss`);
-          span.textContent = targetCh;
-          diffRow.appendChild(span);
-        });
-        fbEl.appendChild(diffRow);
+        appState.currentStreak = 0;
+        if (appState.errorWords.indexOf(item.word) === -1) {
+          appState.errorWords.push(item.word);
+        }
+        fb.className = `feedback-box is-visible is-error`;
+        fb.textContent = `Incorrecto. Escribiste «${ans}»; la escritura oficial es «${item.word}» (${formatOralSequence(item.word)}).`;
       }
+
+      clearInterval(lcTimerId);
+      updateMetricsUI();
+      renderWordList();
+      renderErrorList();
+      saveAppState();
     }
 
-    function nextListenWord() {
+    function nextListeningWord() {
       stopAllAudio();
-      listenPos = (listenPos + 1) % listenOrder.length;
-      renderListenChallenge();
+      listeningPointer = (listeningPointer + 1) % listeningOrder.length;
+      const inp = document.getElementById(`lc-answer-input`);
+      const fb = document.getElementById(`lc-feedback`);
+      if (inp) inp.value = ``;
+      if (fb) { fb.className = `feedback-box`; fb.textContent = ``; }
+      renderListeningView();
+      playListeningWord();
     }
 
     function renderErrorList() {
-      const el = document.getElementById(`listen-error-list`);
-      if (!el) return;
-      el.innerHTML = ``;
-
-      if (appState.errorIds.length === 0) {
-        const empty = document.createElement(`p`);
-        empty.className = `hero-desc`;
-        empty.textContent = `Sin errores pendientes en tu historial de práctica.`;
-        el.appendChild(empty);
+      const container = document.getElementById(`lc-error-list`);
+      if (!container) return;
+      container.innerHTML = ``;
+      if (appState.errorWords.length === 0) {
+        const empty = document.createElement(`div`);
+        empty.style.padding = `var(--space-md)`;
+        empty.style.background = `var(--background)`;
+        empty.style.border = `var(--hairline)`;
+        empty.style.borderRadius = `var(--rounded)`;
+        empty.style.color = `var(--on-surface-variant)`;
+        empty.textContent = `Sin errores registrados. ¡Excelente precisión hasta ahora!`;
+        container.appendChild(empty);
         return;
       }
 
-      appState.errorIds.forEach((id) => {
-        const w = getWordById(id);
-        const row = document.createElement(`button`);
-        row.type = `button`;
-        row.className = `word-item`;
-        row.onclick = () => {
-          switchTab(`vocab`);
-          selectVocabWord(w.id);
-        };
-
-        const left = document.createElement(`span`);
-        left.className = `word-item-left`;
-        const num = document.createElement(`span`);
-        num.className = `word-num`;
-        num.textContent = `#` + w.id;
-        const txt = document.createElement(`span`);
-        txt.className = `word-text`;
-        txt.textContent = w.word;
-        left.appendChild(num);
-        left.appendChild(txt);
-
-        const hint = document.createElement(`span`);
-        hint.className = `word-level-dot`;
-        hint.textContent = `Repasar →`;
-
-        row.appendChild(left);
-        row.appendChild(hint);
-        el.appendChild(row);
+      appState.errorWords.forEach(function(wordStr) {
+        const idx = WORDS_BANK.findIndex(function(w) { return w.word === wordStr; });
+        const row = document.createElement(`div`);
+        row.className = `error-item`;
+        row.innerHTML = `
+          <div>
+            <strong>${wordStr}</strong>
+            <div class="coord-label" style="color:var(--on-surface-variant);">${idx !== -1 ? `#` + WORDS_BANK[idx].num : ``}</div>
+          </div>
+          <button type="button" class="btn btn-sm btn-sky" onclick="practiceErrorWord(${idx})">Repasar</button>
+        `;
+        container.appendChild(row);
       });
     }
 
-    /* TAB 4: URNA / SORTEO */
-    function renderUrnGrid() {
-      const gridEl = document.getElementById(`urn-ballot-grid`);
-      if (!gridEl) return;
-      gridEl.innerHTML = ``;
+    function practiceErrorWord(bankIdx) {
+      if (bankIdx < 0) return;
+      appState.selectedVocabIdx = bankIdx;
+      switchTool(`vocab`);
+      renderWordList();
+      renderVocabStudyCard();
+    }
 
-      DEMO_WORDS.forEach((w) => {
-        const chip = document.createElement(`div`);
-        const isCurrent = w.id === urnCurrentWordId;
-        const isDrawn = appState.urnDrawnIds.includes(w.id);
-        chip.className = `ballot-chip` + (isDrawn ? ` is-drawn` : ``) + (isCurrent ? ` is-current` : ``);
-        chip.textContent = `#` + w.id;
-        gridEl.appendChild(chip);
-      });
+    /* MODULE 4: URNA / SORTEO */
+    function renderUrnView() {
+      const remBadge = document.getElementById(`urn-remaining-badge`);
+      const poolEl = document.getElementById(`urn-pool-dots`);
+      if (remBadge) remBadge.textContent = urnRemainingIndices.length + ` disponibles`;
+
+      if (poolEl) {
+        poolEl.innerHTML = ``;
+        WORDS_BANK.forEach(function(item, idx) {
+          const span = document.createElement(`span`);
+          const isCurrent = (idx === currentUrnIndex);
+          const isDrawn = urnRemainingIndices.indexOf(idx) === -1;
+          let cls = `urn-dot`;
+          if (isCurrent) cls += ` is-current`;
+          else if (isDrawn) cls += ` is-drawn`;
+          span.className = cls;
+          span.textContent = `#` + item.num;
+          poolEl.appendChild(span);
+        });
+      }
+      updateUrnWordVisibility();
     }
 
     function drawFromUrn() {
       stopAllAudio();
-      let pool = DEMO_WORDS.filter((w) => !appState.urnDrawnIds.includes(w.id));
-      if (pool.length === 0) {
-        appState.urnDrawnIds = [];
-        pool = DEMO_WORDS.slice();
+      if (urnRemainingIndices.length === 0) {
+        urnRemainingIndices = WORDS_BANK.map(function(_, i) { return i; });
       }
-      const chosen = pool[Math.floor(Math.random() * pool.length)];
-      urnCurrentWordId = chosen.id;
-      urnRevealed = false;
+      const randPos = Math.floor(Math.random() * urnRemainingIndices.length);
+      currentUrnIndex = urnRemainingIndices.splice(randPos, 1)[0];
+      urnBlindRevealed = false;
+      appState.urnRounds++;
 
-      if (!appState.urnDrawnIds.includes(chosen.id)) {
-        appState.urnDrawnIds.push(chosen.id);
-      }
-      appState.urnRounds += 1;
+      const checks = document.querySelectorAll(`.judge-rule-cb`);
+      checks.forEach(function(cb) { cb.checked = false; });
 
-      updateMetrics();
-      renderUrnGrid();
-      renderUrnStage();
-      saveState();
+      const fb = document.getElementById(`urn-feedback`);
+      if (fb) { fb.className = `feedback-box`; fb.textContent = ``; }
 
-      playWordAudio(chosen);
+      [`btn-urn-speak`, `btn-urn-reveal`, `btn-urn-pass`, `btn-urn-fail`].forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.disabled = false;
+      });
+
+      const item = WORDS_BANK[currentUrnIndex];
+      const orbEl = document.getElementById(`urn-ballot-num`);
+      if (orbEl) orbEl.textContent = `#` + item.num;
+
+      updateMetricsUI();
+      renderUrnView();
+      saveAppState();
+      speakWordItem(item);
     }
 
-    function toggleUrnReveal() {
-      if (!urnCurrentWordId) return;
-      urnRevealed = !urnRevealed;
-      renderUrnStage();
+    function updateUrnWordVisibility() {
+      const wordEl = document.getElementById(`urn-word-display`);
+      const ruleEl = document.getElementById(`urn-rule-note`);
+      const blindCb = document.getElementById(`urn-blind-mode`);
+      if (!wordEl || !ruleEl) return;
+
+      if (currentUrnIndex === null) {
+        wordEl.textContent = `Presiona «Sacar palabra de la urna»`;
+        ruleEl.textContent = ``;
+        return;
+      }
+
+      const item = WORDS_BANK[currentUrnIndex];
+      const isBlind = blindCb && blindCb.checked && !urnBlindRevealed;
+      if (isBlind) {
+        wordEl.textContent = `• • • Palabra oculta • • •`;
+        ruleEl.textContent = `Escucha al pronunciador y deletrea según las reglas oficiales.`;
+      } else {
+        wordEl.textContent = item.word;
+        ruleEl.textContent = item.ruleType !== `none` ? item.ruleDesc : item.level;
+      }
+    }
+
+    function toggleUrnBlindReveal() {
+      urnBlindRevealed = !urnBlindRevealed;
+      updateUrnWordVisibility();
     }
 
     function speakUrnWord() {
-      if (!urnCurrentWordId) return;
-      stopAllAudio();
-      playWordAudio(getWordById(urnCurrentWordId));
+      if (currentUrnIndex === null) return;
+      speakWordItem(WORDS_BANK[currentUrnIndex]);
     }
 
-    function spellUrnWord() {
-      if (!urnCurrentWordId) return;
-      runSaySpellSay(getWordById(urnCurrentWordId), false);
-    }
-
-    function recordUrnOutcome(passed) {
-      if (!urnCurrentWordId) return;
-      const w = getWordById(urnCurrentWordId);
-      appState.urnHistory.unshift({
-        id: w.id,
-        word: w.word,
-        passed: passed
+    function refillUrn() {
+      urnRemainingIndices = WORDS_BANK.map(function(_, i) { return i; });
+      currentUrnIndex = null;
+      const orbEl = document.getElementById(`urn-ballot-num`);
+      if (orbEl) orbEl.textContent = `—`;
+      [`btn-urn-speak`, `btn-urn-reveal`, `btn-urn-pass`, `btn-urn-fail`].forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.disabled = true;
       });
-      if (appState.urnHistory.length > 20) appState.urnHistory.pop();
+      renderUrnView();
+    }
 
-      if (passed && !appState.masteredIds.includes(w.id)) {
-        appState.masteredIds.push(w.id);
-      } else if (!passed && !appState.errorIds.includes(w.id)) {
-        appState.errorIds.push(w.id);
+    function gradeUrnRound(passed) {
+      if (currentUrnIndex === null) return;
+      const item = WORDS_BANK[currentUrnIndex];
+      const fb = document.getElementById(`urn-feedback`);
+      if (passed) {
+        if (appState.masteredWords.indexOf(item.word) === -1) {
+          appState.masteredWords.push(item.word);
+        }
+        if (fb) {
+          fb.className = `feedback-box is-visible is-success`;
+          fb.textContent = `Turno aprobado para «${item.word}». ¡Lista para pasar a la siguiente ronda!`;
+        }
+      } else {
+        if (appState.errorWords.indexOf(item.word) === -1) {
+          appState.errorWords.push(item.word);
+        }
+        if (fb) {
+          fb.className = `feedback-box is-visible is-error`;
+          fb.textContent = `«${item.word}» agregada a la lista de repaso. Revisa: ${formatOralSequence(item.word)}.`;
+        }
       }
-
-      urnRevealed = true;
-      updateMetrics();
+      updateMetricsUI();
       renderWordList();
       renderErrorList();
-      renderUrnStage();
-      saveState();
+      saveAppState();
     }
 
-    function resetUrnSession() {
-      stopAllAudio();
-      appState.urnDrawnIds = [];
-      urnCurrentWordId = null;
-      urnRevealed = false;
-      renderUrnGrid();
-      renderUrnStage();
-      saveState();
+    function renderAll() {
+      updateMetricsUI();
+      renderWordList();
+      renderVocabStudyCard();
+      renderFlashcard();
+      renderListeningView();
+      renderUrnView();
+      updateTimerUI();
+      switchTool(appState.activeTab || `vocab`);
     }
 
-    function renderUrnStage() {
-      const badgeEl = document.getElementById(`urn-drawn-badge`);
-      const wordEl = document.getElementById(`urn-drawn-word`);
-      const defEl = document.getElementById(`urn-drawn-def`);
-      const speakBtn = document.getElementById(`btn-urn-speak`);
-      const spellBtn = document.getElementById(`btn-urn-spell`);
-      const passBtn = document.getElementById(`btn-urn-pass`);
-      const failBtn = document.getElementById(`btn-urn-fail`);
-      const histEl = document.getElementById(`urn-history-list`);
-
-      const hasWord = !!urnCurrentWordId;
-      if (speakBtn) speakBtn.disabled = !hasWord;
-      if (spellBtn) spellBtn.disabled = !hasWord;
-      if (passBtn) passBtn.disabled = !hasWord;
-      if (failBtn) failBtn.disabled = !hasWord;
-
-      if (!hasWord) {
-        if (badgeEl) badgeEl.textContent = `Esperando sorteo`;
-        if (wordEl) {
-          wordEl.textContent = `—`;
-          wordEl.classList.remove(`is-masked`);
-        }
-        if (defEl) defEl.textContent = `Pulsa «Sacar palabra de la urna» para sortear un vocablo al azar.`;
-      } else {
-        const w = getWordById(urnCurrentWordId);
-        if (badgeEl) badgeEl.textContent = `Ficha #` + w.id + ` · ` + w.level;
-        if (wordEl) {
-          wordEl.textContent = urnRevealed ? w.word : `Ficha #` + w.id + ` (Oculta)`;
-        }
-        if (defEl) defEl.textContent = w.pos + ` ` + w.def;
-      }
-
-      if (histEl) {
-        histEl.innerHTML = ``;
-        if (appState.urnHistory.length === 0) {
-          const empty = document.createElement(`p`);
-          empty.className = `hero-desc`;
-          empty.style.marginTop = `var(--space-xs)`;
-          empty.textContent = `Aún no has registrado rondas de urna.`;
-          histEl.appendChild(empty);
-        } else {
-          appState.urnHistory.forEach((entry) => {
-            const row = document.createElement(`div`);
-            row.className = `urn-log-row`;
-            const left = document.createElement(`span`);
-            left.textContent = `#` + entry.id + ` · ` + entry.word;
-            const right = document.createElement(`span`);
-            right.className = entry.passed ? `badge badge-positive` : `badge badge-error`;
-            right.textContent = entry.passed ? `Correcto` : `Error`;
-            row.appendChild(left);
-            row.appendChild(right);
-            histEl.appendChild(row);
-          });
-        }
-      }
-    }
-
-    /* Bee Logo Fallback Handler */
-    function initBeeEmblem() {
-      const emblem = document.getElementById(`bee-emblem`);
-      const img = document.getElementById(`bee-img`);
-      if (!emblem || !img) return;
-      img.onerror = () => {
-        emblem.classList.add(`is-fallback`);
-      };
-      if (img.complete && img.naturalWidth === 0) {
-        emblem.classList.add(`is-fallback`);
-      }
-    }
-
-    /* Boot */
     async function initApp() {
-      initBeeEmblem();
-      await loadSavedState();
-
-      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+      await loadAppState();
+      renderAll();
+      if (window.lucide) {
         window.lucide.createIcons();
       }
-
-      updateMetrics();
-      renderWordList();
-      renderWordStage();
-      renderFlashcard();
-      updateTimerUI();
-      renderListenChallenge();
-      renderErrorList();
-      renderUrnGrid();
-      renderUrnStage();
-      switchTab(appState.activeTab || `vocab`);
-
       if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
         window.notebookAppApi.notifyAppReady();
       }
