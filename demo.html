@@ -1725,6 +1725,25 @@
       return WORDS_BANK[0];
     }
 
+   ### ¿Por qué no se escucha la voz de Adam en `Demo Gratuita v11`?
+
+Al revisar el código de **Spelling Bee Trainer 2027 - Demo Gratuita v11**, la razón es directa: **esa versión no tiene el motor de audio MP3 de Adam**.
+
+Su función `speakText` (alrededor de las **líneas 1728 a 1746**) solo llama a `window.speechSynthesis` —la voz robótica integrada del navegador— y nunca busca los archivos `audio/001.mp3`–`250.mp3` ni `audio/letters/*.mp3` que sí usaban versiones anteriores como `demo-v6.html`.
+
+---
+
+### Cómo reactivar la voz de Adam en tu código de GitHub (sin cambiar nada más)
+
+#### 1. Verifica que la carpeta `audio/` esté en tu repositorio
+En GitHub, la carpeta `audio/` debe estar en el **mismo nivel** que tu archivo `demo.html` y contener:
+* Los audios de las palabras según su `id` oficial (por ejemplo, `audio/004.mp3` para *art*, `audio/032.mp3` para *cell*, `audio/250.mp3` para *father-in-law*).
+* La subcarpeta `audio/letters/` con las letras (`a.mp3` … `z.mp3`).
+
+#### 2. Reemplaza solo la función `speakText` en tu archivo de GitHub
+Busca en tu código de **Demo Gratuita v11** el bloque original (líneas **1728–1746**):
+
+```javascript
     function speakText(text, rate, onEnd) {
       if (typeof window === `undefined` || !(`speechSynthesis` in window)) {
         if (typeof onEnd === `function`) setTimeout(onEnd, 420);
@@ -1745,6 +1764,81 @@
       }
     }
 
+    let adamCurrentAudio = null;
+
+    function stopAdamAudio() {
+      if (adamCurrentAudio) {
+        try {
+          adamCurrentAudio.pause();
+          adamCurrentAudio.currentTime = 0;
+          adamCurrentAudio.onended = null;
+          adamCurrentAudio.onerror = null;
+        } catch (e) {}
+        adamCurrentAudio = null;
+      }
+    }
+
+    function getAdamAudioSrc(text) {
+      if (!text) return null;
+      const clean = text.trim();
+      const match = WORDS_BANK.find(w => w.word.toLowerCase() === clean.toLowerCase());
+      if (match) return `audio/${String(match.id).padStart(3, '0')}.mp3`;
+      if (/^[a-zA-Z]$/.test(clean)) return `audio/letters/${clean.toLowerCase()}.mp3`;
+      return null;
+    }
+
+    function speakText(text, rate, onEnd) {
+      stopAdamAudio();
+      if (typeof window !== `undefined` && `speechSynthesis` in window && window.speechSynthesis.speaking) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+
+      const done = () => { if (typeof onEnd === `function`) onEnd(); };
+
+      const fallbackTts = () => {
+        if (typeof window === `undefined` || !(`speechSynthesis` in window)) {
+          setTimeout(done, 420);
+          return;
+        }
+        try {
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = `en-US`;
+          utter.rate = rate || 0.95;
+          utter.onend = done;
+          utter.onerror = done;
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          setTimeout(done, 420);
+        }
+      };
+
+      const src = getAdamAudioSrc(text);
+      if (src) {
+        try {
+          const audio = new Audio(src);
+          adamCurrentAudio = audio;
+          if (rate) audio.playbackRate = rate;
+          let fellBack = false;
+          const onFail = () => {
+            if (fellBack) return;
+            fellBack = true;
+            if (adamCurrentAudio === audio) adamCurrentAudio = null;
+            fallbackTts();
+          };
+          audio.onended = () => {
+            if (adamCurrentAudio === audio) adamCurrentAudio = null;
+            done();
+          };
+          audio.onerror = onFail;
+          const p = audio.play();
+          if (p && typeof p.catch === `function`) p.catch(onFail);
+          return;
+        } catch (e) {}
+      }
+
+      fallbackTts();
+    }
+    
     function playTone(freq, durationMs, type) {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
